@@ -1,3 +1,4 @@
+import { useAdminPapers } from "@/hooks/use-admin-papers";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
 import { Button } from "@/components/ui/button";
@@ -50,7 +51,12 @@ function CourseDocumentPage() {
   const { t } = useI18n();
   const { profile, loaded: profileLoaded } = useStudyProfile();
   const { user } = useSupabaseUser();
-  const content = useStudyContent(profile);
+  const admin = useAdminPapers(documentId);
+  const learner = useStudyContent(admin.loading || admin.documents.length ? null : profile);
+  const content =
+    admin.enabled && (admin.loading || admin.documents.length || admin.error)
+      ? { ...learner, ...admin, loaded: !admin.loading }
+      : learner;
   const document = content.documents.find((item) => item.id === documentId);
 
   // Track once when the document is identified — not on every render

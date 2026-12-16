@@ -1,3 +1,4 @@
+import { adminDocuments } from "@/lib/admin-documents";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type {
   ClassLevel,
@@ -206,7 +207,7 @@ function mapTopic(row: Record<string, unknown>): AdminTopic {
   };
 }
 
-function mapCourseDocument(row: Record<string, unknown>): AdminCourseDocument {
+export function mapCourseDocument(row: Record<string, unknown>): AdminCourseDocument {
   return {
     id: String(row.id),
     topicId: String(row.topic_id ?? ""),
@@ -336,7 +337,7 @@ export function useAdminData() {
     try {
       const [topics, documents, learners, logs, issueReports] = await Promise.all([
         rpc<Record<string, unknown>[]>("admin_list_topics"),
-        rpc<Record<string, unknown>[]>("admin_list_course_documents"),
+        adminDocuments(),
         rpc<Record<string, unknown>[]>("admin_list_learners"),
         rpc<Record<string, unknown>[]>("admin_list_audit_logs", { limit_count: 100 }),
         rpc<Record<string, unknown>[]>("admin_list_content_issue_reports"),

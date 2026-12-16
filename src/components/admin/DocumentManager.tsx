@@ -1,3 +1,4 @@
+import { adminDocuments } from "@/lib/admin-documents";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,6 +34,7 @@ import {
 } from "@/lib/study-reference-data";
 import {
   useAdminData,
+  mapCourseDocument,
   type AdminCourseDocument,
   type ContentIssueReport,
   type CourseContentKind,
@@ -676,9 +678,15 @@ export function DocumentManager({ kind }: { kind: CourseContentKind }) {
       <DocumentList
         documents={kindDocuments}
         noun={config.noun}
-        onEdit={(document) => {
-          setDocumentDraft(document);
-          setMode("document");
+        onEdit={async (document) => {
+          try {
+            const [row] = await adminDocuments(false, document.id);
+            if (!row) throw new Error("Document unavailable. Refresh the list.");
+            setDocumentDraft(mapCourseDocument(row));
+            setMode("document");
+          } catch (error) {
+            setMessage(error instanceof Error ? error.message : "Could not open document.");
+          }
         }}
         onUnpublish={unpublishCourseDocument}
         onArchive={archiveCourseDocument}
@@ -736,14 +744,29 @@ function DocumentList({
   onArchive: (documentId: string) => void;
   onDelete: (documentId: string) => void;
 }) {
+  const [search, setSearch] = useState("");
+  const matches = documents.filter((d) =>
+    [d.title, d.subject, d.language, d.level, d.status, ...d.classLevels]
+      .join(" ")
+      .toLowerCase()
+      .includes(search.trim().toLowerCase()),
+  );
   return (
     <section className="mt-6 rounded-xl border border-border bg-card">
+      <Input
+        aria-label="Filter documents"
+        placeholder="Search title, subject, language or status"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <div>
           <h2 className="text-sm font-medium">Markdown documents</h2>
           <p className="text-xs text-muted-foreground">Full formatted in-app {noun}s.</p>
         </div>
-        <Badge variant="secondary">{documents.length}</Badge>
+        <Badge variant="secondary">
+          {matches.length} / {documents.length}
+        </Badge>
       </div>
       {documents.length === 0 ? (
         <div className="px-4 py-8 text-center text-sm text-muted-foreground">
@@ -751,7 +774,7 @@ function DocumentList({
         </div>
       ) : (
         <div className="divide-y divide-border">
-          {documents.map((document) => (
+          {matches.map((document) => (
             <div key={document.id} className="flex items-center justify-between gap-4 px-4 py-3">
               <div className="min-w-0">
                 <div className="line-clamp-2 break-words text-sm font-medium leading-snug">

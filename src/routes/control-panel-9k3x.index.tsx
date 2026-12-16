@@ -41,8 +41,20 @@ function Overview() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Learners" value={learners.length} icon={Users} loading={loading} />
-        <Stat label="Papers" value={documents.length} icon={FileText} loading={loading} />
-        <Stat label="Published" value={published} icon={CheckCircle2} loading={loading} />
+        <Stat
+          label="Papers"
+          value={documents.filter((d) => d.contentKind === "paper").length}
+          icon={FileText}
+          loading={loading}
+        />
+        <Stat
+          label="Published papers"
+          value={
+            documents.filter((d) => d.contentKind === "paper" && d.status === "published").length
+          }
+          icon={CheckCircle2}
+          loading={loading}
+        />
         <Stat label="Questions marked" value={started} icon={Target} loading={loading} />
       </div>
 

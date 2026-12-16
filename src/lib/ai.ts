@@ -82,6 +82,7 @@ export async function generateAiText(input: {
   system: string;
   prompt: string;
   maxTokens?: number;
+  brief?: boolean;
 }) {
   const result = await askAI(input);
   return result.content;
