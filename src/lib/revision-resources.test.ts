@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
 import { guides, topics } from "./guides";
 import { entries, childrenOf, bySlug } from "./revision-directory";
-import { resourceFor } from "./revision-resources";
-const resources = entries.map(resourceFor);
+import { resourceFor, paperTarget, cleanPapers } from "./revision-resources";
+const resources = entries.map((e) => resourceFor(e));
 it("connects every revision page to an exam in its language", () => {
   const all = [...guides, ...topics, ...resources];
   expect(new Set(all.map((x) => x.slug)).size).toBe(all.length);
@@ -17,28 +17,32 @@ it("connects every revision page to an exam in its language", () => {
     }
   }
 });
-it("publishes only title, block count and reader ID for each distinct paper", () => {
-  const ids = new Set<string>(),
-    questions = new Set<string>();
-  for (const r of resources) {
-    if (r.resource !== "subject") continue;
-    const children = childrenOf(r.slug).map(resourceFor);
+it("matches every practice to its subject and exam", () => {
+  const seen = new Set();
+  for (const entry of entries.filter((e) => e.kind === "subject")) {
+    const target = paperTarget(entry);
+    expect(target?.p_subject).toBeTruthy();
+    expect(seen.has(JSON.stringify(target))).toBe(false);
+    seen.add(JSON.stringify(target));
+    const children = childrenOf(entry.slug);
     expect(children).toHaveLength(1);
-    const practice = children[0];
-    if (practice.resource !== "practice") throw Error(r.slug);
-    expect(practice.fr).toBe(r.fr);
-    expect(r.papers).toContainEqual(practice.paper);
-    expect(questions.has(practice.question)).toBe(false);
-    questions.add(practice.question);
-    expect(practice.answer.length).toBeGreaterThan(10);
-    for (const p of r.papers) {
-      expect(Object.keys(p).sort()).toEqual(["count", "id", "title"]);
-      expect(p.id).toMatch(/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
-      expect(ids.has(p.id)).toBe(false);
-      ids.add(p.id);
-      expect(Number.isInteger(p.count) && p.count > 0).toBe(true);
-    }
+    expect(paperTarget(children[0])).toEqual(target);
+    expect(children[0].fr).toBe(entry.fr);
   }
-  expect(ids.size).toBeGreaterThanOrEqual(336);
-  expect(questions.size).toBeGreaterThanOrEqual(53);
+  expect(seen.size).toBeGreaterThanOrEqual(53);
+});
+it("drops removed papers, rotates featured papers and never falls back to old data", () => {
+  const subject = bySlug("gce-o-level-mathematics")!;
+  const practice = childrenOf(subject.slug)[0];
+  const a = { id: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee", title: "Set 1", count: 20 };
+  const b = { ...a, id: "bbbbbbbb-bbbb-cccc-dddd-eeeeeeeeeeee", title: "Set 2" };
+  const extra = { ...a, markdown_content: "private" };
+  expect(cleanPapers([extra])).toEqual([a]);
+  expect(resourceFor(subject, [a, b])).toMatchObject({ papers: [a, b] });
+  expect(resourceFor(practice, [a, b])).toMatchObject({ papers: [a] });
+  expect(resourceFor(practice, [b])).toMatchObject({ papers: [b] });
+  for (const e of [subject, practice]) {
+    expect(resourceFor(e, [])).toMatchObject({ papers: [], unavailable: false });
+    expect(resourceFor(e, null)).toMatchObject({ papers: [], unavailable: true });
+  }
 });

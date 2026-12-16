@@ -1,17 +1,39 @@
 import catalog from "./revision-catalog.json";
 import articles from "./revision-strategies.json" with { type: "json" };
-import type { Entry } from "./revision-directory";
-type Paper = { id: string; title: string; count: number };
+import { bySlug, type Entry } from "./revision-directory";
+export type Paper = { id: string; title: string; count: number };
 type Subject = {
   subject: string;
   unit: string;
   method: string;
   example: string;
   trap: string;
-  papers: Paper[];
 };
-type Practice = { focus: string; question: string; answer: string; paper: Paper };
-export function resourceFor(entry: Entry) {
+type Practice = { focus: string; question: string; answer: string };
+
+export function paperTarget(entry: Entry) {
+  const parent = entry.kind === "practice" ? bySlug(entry.parent) : entry;
+  if (!parent || parent.kind !== "subject") return null;
+  const item = (catalog as Record<string, Subject | Practice>)[parent.slug];
+  if (!item || !("subject" in item)) throw new Error("Missing subject");
+  return { p_exam: parent.parent, p_subject: item.subject };
+}
+export function cleanPapers(rows: Paper[]): Paper[] {
+  return rows.map(({ id, title, count }) => {
+    if (
+      !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id) ||
+      typeof title !== "string" ||
+      !title.trim() ||
+      !Number.isInteger(count) ||
+      count < 0
+    )
+      throw new Error("Invalid preview");
+    return { id, title, count };
+  });
+}
+export function resourceFor(entry: Entry, previews: Paper[] | null = []) {
+  const papers = previews ?? [];
+
   const { slug, title, fr } = entry;
   const item: Subject | Practice | undefined = (catalog as Record<string, Subject | Practice>)[
     slug
@@ -21,18 +43,27 @@ export function resourceFor(entry: Entry) {
     if (!article) throw new Error("Missing revision article");
     return { ...entry, resource: "strategy" as const, ...article };
   }
-  if ("papers" in item) {
+  if ("subject" in item) {
     const description = fr
-      ? `${title} · ${item.unit}. Exemple expliqué, erreur à éviter et ${item.papers.length} sujet${item.papers.length > 1 ? "s" : ""} d’entraînement à explorer.`
-      : `${title} practice questions on ${item.unit.toLowerCase()}. Study a worked example, check a common mistake and browse ${item.papers.length} practice set${item.papers.length === 1 ? "" : "s"}.`;
-    return { ...entry, ...item, resource: "subject" as const, description };
+      ? `${title} · ${item.unit}. Exemple expliqué, méthode de résolution et erreur à éviter.`
+      : `${title} practice on ${item.unit.toLowerCase()}. Study a worked example and learn how to avoid a common mistake.`;
+    return {
+      ...entry,
+      ...item,
+      resource: "subject" as const,
+      description,
+      papers,
+      unavailable: previews === null,
+    };
   }
   return {
     ...entry,
     ...item,
     resource: "practice" as const,
+    papers: papers.slice(0, 1),
+    unavailable: previews === null,
     description: fr
-      ? `${title}. Exercice corrigé en accès libre et aperçu du sujet de ${item.paper.count} blocs avec un plan de travail personnalisé.`
-      : `${title}. Try a free question with a worked solution and plan a timed session for ${item.paper.count} question blocks.`,
+      ? `${title}. Exercice gratuit avec correction expliquée étape par étape pour vérifier ta méthode.`
+      : `${title}. Try a free question, check your reasoning and compare your answer with the worked solution.`,
   };
 }
