@@ -1,4 +1,4 @@
-export const SITE_URL = "https://studyspark.cm";
+export const SITE_URL = "https://studysparkedu.com";
 export const SITE_NAME = "StudySpark";
 export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 
