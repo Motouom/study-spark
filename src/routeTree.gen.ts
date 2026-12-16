@@ -50,6 +50,7 @@ import { Route as FrPrivacyRouteImport } from './routes/fr.privacy'
 import { Route as FrRefundRouteImport } from './routes/fr.refund'
 import { Route as FrTarifsRouteImport } from './routes/fr.tarifs'
 import { Route as FrTermsRouteImport } from './routes/fr.terms'
+import { Route as RevisionExamRouteImport } from './routes/revision.$exam'
 import { Route as AppCourseDocumentIdRouteImport } from './routes/_app.course.$documentId'
 import { Route as AppQuizSetupRouteImport } from './routes/_app.quiz.setup'
 import { Route as ApiAccountDataExportRouteImport } from './routes/api.account.data-export'
@@ -59,6 +60,7 @@ import { Route as ApiAiHealthRouteImport } from './routes/api.ai.health'
 import { Route as ApiAiLearningPathRouteImport } from './routes/api.ai.learning-path'
 import { Route as ApiAiProgressInsightRouteImport } from './routes/api.ai.progress-insight'
 import { Route as ApiPaymentsHistoryRouteImport } from './routes/api.payments.history'
+import { Route as FrRevisionExamRouteImport } from './routes/fr.revision.$exam'
 import { Route as ApiPaymentsFapshiInitiateRouteImport } from './routes/api.payments.fapshi.initiate'
 import { Route as ApiPaymentsFapshiVerifyRouteImport } from './routes/api.payments.fapshi.verify'
 import { Route as ApiPaymentsFapshiWebhookRouteImport } from './routes/api.payments.fapshi.webhook'
@@ -272,6 +274,11 @@ const FrTermsRoute = FrTermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => FrRoute,
 } as any)
+const RevisionExamRoute = RevisionExamRouteImport.update({
+  id: '/revision/$exam',
+  path: '/revision/$exam',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppCourseDocumentIdRoute = AppCourseDocumentIdRouteImport.update({
   id: '/course/$documentId',
   path: '/course/$documentId',
@@ -316,6 +323,11 @@ const ApiPaymentsHistoryRoute = ApiPaymentsHistoryRouteImport.update({
   id: '/api/payments/history',
   path: '/api/payments/history',
   getParentRoute: () => rootRouteImport,
+} as any)
+const FrRevisionExamRoute = FrRevisionExamRouteImport.update({
+  id: '/revision/$exam',
+  path: '/revision/$exam',
+  getParentRoute: () => FrRoute,
 } as any)
 const ApiPaymentsFapshiInitiateRoute =
   ApiPaymentsFapshiInitiateRouteImport.update({
@@ -375,6 +387,7 @@ export interface FileRoutesByFullPath {
   '/fr/refund': typeof FrRefundRoute
   '/fr/tarifs': typeof FrTarifsRoute
   '/fr/terms': typeof FrTermsRoute
+  '/revision/$exam': typeof RevisionExamRoute
   '/control-panel-9k3x/': typeof ControlPanel9k3xIndexRoute
   '/course/$documentId': typeof AppCourseDocumentIdRoute
   '/quiz/setup': typeof AppQuizSetupRoute
@@ -385,6 +398,7 @@ export interface FileRoutesByFullPath {
   '/api/ai/learning-path': typeof ApiAiLearningPathRoute
   '/api/ai/progress-insight': typeof ApiAiProgressInsightRoute
   '/api/payments/history': typeof ApiPaymentsHistoryRoute
+  '/fr/revision/$exam': typeof FrRevisionExamRoute
   '/api/payments/fapshi/initiate': typeof ApiPaymentsFapshiInitiateRoute
   '/api/payments/fapshi/verify': typeof ApiPaymentsFapshiVerifyRoute
   '/api/payments/fapshi/webhook': typeof ApiPaymentsFapshiWebhookRoute
@@ -428,6 +442,7 @@ export interface FileRoutesByTo {
   '/fr/refund': typeof FrRefundRoute
   '/fr/tarifs': typeof FrTarifsRoute
   '/fr/terms': typeof FrTermsRoute
+  '/revision/$exam': typeof RevisionExamRoute
   '/control-panel-9k3x': typeof ControlPanel9k3xIndexRoute
   '/course/$documentId': typeof AppCourseDocumentIdRoute
   '/quiz/setup': typeof AppQuizSetupRoute
@@ -438,6 +453,7 @@ export interface FileRoutesByTo {
   '/api/ai/learning-path': typeof ApiAiLearningPathRoute
   '/api/ai/progress-insight': typeof ApiAiProgressInsightRoute
   '/api/payments/history': typeof ApiPaymentsHistoryRoute
+  '/fr/revision/$exam': typeof FrRevisionExamRoute
   '/api/payments/fapshi/initiate': typeof ApiPaymentsFapshiInitiateRoute
   '/api/payments/fapshi/verify': typeof ApiPaymentsFapshiVerifyRoute
   '/api/payments/fapshi/webhook': typeof ApiPaymentsFapshiWebhookRoute
@@ -484,6 +500,7 @@ export interface FileRoutesById {
   '/fr/refund': typeof FrRefundRoute
   '/fr/tarifs': typeof FrTarifsRoute
   '/fr/terms': typeof FrTermsRoute
+  '/revision/$exam': typeof RevisionExamRoute
   '/control-panel-9k3x/': typeof ControlPanel9k3xIndexRoute
   '/_app/course/$documentId': typeof AppCourseDocumentIdRoute
   '/_app/quiz/setup': typeof AppQuizSetupRoute
@@ -494,6 +511,7 @@ export interface FileRoutesById {
   '/api/ai/learning-path': typeof ApiAiLearningPathRoute
   '/api/ai/progress-insight': typeof ApiAiProgressInsightRoute
   '/api/payments/history': typeof ApiPaymentsHistoryRoute
+  '/fr/revision/$exam': typeof FrRevisionExamRoute
   '/api/payments/fapshi/initiate': typeof ApiPaymentsFapshiInitiateRoute
   '/api/payments/fapshi/verify': typeof ApiPaymentsFapshiVerifyRoute
   '/api/payments/fapshi/webhook': typeof ApiPaymentsFapshiWebhookRoute
@@ -540,6 +558,7 @@ export interface FileRouteTypes {
     | '/fr/refund'
     | '/fr/tarifs'
     | '/fr/terms'
+    | '/revision/$exam'
     | '/control-panel-9k3x/'
     | '/course/$documentId'
     | '/quiz/setup'
@@ -550,6 +569,7 @@ export interface FileRouteTypes {
     | '/api/ai/learning-path'
     | '/api/ai/progress-insight'
     | '/api/payments/history'
+    | '/fr/revision/$exam'
     | '/api/payments/fapshi/initiate'
     | '/api/payments/fapshi/verify'
     | '/api/payments/fapshi/webhook'
@@ -593,6 +613,7 @@ export interface FileRouteTypes {
     | '/fr/refund'
     | '/fr/tarifs'
     | '/fr/terms'
+    | '/revision/$exam'
     | '/control-panel-9k3x'
     | '/course/$documentId'
     | '/quiz/setup'
@@ -603,6 +624,7 @@ export interface FileRouteTypes {
     | '/api/ai/learning-path'
     | '/api/ai/progress-insight'
     | '/api/payments/history'
+    | '/fr/revision/$exam'
     | '/api/payments/fapshi/initiate'
     | '/api/payments/fapshi/verify'
     | '/api/payments/fapshi/webhook'
@@ -648,6 +670,7 @@ export interface FileRouteTypes {
     | '/fr/refund'
     | '/fr/tarifs'
     | '/fr/terms'
+    | '/revision/$exam'
     | '/control-panel-9k3x/'
     | '/_app/course/$documentId'
     | '/_app/quiz/setup'
@@ -658,6 +681,7 @@ export interface FileRouteTypes {
     | '/api/ai/learning-path'
     | '/api/ai/progress-insight'
     | '/api/payments/history'
+    | '/fr/revision/$exam'
     | '/api/payments/fapshi/initiate'
     | '/api/payments/fapshi/verify'
     | '/api/payments/fapshi/webhook'
@@ -674,6 +698,7 @@ export interface RootRouteChildren {
   SigninRoute: typeof SigninRoute
   TermsRoute: typeof TermsRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
+  RevisionExamRoute: typeof RevisionExamRoute
   ApiAccountDataExportRoute: typeof ApiAccountDataExportRoute
   ApiAiChatRoute: typeof ApiAiChatRoute
   ApiAiFormatPaperRoute: typeof ApiAiFormatPaperRoute
@@ -975,6 +1000,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrTermsRouteImport
       parentRoute: typeof FrRoute
     }
+    '/revision/$exam': {
+      id: '/revision/$exam'
+      path: '/revision/$exam'
+      fullPath: '/revision/$exam'
+      preLoaderRoute: typeof RevisionExamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app/course/$documentId': {
       id: '/_app/course/$documentId'
       path: '/course/$documentId'
@@ -1037,6 +1069,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/payments/history'
       preLoaderRoute: typeof ApiPaymentsHistoryRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/fr/revision/$exam': {
+      id: '/fr/revision/$exam'
+      path: '/revision/$exam'
+      fullPath: '/fr/revision/$exam'
+      preLoaderRoute: typeof FrRevisionExamRouteImport
+      parentRoute: typeof FrRoute
     }
     '/api/payments/fapshi/initiate': {
       id: '/api/payments/fapshi/initiate'
@@ -1151,6 +1190,7 @@ interface FrRouteChildren {
   FrRefundRoute: typeof FrRefundRoute
   FrTarifsRoute: typeof FrTarifsRoute
   FrTermsRoute: typeof FrTermsRoute
+  FrRevisionExamRoute: typeof FrRevisionExamRoute
 }
 
 const FrRouteChildren: FrRouteChildren = {
@@ -1158,6 +1198,7 @@ const FrRouteChildren: FrRouteChildren = {
   FrRefundRoute: FrRefundRoute,
   FrTarifsRoute: FrTarifsRoute,
   FrTermsRoute: FrTermsRoute,
+  FrRevisionExamRoute: FrRevisionExamRoute,
 }
 
 const FrRouteWithChildren = FrRoute._addFileChildren(FrRouteChildren)
@@ -1173,6 +1214,7 @@ const rootRouteChildren: RootRouteChildren = {
   SigninRoute: SigninRoute,
   TermsRoute: TermsRoute,
   AuthCallbackRoute: AuthCallbackRoute,
+  RevisionExamRoute: RevisionExamRoute,
   ApiAccountDataExportRoute: ApiAccountDataExportRoute,
   ApiAiChatRoute: ApiAiChatRoute,
   ApiAiFormatPaperRoute: ApiAiFormatPaperRoute,

@@ -1,4 +1,11 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import {
+  Outlet,
+  useRouterState,
+  Link,
+  createRootRoute,
+  HeadContent,
+  Scripts,
+} from "@tanstack/react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { useEffect } from "react";
 import {
@@ -97,13 +104,7 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: siteTitle },
       { name: "description", content: siteDescription },
-      { name: "robots", content: "index, follow" },
-      { name: "googlebot", content: "index, follow, max-image-preview:large" },
-      {
-        name: "keywords",
-        content:
-          "StudySpark, Cameroon GCE, Cameroon past questions, GCE Advanced Level, GCE Ordinary Level, BEPC Cameroun, Probatoire Cameroun, Baccalaureat Cameroun, Terminale, Premiere, sujets Cameroun, revision app Cameroon",
-      },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "author", content: "StudySpark" },
       { name: "application-name", content: SITE_NAME },
       { name: "apple-mobile-web-app-title", content: SITE_NAME },
@@ -134,11 +135,7 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/icons/apple-touch-icon.png" },
-      {
-        rel: "icon",
-        type: "image/svg+xml",
-        href: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23282622'/%3E%3Cpath d='M18 17h28v30H18z' fill='none' stroke='%23fff7ed' stroke-width='5'/%3E%3Cpath d='M25 28h14M25 38h10' stroke='%23fff7ed' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E",
-      },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: "/icons/icon-192.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -148,6 +145,9 @@ export const Route = createRootRoute({
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  const french = useRouterState({
+    select: (state) => /^\/fr(?:\/|$)/.test(state.location.pathname),
+  });
   // Inline script runs synchronously before first paint to prevent flash of wrong theme
   const themeScript = `
     (function(){
@@ -162,7 +162,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
   `.trim();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={french ? "fr-CM" : "en-CM"} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -180,8 +180,14 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
+  const path = useRouterState({ select: (state) => state.location.pathname });
+  const fixed = /^\/fr(?:\/|$)/.test(path)
+    ? "fr"
+    : /^\/(?:terms|privacy|refund|revision\/[^/]+)?\/?$/.test(path)
+      ? "en"
+      : undefined;
   return (
-    <I18nProvider>
+    <I18nProvider fixed={fixed}>
       <Outlet />
     </I18nProvider>
   );

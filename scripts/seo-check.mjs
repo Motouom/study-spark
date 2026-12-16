@@ -1,0 +1,145 @@
+// Run from repository root with Node 22.18+ after pnpm build.
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync } from "node:fs";
+import { guides, guidePath } from "../src/lib/guides.ts";
+import { canonicalUrl, alternateLinks } from "../src/lib/seo.ts";
+const pairs = [
+  ["/", "/fr"],
+  ["/pricing", "/fr/tarifs"],
+  ...["terms", "privacy", "refund"].map((x) => ["/" + x, "/fr/" + x]),
+];
+const paths = [...pairs.flat(), ...guides.map(guidePath)];
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ...paths.map((path) => {
+    const pair = pairs.find((p) => p.includes(path));
+    const links = pair
+      ? alternateLinks(...pair).map(
+          (l) =>
+            '    <xhtml:link rel="alternate" hreflang="' + l.hrefLang + '" href="' + l.href + '"/>',
+        )
+      : [];
+    return ["  <url>", "    <loc>" + canonicalUrl(path) + "</loc>", ...links, "  </url>"].join(
+      "\n",
+    );
+  }),
+  "</urlset>",
+  "",
+].join("\n");
+if (process.argv.includes("--write")) {
+  writeFileSync("public/sitemap.xml", sitemap);
+  process.exit(0);
+}
+assert.equal(
+  readFileSync("public/sitemap.xml", "utf8"),
+  sitemap,
+  "Run node scripts/seo-check.mjs --write",
+);
+const live = process.argv.includes("--live");
+const app = live
+  ? null
+  : (await import("../.vercel/output/functions/__server.func/index.mjs")).default;
+if (live) {
+  const response = await fetch(canonicalUrl("/sitemap.xml"));
+  assert.equal(await response.text(), sitemap);
+  const robots = await fetch(canonicalUrl("/robots.txt"));
+  assert.equal(await robots.text(), readFileSync("public/robots.txt", "utf8"));
+}
+const titles = new Set(),
+  descriptions = new Set();
+let failed = 0;
+for (const path of [
+  ...paths,
+  "/signin",
+  "/dashboard",
+  "/library",
+  "/courses",
+  "/course/example",
+  "/quiz",
+  "/quiz/setup",
+  "/onboarding",
+  "/progress",
+  "/notifications",
+  "/search",
+  "/support",
+  "/leaderboard",
+  "/achievements",
+  "/learning-path",
+  "/streak",
+  "/cheatsheets",
+  "/chat",
+  "/settings",
+  "/auth/callback",
+  "/revision/missing",
+  "/fr/revision/missing",
+  "/missing-page",
+]) {
+  try {
+    const req = new Request(canonicalUrl(path), {
+      headers: { accept: "text/html" },
+      redirect: "manual",
+    });
+    const response = live ? await fetch(req) : await app.fetch(req, { waitUntil() {} });
+    const html = await response.text();
+    const head = html.split("</head>")[0];
+    const tags = head.match(/<(?:meta|link) [^>]*>/gi) ?? [];
+    const attr = (s, k) => s?.match(new RegExp(" " + k + '="([^"]*)"', "i"))?.[1];
+    const values = (k, v, field) => tags.filter((t) => attr(t, k) === v).map((t) => attr(t, field));
+    const robots = values("name", "robots", "content");
+    console.log(path, response.status, robots, values("rel", "canonical", "href"));
+    if (path.includes("missing")) {
+      assert.equal(response.status, 404);
+      continue;
+    }
+    if (!paths.includes(path)) {
+      assert.ok(
+        robots.some((x) => x.includes("noindex")) ||
+          [301, 302, 303, 307, 308, 401, 403].includes(response.status),
+      );
+      continue;
+    }
+    assert.equal(response.status, 200);
+    assert.match(
+      html,
+      new RegExp('<html[^>]*lang="' + (path.startsWith("/fr") ? "fr" : "en") + '-CM"'),
+    );
+    assert.deepEqual(robots, ["index, follow, max-image-preview:large"]);
+    assert.deepEqual(values("rel", "canonical", "href"), [canonicalUrl(path)]);
+    assert.deepEqual(values("property", "og:url", "content"), [canonicalUrl(path)]);
+    assert.deepEqual(values("property", "og:image", "content"), [canonicalUrl("/og-image.png")]);
+    const pair = pairs.find((p) => p.includes(path));
+    if (pair)
+      for (const link of alternateLinks(...pair))
+        assert.deepEqual(values("hreflang", link.hrefLang, "href"), [link.href]);
+    assert.deepEqual(
+      values("rel", "alternate", "href").sort(),
+      pair
+        ? alternateLinks(...pair)
+            .map((x) => x.href)
+            .sort()
+        : [],
+    );
+    assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
+    const title = [...head.matchAll(/<title>(.*?)<\/title>/g)];
+    assert.equal(title.length, 1);
+    assert.ok(!titles.has(title[0][1]));
+    titles.add(title[0][1]);
+    const desc = values("name", "description", "content");
+    assert.equal(desc.length, 1);
+    assert.ok(desc[0] && !descriptions.has(desc[0]));
+    descriptions.add(desc[0]);
+    const schemas = [
+      ...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs),
+    ].map((m) => JSON.parse(m[1]));
+    if (path.includes("revision/") || ["/", "/fr", "/pricing", "/fr/tarifs"].includes(path))
+      assert.ok(schemas.length);
+    if (path === "/" || path === "/fr")
+      for (const g of guides.filter((g) => g.fr === (path === "/fr")))
+        assert.ok(html.includes('href="' + guidePath(g) + '"'));
+  } catch (e) {
+    failed++;
+    console.error(path, e.message);
+  }
+}
+if (failed) process.exitCode = 1;

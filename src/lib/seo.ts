@@ -14,10 +14,35 @@ export const FRENCH_SEO_DESCRIPTION =
   "StudySpark aide les élèves du Cameroun à préparer le BEPC, le Probatoire et le Baccalauréat avec des sujets protégés, des cours par thème, des fiches de révision et un suivi de progression.";
 
 export function canonicalUrl(path = "/") {
-  return `${SITE_URL}${path === "/" ? "" : path}`;
+  return new URL(path, SITE_URL).href;
 }
 
 export function jsonLdScript(schema: unknown) {
+  const obj = schema as Record<string, unknown>;
+  if (obj?.["@type"] === "SoftwareApplication") {
+    const publisher = {
+      "@type": "Organization",
+      "@id": SITE_URL + "/#organization",
+      name: SITE_NAME,
+      url: canonicalUrl(),
+      logo: canonicalUrl("/icons/icon-512.png"),
+    };
+    schema = {
+      "@context": "https://schema.org",
+      "@graph": [
+        publisher,
+        {
+          "@type": "WebSite",
+          "@id": SITE_URL + "/#website",
+          name: SITE_NAME,
+          url: canonicalUrl(),
+          inLanguage: ["en-CM", "fr-CM"],
+          publisher: { "@id": publisher["@id"] },
+        },
+        { ...obj, "@id": SITE_URL + "/#app", publisher: { "@id": publisher["@id"] } },
+      ],
+    };
+  }
   return JSON.stringify(schema).replace(/</g, "\\u003c");
 }
 
@@ -35,7 +60,7 @@ export function educationalAppSchema() {
     "@type": "SoftwareApplication",
     name: SITE_NAME,
     applicationCategory: "EducationalApplication",
-    operatingSystem: "Web, Android, iOS",
+    operatingSystem: "Web",
     url: SITE_URL,
     image: OG_IMAGE_URL,
     description: DEFAULT_SEO_DESCRIPTION,
@@ -97,7 +122,8 @@ export function educationalAppSchema() {
 export function frenchEducationalAppSchema() {
   return {
     ...educationalAppSchema(),
-    name: "StudySpark Cameroun",
+    name: SITE_NAME,
+    offers: undefined,
     url: canonicalUrl("/fr"),
     description: FRENCH_SEO_DESCRIPTION,
     inLanguage: "fr-CM",
@@ -118,72 +144,43 @@ export function frenchEducationalAppSchema() {
   };
 }
 
-export function pricingSchema() {
+export function pricingSchema(french = false) {
+  const url = canonicalUrl(french ? "/fr/tarifs" : "/pricing");
+  const offers = educationalAppSchema().offers.map((offer, i) => ({
+    ...offer,
+    url,
+    name: french ? ["Aperçu gratuit", "Premium mensuel"][i] : offer.name,
+  }));
+  if (!french)
+    offers.push({
+      "@type": "Offer",
+      name: "Premium yearly",
+      price: "12000",
+      priceCurrency: "XAF",
+      url,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: "12000",
+        priceCurrency: "XAF",
+        billingDuration: "P1Y",
+      },
+    });
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: "StudySpark Premium",
-    image: OG_IMAGE_URL,
-    description:
-      "Premium Cameroon GCE revision access with protected papers, topic courses, exam cheatsheets, AI-guided learning paths, and progress analytics.",
-    brand: {
-      "@type": "Brand",
+    "@type": "WebPage",
+    url,
+    name: french ? "Tarifs StudySpark" : "StudySpark pricing",
+    inLanguage: french ? "fr-CM" : "en-CM",
+    mainEntity: {
+      "@type": "SoftwareApplication",
+      "@id": SITE_URL + "/#app",
       name: SITE_NAME,
-    },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "XAF",
-      lowPrice: "0",
-      highPrice: "12000",
-      offerCount: 2,
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Free preview",
-          price: "0",
-          priceCurrency: "XAF",
-          availability: "https://schema.org/InStock",
-          url: canonicalUrl("/pricing"),
-        },
-        {
-          "@type": "Offer",
-          name: "Premium monthly",
-          price: "1500",
-          priceCurrency: "XAF",
-          availability: "https://schema.org/InStock",
-          url: canonicalUrl("/pricing"),
-        },
-      ],
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Web",
+      offers,
     },
   };
 }
-
 export function frenchPricingSchema() {
-  return {
-    ...pricingSchema(),
-    name: "StudySpark Premium Cameroun",
-    description:
-      "Accès premium pour la révision BEPC, Probatoire et Baccalauréat au Cameroun avec sujets protégés, cours par thème, fiches de révision et parcours guidé.",
-    offers: {
-      ...pricingSchema().offers,
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Aperçu gratuit",
-          price: "0",
-          priceCurrency: "XAF",
-          availability: "https://schema.org/InStock",
-          url: canonicalUrl("/fr/tarifs"),
-        },
-        {
-          "@type": "Offer",
-          name: "Premium mensuel",
-          price: "1500",
-          priceCurrency: "XAF",
-          availability: "https://schema.org/InStock",
-          url: canonicalUrl("/fr/tarifs"),
-        },
-      ],
-    },
-  };
+  return pricingSchema(true);
 }

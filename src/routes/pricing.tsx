@@ -13,6 +13,7 @@ import { track } from "@/lib/analytics";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { title: "StudySpark Pricing - Cameroon GCE and Francophone revision" },
       {
         name: "description",
@@ -27,11 +28,6 @@ export const Route = createFileRoute("/pricing")({
         property: "og:description",
         content:
           "Start free and upgrade when you need unlimited protected GCE, BEPC, Probatoire, and Baccalaureat papers with guided revision.",
-      },
-      {
-        name: "keywords",
-        content:
-          "StudySpark pricing Cameroon, GCE revision Cameroon, Baccalaureat revision Cameroun, BEPC Cameroun, Probatoire Cameroun, Terminale revision, Premiere revision, sujets proteges Cameroun",
       },
       { property: "og:url", content: canonicalUrl("/pricing") },
       { property: "og:image", content: OG_IMAGE_URL },

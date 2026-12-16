@@ -19,13 +19,9 @@ const description =
 export const Route = createFileRoute("/fr/tarifs")({
   head: () => ({
     meta: [
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { title: "Tarifs StudySpark - Révision BEPC, Probatoire et Baccalauréat" },
       { name: "description", content: description },
-      {
-        name: "keywords",
-        content:
-          "tarifs StudySpark Cameroun, révision BEPC Cameroun, révision Probatoire, révision Baccalauréat, sujets protégés Cameroun, cours Terminale Cameroun",
-      },
       {
         property: "og:title",
         content: "Tarifs StudySpark pour les élèves francophones du Cameroun",

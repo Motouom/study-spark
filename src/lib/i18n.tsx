@@ -1053,8 +1053,12 @@ function detectInitialLocale(): Locale {
   return window.navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en";
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(detectInitialLocale);
+export function I18nProvider({ children, fixed }: { children: ReactNode; fixed?: Locale }) {
+  const [preferred, setLocaleState] = useState<Locale>("en");
+  useEffect(() => {
+    setLocaleState(detectInitialLocale());
+  }, []);
+  const locale = fixed ?? preferred;
 
   const setLocale = useCallback((nextLocale: Locale) => {
     setLocaleState(nextLocale);
@@ -1062,7 +1066,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = locale;
+    document.documentElement.lang = locale + "-CM";
   }, [locale]);
 
   const t = useCallback(

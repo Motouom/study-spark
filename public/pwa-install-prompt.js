@@ -57,6 +57,8 @@
   }
 
   function canShowPrompt() {
+    // Keep public reading and sign-in flows free of install overlays.
+    if (/^\/(?:fr(?:\/.*)?|revision\/.*|pricing|terms|privacy|refund|signin|auth\/.*)?\/?$/.test(window.location.pathname)) return false;
     if (isStandalone()) return false;
     if (storageNumber(ACCEPTED_KEY)) return false;
     return true;
@@ -247,7 +249,7 @@
 
   // Show the prompt again whenever the visitor moves to another page in the app.
   function onAppNavigation() {
-    if (!canShowPrompt()) return;
+    if (!canShowPrompt()) return removePrompt();
     window.setTimeout(createPrompt, 1500);
   }
 

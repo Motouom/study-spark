@@ -1,27 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://studysparkedu.com/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-CM" href="https://studysparkedu.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://studysparkedu.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studysparkedu.com/"/>
   </url>
   <url>
     <loc>https://studysparkedu.com/fr</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-CM" href="https://studysparkedu.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://studysparkedu.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studysparkedu.com/"/>
   </url>
   <url>
     <loc>https://studysparkedu.com/pricing</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-CM" href="https://studysparkedu.com/pricing"/>
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://studysparkedu.com/fr/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studysparkedu.com/pricing"/>
   </url>
   <url>
     <loc>https://studysparkedu.com/fr/tarifs</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-CM" href="https://studysparkedu.com/pricing"/>
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://studysparkedu.com/fr/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studysparkedu.com/pricing"/>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en-CM" href="https://studysparkedu.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://studysparkedu.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studysparkedu.com/terms"/>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/fr/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en-CM" href="https://studysparkedu.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://studysparkedu.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studysparkedu.com/terms"/>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en-CM" href="https://studysparkedu.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://studysparkedu.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studysparkedu.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/fr/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en-CM" href="https://studysparkedu.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://studysparkedu.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studysparkedu.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/refund</loc>
+    <xhtml:link rel="alternate" hreflang="en-CM" href="https://studysparkedu.com/refund"/>
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://studysparkedu.com/fr/refund"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studysparkedu.com/refund"/>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/fr/refund</loc>
+    <xhtml:link rel="alternate" hreflang="en-CM" href="https://studysparkedu.com/refund"/>
+    <xhtml:link rel="alternate" hreflang="fr-CM" href="https://studysparkedu.com/fr/refund"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studysparkedu.com/refund"/>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/revision/cameroon-gce-o-level</loc>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/revision/cameroon-gce-a-level</loc>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/fr/revision/bepc-cameroun</loc>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/fr/revision/probatoire-cameroun</loc>
+  </url>
+  <url>
+    <loc>https://studysparkedu.com/fr/revision/baccalaureat-cameroun</loc>
   </url>
 </urlset>
