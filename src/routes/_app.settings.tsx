@@ -1,3 +1,4 @@
+import { checkoutNotice, openCheckout, paymentRequest } from "@/lib/payment-client";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
 import { Input } from "@/components/ui/input";
@@ -120,7 +121,7 @@ const NOTIFICATION_OPTIONS: Array<{
 ];
 
 function SettingsPage() {
-  const { setLocale, t } = useI18n();
+  const { setLocale, t, locale } = useI18n();
   const navigate = useNavigate();
   const { user, loaded, profile: savedProfile, saveProfile } = useStudyProfile();
   const { subscription } = useSubscription();
@@ -182,25 +183,37 @@ function SettingsPage() {
     setSubjects([]);
   };
 
-  async function retryPayment(record: PaymentRecord) {
+  const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
+  async function retryPayment(record: PaymentRecord, checkOnly = false) {
+    if (!user || retryingId) return;
     setRetryingId(record.id);
     setRetryError(null);
+    setPaymentNotice(null);
     try {
-      const response = await fetch("/api/payments/fapshi/initiate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          interval: record.billing_interval === "yearly" ? "yearly" : "monthly",
-        }),
-      });
-      const payload = (await response.json()) as { checkoutUrl?: string; error?: string };
-      if (response.ok && payload.checkoutUrl) {
-        window.location.assign(payload.checkoutUrl);
+      if (checkOnly) {
+        const { ok, payload } = await paymentRequest(user.id, "verify", {
+          externalId: record.external_id,
+        });
+        if (!ok) throw new Error();
+        if (payload.status === "successful") {
+          window.location.reload();
+          return;
+        }
+        await refreshHistory();
+        setPaymentNotice(
+          t(
+            ["failed", "expired"].includes(payload.status)
+              ? "pricing.paymentNotConfirmed"
+              : "pricing.paymentPending",
+          ),
+        );
         return;
       }
-      throw new Error(payload.error ?? "Payment could not be started.");
-    } catch (error) {
-      setRetryError(error instanceof Error ? error.message : "Payment could not be started.");
+      const code = await openCheckout(user.id, record.billing_interval);
+      if (code !== "redirect") setRetryError(checkoutNotice(code, locale === "fr"));
+    } catch {
+      setRetryError(t("pricing.paymentCheckFailed"));
+    } finally {
       setRetryingId(null);
     }
   }
@@ -727,6 +740,7 @@ function SettingsPage() {
                   {retryError}
                 </p>
               )}
+              {paymentNotice && <p role="status">{paymentNotice}</p>}
               {!historyLoaded ? (
                 <p className="text-sm text-muted-foreground">Loading payment history...</p>
               ) : paymentHistory.length === 0 ? (
@@ -763,16 +777,36 @@ function SettingsPage() {
                             : ""}
                         </p>
                       </div>
-                      {(record.status === "failed" || record.status === "expired") && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          disabled={retryingId === record.id}
-                          onClick={() => retryPayment(record)}
-                        >
-                          {retryingId === record.id ? "Starting..." : "Retry payment"}
-                        </Button>
-                      )}
+                      {["created", "pending"].includes(record.status) &&
+                        record.provider_transaction_id && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={!!retryingId}
+                            onClick={() => retryPayment(record, true)}
+                          >
+                            {locale === "fr" ? "Vérifier" : "Check status"}
+                          </Button>
+                        )}
+                      {!premiumActive &&
+                        ["failed", "expired", "created"].includes(record.status) && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={!!retryingId}
+                            onClick={() => retryPayment(record)}
+                          >
+                            {retryingId === record.id
+                              ? "…"
+                              : record.status === "created"
+                                ? locale === "fr"
+                                  ? "Reprendre"
+                                  : "Resume"
+                                : locale === "fr"
+                                  ? "Réessayer"
+                                  : "Retry payment"}
+                          </Button>
+                        )}
                     </div>
                   ))}
                 </div>
