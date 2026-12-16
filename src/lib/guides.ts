@@ -132,6 +132,45 @@ export const guides = [
 ];
 
 export type Guide = (typeof guides)[number];
-export function guidePath(g: Guide) {
+export function guidePath(g: Pick<Guide, "slug" | "fr">) {
   return (g.fr ? "/fr" : "") + "/revision/" + g.slug;
 }
+
+export const topics = [
+  {
+    slug: "gce-o-level-maths-simultaneous-equations",
+    parent: "cameroon-gce-o-level",
+    title: "Cameroon GCE O Level Maths: simultaneous equations",
+    fr: false,
+  },
+  {
+    slug: "gce-o-level-physics-electricity",
+    parent: "cameroon-gce-o-level",
+    title: "Cameroon GCE O Level Physics: series and parallel circuits",
+    fr: false,
+  },
+  {
+    slug: "gce-a-level-maths-integration",
+    parent: "cameroon-gce-a-level",
+    title: "Cameroon GCE A Level Maths: integration and area",
+    fr: false,
+  },
+  {
+    slug: "bepc-maths-pythagore",
+    parent: "bepc-cameroun",
+    title: "BEPC Cameroun : exercices corrigés sur Pythagore",
+    fr: true,
+  },
+  {
+    slug: "probatoire-maths-probabilites",
+    parent: "probatoire-cameroun",
+    title: "Probatoire Cameroun : probabilités sans remise",
+    fr: true,
+  },
+  {
+    slug: "bac-d-maths-logarithme-neperien",
+    parent: "baccalaureat-cameroun",
+    title: "Bac D Cameroun : équations avec le logarithme népérien",
+    fr: true,
+  },
+];

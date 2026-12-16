@@ -1,14 +1,15 @@
 // Run from repository root with Node 22.18+ after pnpm build.
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
-import { guides, guidePath } from "../src/lib/guides.ts";
+import { guides, topics, guidePath } from "../src/lib/guides.ts";
 import { canonicalUrl, alternateLinks } from "../src/lib/seo.ts";
 const pairs = [
   ["/", "/fr"],
   ["/pricing", "/fr/tarifs"],
   ...["terms", "privacy", "refund"].map((x) => ["/" + x, "/fr/" + x]),
 ];
-const paths = [...pairs.flat(), ...guides.map(guidePath)];
+const paths = [...pairs.flat(), ...guides.map(guidePath), ...topics.map(guidePath)];
+assert.equal(new Set(paths).size, paths.length);
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
@@ -134,6 +135,21 @@ for (const path of [
     ].map((m) => JSON.parse(m[1]));
     if (path.includes("revision/") || ["/", "/fr", "/pricing", "/fr/tarifs"].includes(path))
       assert.ok(schemas.length);
+    for (const topic of topics) {
+      const parent = guides.find((g) => g.slug === topic.parent && g.fr === topic.fr);
+      assert.ok(parent);
+      if (path === guidePath(parent)) assert.ok(html.includes('href="' + guidePath(topic) + '"'));
+      if (path === guidePath(topic)) {
+        assert.ok(html.includes('href="' + guidePath(parent) + '"'));
+        assert.match(html, /<details[ >]/);
+        assert.match(html, /<summary[ >]/);
+        assert.ok(
+          schemas[0]["@graph"].some(
+            (x) => x["@type"] === "BreadcrumbList" && x.itemListElement.length === 3,
+          ),
+        );
+      }
+    }
     if (path === "/" || path === "/fr")
       for (const g of guides.filter((g) => g.fr === (path === "/fr")))
         assert.ok(html.includes('href="' + guidePath(g) + '"'));
