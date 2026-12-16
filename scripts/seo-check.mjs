@@ -44,6 +44,25 @@ assert.equal(
   "Run node scripts/seo-check.mjs --write",
 );
 const live = process.argv.includes("--live");
+// Local SSR checks exercise the real loader without credentials or network access.
+if (!live) {
+  process.env.VITE_SUPABASE_URL = "https://revision-test.invalid";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "local-test-only";
+  globalThis.fetch = async (input, init) => {
+    const req = new Request(input, init);
+    assert.equal(new URL(req.url).pathname, "/rest/v1/rpc/revision_paper_previews");
+    const { p_exam, p_subject } = await req.json();
+    assert.ok(p_exam && p_subject);
+    return Response.json([
+      {
+        id: "00000000-0000-4000-8000-000000000001",
+        title: "Practice set",
+        count: 12,
+        markdown_content: "never-include-this-field",
+      },
+    ]);
+  };
+}
 const app = live
   ? null
   : (await import("../.vercel/output/functions/__server.func/index.mjs")).default;
@@ -161,7 +180,7 @@ async function worker() {
             ),
           );
           if (entry.kind !== "strategy") assert.match(html, /href="\/course\/[a-f0-9-]+"/);
-          assert.doesNotMatch(html, /markdown_content/);
+          assert.doesNotMatch(html, /markdown_content|never-include-this-field/);
         }
       }
       for (const topic of topics) {

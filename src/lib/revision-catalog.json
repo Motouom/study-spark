@@ -4,2686 +4,635 @@
     "method": "Draw a timeline from purchase to disposal. Keep the asset cost separate from accumulated depreciation and compare the proceeds with the carrying amount on the sale date.",
     "example": "A machine costs 900,000 FCFA and has a residual value of 100,000 FCFA after four years. Straight-line depreciation is (900,000 − 100,000) ÷ 4 = 200,000 FCFA a year. After two full years the carrying amount is 500,000 FCFA.",
     "trap": "Residual value is deducted once when calculating the depreciable amount. Subtracting it again from the carrying amount understates the asset.",
-    "papers": [
-      {
-        "id": "16e20010-020f-127b-06f6-4a333e3bb8d0",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P1 SET 1",
-        "count": 24
-      },
-      {
-        "id": "fcb39a44-3468-83c3-dc9d-b7a1ab9207b0",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P1 SET 2",
-        "count": 24
-      },
-      {
-        "id": "a9947a71-d0ef-c5d3-bfde-940152704849",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P1 SET 3",
-        "count": 23
-      },
-      {
-        "id": "e2492cca-83e6-bf4e-e44f-18168699676f",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P2 SET 1",
-        "count": 8
-      },
-      {
-        "id": "5f0cd040-bbdb-c816-d571-9656f2f7a6a4",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P2 SET 2",
-        "count": 8
-      },
-      {
-        "id": "e682c2ae-19d6-6ffa-bc2d-44d136134ff1",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P2 SET 3",
-        "count": 8
-      },
-      {
-        "id": "9ffdd5a3-4c92-ba12-db31-eec04654c6eb",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P2 SET 4",
-        "count": 8
-      },
-      {
-        "id": "52b43005-815e-5cec-226f-4acd522283bf",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P2 SET 5",
-        "count": 8
-      },
-      {
-        "id": "be22ff26-06a3-d95d-da3a-e4e3c5d59603",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P2 SET 6",
-        "count": 8
-      },
-      {
-        "id": "ca171651-d71b-8060-e0f6-99af67df5819",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P2 SET 7",
-        "count": 8
-      },
-      {
-        "id": "be336215-22fc-6d1f-5b09-0fbe5a2b514b",
-        "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P2 SET 8",
-        "count": 8
-      }
-    ],
     "subject": "Accounting"
   },
   "gce-a-level-accounting-asset-disposal": {
     "focus": "Asset disposal",
     "question": "Equipment costs 600,000 FCFA. Its useful life is five years with no residual value. It is sold after three years for 265,000 FCFA. Find the gain or loss.",
-    "answer": "Annual depreciation is 120,000 FCFA. Three charges total 360,000 FCFA, leaving a carrying amount of 240,000 FCFA. Proceeds exceed this by 25,000 FCFA, a gain. At a sale price of 210,000 FCFA the result would instead be a 30,000 FCFA loss.",
-    "paper": {
-      "id": "16e20010-020f-127b-06f6-4a333e3bb8d0",
-      "title": "CAMEROON GCE ADVANCED LEVEL ACCOUNTING P1 SET 1",
-      "count": 24
-    }
+    "answer": "Annual depreciation is 120,000 FCFA. Three charges total 360,000 FCFA, leaving a carrying amount of 240,000 FCFA. Proceeds exceed this by 25,000 FCFA, a gain. At a sale price of 210,000 FCFA the result would instead be a 30,000 FCFA loss."
   },
   "gce-a-level-agricultural-science": {
     "unit": "Crop yields, land use and farm records",
     "method": "Compare harvests per unit of land before comparing income. Record the area actually harvested, the mass of saleable produce and the period covered.",
     "example": "A farm harvests 1,800 kg from 0.6 ha. Yield is 3,000 kg/ha. Another farm harvests 2,400 kg from 1 ha. The second harvest is larger, but the first farm produces 600 kg more per hectare.",
     "trap": "A greater yield does not establish greater profit. Compare seed, labour and transport costs too.",
-    "papers": [
-      {
-        "id": "aa386641-fe4e-54bf-bccc-80e360937655",
-        "title": "StudySpark Upper Sixth Agricultural Science — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "c80ee7a8-d324-57e0-aaf6-ed5af00201f5",
-        "title": "StudySpark Upper Sixth Agricultural Science — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "63dfbd83-7cd3-56c1-8875-b9527d0644eb",
-        "title": "StudySpark Upper Sixth Agricultural Science — Structured Challenge 2",
-        "count": 10
-      }
-    ],
     "subject": "Agricultural Science"
   },
   "gce-a-level-agricultural-science-marketable-yield": {
     "focus": "Marketable yield",
     "question": "A 0.8 ha plot produces 2,000 kg of maize. Transport losses are 8%. What mass is sold per hectare, and what is total revenue at 250 FCFA/kg?",
-    "answer": "Loss is 160 kg. The remaining 1,840 kg divided by 0.8 gives 2,300 kg/ha. Multiply the actual mass sold by 250 to get 460,000 FCFA. Using the yield per hectare for revenue would overstate the sale.",
-    "paper": {
-      "id": "aa386641-fe4e-54bf-bccc-80e360937655",
-      "title": "StudySpark Upper Sixth Agricultural Science — Objective Challenge 1",
-      "count": 20
-    }
+    "answer": "Loss is 160 kg. The remaining 1,840 kg divided by 0.8 gives 2,300 kg/ha. Multiply the actual mass sold by 250 to get 460,000 FCFA. Using the yield per hectare for revenue would overstate the sale."
   },
   "gce-a-level-biology": {
     "unit": "Water potential, osmosis and evidence",
     "method": "In a graph of percentage mass change against solution concentration, locate the zero crossing. Explain the direction of net water movement using water potential and a partially permeable membrane.",
     "example": "A tissue sample changes from 5.0 g to 5.4 g. Its percentage change is 0.4 ÷ 5.0 × 100 = 8%. A positive result is consistent with net water entry under the conditions tested.",
     "trap": "Zero net movement does not mean water molecules stop crossing the membrane.",
-    "papers": [
-      {
-        "id": "6bda5c7a-8137-5d01-8700-da0dfaed43f0",
-        "title": "StudySpark Upper Sixth Biology — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "2a00cdb6-d860-5832-88d5-48f90e3b1569",
-        "title": "StudySpark Upper Sixth Biology — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "64697c0f-43e5-5ffb-8997-750978668eba",
-        "title": "StudySpark Upper Sixth Biology — Structured Challenge 2",
-        "count": 10
-      },
-      {
-        "id": "ce0c38bd-0911-5e0b-b198-5f508e567edd",
-        "title": "StudySpark Upper Sixth Biology — Structured Challenge 3",
-        "count": 10
-      }
-    ],
     "subject": "Biology"
   },
   "gce-a-level-biology-interpreting-an-osmosis-graph": {
     "focus": "Interpreting an osmosis graph",
     "question": "A graph gives +4% mass change at 0.2 mol/L and −2% at 0.5 mol/L. Estimate the concentration for zero change using a straight line between the readings.",
-    "answer": "The drop to zero is four of the six percentage points between observations. Move four sixths of 0.3 mol/L from 0.2 mol/L. The estimate is 0.4 mol/L. It is an interpolation, so report it as an estimate rather than an exact observation.",
-    "paper": {
-      "id": "6bda5c7a-8137-5d01-8700-da0dfaed43f0",
-      "title": "StudySpark Upper Sixth Biology — Objective Challenge 1",
-      "count": 20
-    }
+    "answer": "The drop to zero is four of the six percentage points between observations. Move four sixths of 0.3 mol/L from 0.2 mol/L. The estimate is 0.4 mol/L. It is an interpolation, so report it as an estimate rather than an exact observation."
   },
   "gce-a-level-business-studies": {
     "unit": "Investment decisions and cash flow",
     "method": "Use a cumulative cash-flow column to find payback. Then compare the project's later inflows and risk before recommending an investment.",
     "example": "A project costs 1,200,000 FCFA. Net inflows of 500,000 and 400,000 leave 300,000 to recover. With 600,000 spread evenly through year three, recovery takes another half year. Payback is 2.5 years.",
     "trap": "Payback ignores cash received after recovery. It cannot by itself identify the most profitable project.",
-    "papers": [
-      {
-        "id": "4e44c731-0f76-30ea-008e-815e269dd296",
-        "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P1 SET 1",
-        "count": 22
-      },
-      {
-        "id": "363d075a-41b2-28b0-200e-363c831ef95c",
-        "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P1 SET 2",
-        "count": 21
-      },
-      {
-        "id": "b6b7ea58-dc07-50df-8a48-0b66a0da952c",
-        "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P1 SET 3",
-        "count": 25
-      },
-      {
-        "id": "72ec0eb4-9f2e-2a9d-d052-ba7ea8a60425",
-        "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P2 SET 1",
-        "count": 8
-      },
-      {
-        "id": "0c22c9a7-d971-423f-b642-ce42cd2ebe7a",
-        "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P2 SET 2",
-        "count": 8
-      },
-      {
-        "id": "fb0eb9f2-460f-00b4-1e47-e2afee002595",
-        "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P2 SET 3",
-        "count": 8
-      },
-      {
-        "id": "f673409b-b14f-21d9-5cbb-28e550f8fd69",
-        "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P2 SET 4",
-        "count": 8
-      },
-      {
-        "id": "cb477b18-7b35-824c-7037-ca3d2c4f462e",
-        "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P2 SET 5",
-        "count": 7
-      },
-      {
-        "id": "fdc3827c-42d3-2190-0810-37e6de18535f",
-        "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P2 SET 7",
-        "count": 8
-      },
-      {
-        "id": "ec00c3a5-bed2-1f3b-ba4d-b5c57101634d",
-        "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P2 SET 8",
-        "count": 8
-      }
-    ],
     "subject": "Business Studies"
   },
   "gce-a-level-business-studies-choosing-between-projects": {
     "focus": "Choosing between projects",
     "question": "Two projects cost 900,000 FCFA each. A returns 450,000 each year for three years. B returns 600,000, 300,000 and 700,000. Which pays back faster? Which produces more net cash?",
-    "answer": "Both recover the initial cost by the end of year two. A provides 1,350,000 in total and B provides 1,600,000. After cost, the surpluses are 450,000 and 700,000 FCFA respectively. B wins on total net cash if risk is comparable.",
-    "paper": {
-      "id": "4e44c731-0f76-30ea-008e-815e269dd296",
-      "title": "CAMEROON GCE ADVANCED LEVEL BUSINESS STUDIES P1 SET 1",
-      "count": 22
-    }
+    "answer": "Both recover the initial cost by the end of year two. A provides 1,350,000 in total and B provides 1,600,000. After cost, the surpluses are 450,000 and 700,000 FCFA respectively. B wins on total net cash if risk is comparable."
   },
   "gce-a-level-chemistry": {
     "unit": "Equilibrium constants and concentration",
     "method": "Balance the equation first. Write equilibrium concentrations in brackets and use the coefficients as powers. Keep a separate line for changes in concentration.",
     "example": "For H₂ + I₂ ⇌ 2HI, Kc = [HI]² ÷ ([H₂][I₂]). With concentrations 0.6, 0.2 and 0.3 mol/L for HI, H₂ and I₂ respectively, Kc = 0.36 ÷ 0.06 = 6.",
     "trap": "Doubling a coefficient changes an exponent. It does not put a multiplier before the concentration.",
-    "papers": [
-      {
-        "id": "41ea9789-2b9d-57f6-bab9-a69ce87214cf",
-        "title": "StudySpark Upper Sixth Chemistry — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "3020a002-cb97-52b7-bb63-d5b45a9838d9",
-        "title": "StudySpark Upper Sixth Chemistry — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "b9aadfd6-38d1-58cc-9332-82dc81b0d6a3",
-        "title": "StudySpark Upper Sixth Chemistry — Structured Challenge 2",
-        "count": 10
-      },
-      {
-        "id": "9f4f5fca-32f0-5a90-ba0f-8455cbffcd01",
-        "title": "StudySpark Upper Sixth Chemistry — Structured Challenge 3",
-        "count": 10
-      }
-    ],
     "subject": "Chemistry"
   },
   "gce-a-level-chemistry-equilibrium-expressions": {
     "focus": "Equilibrium expressions",
     "question": "For N₂O₄ ⇌ 2NO₂, equilibrium concentrations are 0.40 mol/L of N₂O₄ and 0.20 mol/L of NO₂. Find Kc and the value for the reverse reaction.",
-    "answer": "Kc = 0.20² ÷ 0.40 = 0.10 mol/L. Reversing the equation reverses the ratio, giving 10 L/mol. Check that the two numerical values multiply to one.",
-    "paper": {
-      "id": "41ea9789-2b9d-57f6-bab9-a69ce87214cf",
-      "title": "StudySpark Upper Sixth Chemistry — Objective Challenge 1",
-      "count": 20
-    }
+    "answer": "Kc = 0.20² ÷ 0.40 = 0.10 mol/L. Reversing the equation reverses the ratio, giving 10 L/mol. Check that the two numerical values multiply to one."
   },
   "gce-a-level-computer-science": {
     "unit": "Algorithms, binary search and trace tables",
     "method": "Write down the bounds, midpoint and comparison at each iteration. Binary search requires a sorted sequence and discards the midpoint after a failed comparison.",
     "example": "Find 19 in [3, 7, 11, 15, 19, 23, 27]. With indices 0 to 6, the first midpoint is 3. Value 15 is too small. Search 4 to 6, then 4 to 4 after comparing with 23. The target is at index 4.",
     "trap": "Updating the lower bound to mid instead of mid + 1 can leave a two-element search stuck.",
-    "papers": [
-      {
-        "id": "57e0ba14-e8d0-5918-b041-1d4a2aebc612",
-        "title": "StudySpark Upper Sixth Computer Science — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "67298169-ba79-50d4-b45c-b165e16611e1",
-        "title": "StudySpark Upper Sixth Computer Science — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "791098b1-9bcc-581c-b34b-3c5f02aa0035",
-        "title": "StudySpark Upper Sixth Computer Science — Structured Challenge 2",
-        "count": 10
-      }
-    ],
     "subject": "Computer Science"
   },
   "gce-a-level-computer-science-tracing-a-failed-search": {
     "focus": "Tracing a failed search",
     "question": "Using zero-based indexing and a midpoint rounded down, search for 8 in [2, 4, 6, 9, 12, 17]. Which values are compared, and when does the loop stop?",
-    "answer": "Bounds 0–5 give index 2 and value 6. Bounds 3–5 give index 4 and value 12. Bounds 3–3 give value 9. The upper bound becomes 2 while the lower bound is 3. The interval is empty, so return not found.",
-    "paper": {
-      "id": "57e0ba14-e8d0-5918-b041-1d4a2aebc612",
-      "title": "StudySpark Upper Sixth Computer Science — Objective Challenge 1",
-      "count": 20
-    }
+    "answer": "Bounds 0–5 give index 2 and value 6. Bounds 3–5 give index 4 and value 12. Bounds 3–3 give value 9. The upper bound becomes 2 while the lower bound is 3. The interval is empty, so return not found."
   },
   "gce-a-level-economics": {
     "unit": "Demand elasticity and revenue",
     "method": "State whether the question uses initial values or midpoints. Divide the percentage change in quantity by the percentage change in price, then interpret the magnitude.",
     "example": "At a market, price rises from 500 to 550 FCFA and weekly sales fall from 200 to 170. Using initial values, elasticity is −15% ÷ 10% = −1.5. Revenue falls from 100,000 to 93,500 FCFA.",
     "trap": "A negative sign records direction. The magnitude tells you whether demand is elastic or inelastic.",
-    "papers": [
-      {
-        "id": "28a9d5a5-dd4e-f8c4-0afa-181929e24d2a",
-        "title": "CAMEROON GCE ADVANCED LEVEL ECONOMICS P2 SET 4",
-        "count": 20
-      },
-      {
-        "id": "a295c523-d1cd-2b31-fe69-28fb3c90d602",
-        "title": "CAMEROON GCE ADVANCED LEVEL ECONOMICS P2 SET 5",
-        "count": 20
-      }
-    ],
     "subject": "Economics"
   },
   "gce-a-level-economics-a-price-cut-at-a-bookshop": {
     "focus": "A price cut at a bookshop",
     "question": "A bookshop cuts a price from 2,000 to 1,800 FCFA. Sales rise from 80 to 92 copies. Use initial values to calculate price elasticity and the revenue change.",
-    "answer": "Quantity increases by 12 ÷ 80 = 15%. Price falls by 10%, so elasticity is −1.5. Revenue moves from 160,000 to 165,600 FCFA, a gain of 5,600 FCFA. A conclusion about profit would also need cost data.",
-    "paper": {
-      "id": "28a9d5a5-dd4e-f8c4-0afa-181929e24d2a",
-      "title": "CAMEROON GCE ADVANCED LEVEL ECONOMICS P2 SET 4",
-      "count": 20
-    }
+    "answer": "Quantity increases by 12 ÷ 80 = 15%. Price falls by 10%, so elasticity is −1.5. Revenue moves from 160,000 to 165,600 FCFA, a gain of 5,600 FCFA. A conclusion about profit would also need cost data."
   },
   "gce-a-level-english-language": {
     "unit": "Audience, register and persuasive writing",
     "method": "Identify the audience and the action you want them to take. Replace vague praise with a concrete reason and use a closing sentence that makes the next step clear.",
     "example": "A notice reading “The library is excellent” gives no reason to attend. “Bring your maths exercise book to the library at 4 pm on Thursday for a guided correction session” supplies an action, time and purpose.",
     "trap": "A formal tone can still use short sentences. Inflated language often hides the point.",
-    "papers": [
-      {
-        "id": "bdc8f841-8ca0-5f9c-9b40-969e7ca246fb",
-        "title": "StudySpark Upper Sixth English Language — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "a64c6ebe-ae59-559c-ada2-4f6ac52231f3",
-        "title": "StudySpark Upper Sixth English Language — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "9d594bd9-7231-5801-894e-364ced2cbf76",
-        "title": "StudySpark Upper Sixth English Language — Structured Challenge 2",
-        "count": 10
-      }
-    ],
     "subject": "English Language"
   },
   "gce-a-level-english-language-editing-for-purpose": {
     "focus": "Editing for purpose",
     "question": "Rewrite “Guys, the meeting was a mess and nobody knew anything” as a neutral sentence for a report to the principal. Identify two changes.",
-    "answer": "One possible version is “The meeting ended without a decision because participants had not received the agenda.” This version suits a report if the missing agenda is established. Without that evidence, write “The meeting ended without a decision.” Remove the informal address and replace a sweeping judgement with an observable outcome.",
-    "paper": {
-      "id": "bdc8f841-8ca0-5f9c-9b40-969e7ca246fb",
-      "title": "StudySpark Upper Sixth English Language — Objective Challenge 1",
-      "count": 20
-    }
+    "answer": "One possible version is “The meeting ended without a decision because participants had not received the agenda.” This version suits a report if the missing agenda is established. Without that evidence, write “The meeting ended without a decision.” Remove the informal address and replace a sweeping judgement with an observable outcome."
   },
   "gce-a-level-food-science-and-nutrition": {
     "unit": "Food labels, portions and energy",
     "method": "Check whether the label describes a serving or 100 g. For a classroom energy calculation, use 4 kcal/g for carbohydrate and protein and 9 kcal/g for fat unless the question gives other factors.",
     "example": "A serving contains 25 g carbohydrate, 6 g protein and 4 g fat. The contributions are 100, 24 and 36 kcal. The estimated total is 160 kcal.",
     "trap": "Do not add masses to energy values. Record each contribution in the same energy unit first.",
-    "papers": [
-      {
-        "id": "b4f3e0fe-6aaa-55ce-acd8-74c359be76d0",
-        "title": "StudySpark Upper Sixth Food Science and Nutrition — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "4daf9599-bc1a-533f-a064-445b4076c6ac",
-        "title": "StudySpark Upper Sixth Food Science and Nutrition — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "62fbe845-3e24-52c0-8137-9631d87dc0e6",
-        "title": "StudySpark Upper Sixth Food Science and Nutrition — Structured Challenge 2",
-        "count": 10
-      }
-    ],
     "subject": "Food Science and Nutrition"
   },
   "gce-a-level-food-science-and-nutrition-scaling-a-serving": {
     "focus": "Scaling a serving",
     "question": "A label lists 12 g protein, 50 g carbohydrate and 8 g fat per 100 g. Using the 4, 4 and 9 kcal factors, estimate the energy in a 75 g portion.",
-    "answer": "Per 100 g the energy is 48 + 200 + 72 = 320 kcal. A 75 g portion is three quarters of the reference mass, giving 240 kcal. A portion of 150 g would supply twice that estimate.",
-    "paper": {
-      "id": "b4f3e0fe-6aaa-55ce-acd8-74c359be76d0",
-      "title": "StudySpark Upper Sixth Food Science and Nutrition — Objective Challenge 1",
-      "count": 20
-    }
+    "answer": "Per 100 g the energy is 48 + 200 + 72 = 320 kcal. A 75 g portion is three quarters of the reference mass, giving 240 kcal. A portion of 150 g would supply twice that estimate."
   },
   "gce-a-level-further-mathematics": {
     "unit": "Complex numbers, modulus and argument",
     "method": "Sketch the complex number before calculating the angle. Measure the argument from the positive real axis and use the signs of both coordinates to select the quadrant.",
     "example": "For z = −√3 + i, the modulus is √(3 + 1) = 2. The reference angle is π/6. In quadrant II the principal argument is 5π/6, so z = 2(cos 5π/6 + i sin 5π/6).",
     "trap": "A calculator’s inverse tangent can give an angle in the wrong quadrant. Reconstruct the signs of the real and imaginary parts.",
-    "papers": [
-      {
-        "id": "7389e474-70ee-5a68-b638-d4d3acf298b9",
-        "title": "CAMEROON GCE ADVANCED LEVEL FURTHER MATHEMATICS P1 SET 1",
-        "count": 58
-      },
-      {
-        "id": "d8db3b70-e965-5cef-98b0-8338834ca3c5",
-        "title": "StudySpark Upper Sixth Further Mathematics — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "f79236ba-201f-59a3-af88-32d777ee01dd",
-        "title": "StudySpark Upper Sixth Further Mathematics — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "57c1db27-c1d2-5ecb-bd30-ab0b994701bb",
-        "title": "StudySpark Upper Sixth Further Mathematics — Structured Challenge 2",
-        "count": 10
-      },
-      {
-        "id": "b1a71eaa-d6da-59e3-bc02-2592c508743e",
-        "title": "StudySpark Upper Sixth Further Mathematics — Structured Challenge 3",
-        "count": 10
-      }
-    ],
     "subject": "Further Mathematics"
   },
   "gce-a-level-further-mathematics-powers-of-a-complex-number": {
     "focus": "Powers of a complex number",
     "question": "Find (1 + i)⁶ without multiplying six brackets. Verify the sign with a second method.",
-    "answer": "The modulus is √2 and the argument is π/4. Raise the modulus to the sixth power to obtain 8 and multiply the angle by six to obtain 3π/2. The result is −8i. As a check, (1 + i)² = 2i and (2i)³ = −8i.",
-    "paper": {
-      "id": "7389e474-70ee-5a68-b638-d4d3acf298b9",
-      "title": "CAMEROON GCE ADVANCED LEVEL FURTHER MATHEMATICS P1 SET 1",
-      "count": 58
-    }
+    "answer": "The modulus is √2 and the argument is π/4. Raise the modulus to the sixth power to obtain 8 and multiply the angle by six to obtain 3π/2. The result is −8i. As a check, (1 + i)² = 2i and (2i)³ = −8i."
   },
   "gce-a-level-geology": {
     "unit": "Relative dating and geological sections",
     "method": "List the observations before constructing the sequence. Use superposition in an upright sequence and cross-cutting relationships for faults and intrusions.",
     "example": "An intrusion cuts sandstone and shale but stops below an erosion surface. Conglomerate lies above that surface. Both cut units predate the intrusion. Erosion and deposition of the conglomerate follow it.",
     "trap": "A relative sequence gives an order of events. It cannot establish the number of years between them.",
-    "papers": [
-      {
-        "id": "a02371a7-eb8a-5276-8d3e-6eb4aa8406bc",
-        "title": "StudySpark Upper Sixth Geology — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "1380fc5b-79ad-5123-99e1-7e85f7f918fe",
-        "title": "StudySpark Upper Sixth Geology — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "d0ba3940-2291-5344-9a4f-bc5450a94d2b",
-        "title": "StudySpark Upper Sixth Geology — Structured Challenge 2",
-        "count": 10
-      }
-    ],
     "subject": "Geology"
   },
   "gce-a-level-geology-ordering-geological-events": {
     "focus": "Ordering geological events",
     "question": "In an upright section, layer B overlies A. A fault displaces both. Layer C rests across the eroded faulted layers and is unbroken. Give the simplest sequence from oldest to youngest.",
-    "answer": "Deposition of A came first, followed by B. Fault movement affected both units. Erosion then cut the displaced layers. Deposition of C followed. The continuous base of C indicates that the observed displacement predates C.",
-    "paper": {
-      "id": "a02371a7-eb8a-5276-8d3e-6eb4aa8406bc",
-      "title": "StudySpark Upper Sixth Geology — Objective Challenge 1",
-      "count": 20
-    }
+    "answer": "Deposition of A came first, followed by B. Fault movement affected both units. Erosion then cut the displaced layers. Deposition of C followed. The continuous base of C indicates that the observed displacement predates C."
   },
   "gce-a-level-ict": {
     "unit": "Spreadsheets, formulas and checking results",
     "method": "Decide which cells should move when a formula is copied. Use an absolute reference for one shared rate and relative references for values that vary by row.",
     "example": "If B2 contains quantity, C2 price and F1 a discount rate, =B2*C2*(1-$F$1) gives the discounted amount. Copying it down changes B2 and C2 to B3 and C3 but preserves F1.",
     "trap": "Typing a percentage as 10 rather than 10% changes the value by a factor of 100.",
-    "papers": [
-      {
-        "id": "dd7ca47d-b953-55cf-b037-bbbb290e48ff",
-        "title": "StudySpark Upper Sixth ICT — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "b57d438a-5c54-551f-9206-7fd95d4e0765",
-        "title": "StudySpark Upper Sixth ICT — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "ff0c9d8c-851a-50b1-97d7-cf37639c671a",
-        "title": "StudySpark Upper Sixth ICT — Structured Challenge 2",
-        "count": 10
-      }
-    ],
     "subject": "ICT"
   },
   "gce-a-level-ict-copying-a-spreadsheet-formula": {
     "focus": "Copying a spreadsheet formula",
     "question": "A school stores each club’s sales in column B and a shared commission of 5% in E1. Write the formula for C2, copy it to C8 and calculate the result for sales of 84,000 FCFA.",
-    "answer": "Enter =B2*$E$1. At row 8 this becomes =B8*$E$1. Multiplying 84,000 by 0.05 gives 4,200 FCFA. Test a row with zero sales to check that it returns zero.",
-    "paper": {
-      "id": "dd7ca47d-b953-55cf-b037-bbbb290e48ff",
-      "title": "StudySpark Upper Sixth ICT — Objective Challenge 1",
-      "count": 20
-    }
+    "answer": "Enter =B2*$E$1. At row 8 this becomes =B8*$E$1. Multiplying 84,000 by 0.05 gives 4,200 FCFA. Test a row with zero sales to check that it returns zero."
   },
   "gce-a-level-mathematics": {
     "unit": "Differentiation and stationary points",
     "method": "Set the derivative equal to zero to obtain candidate x-values. Classify the points using the sign of the derivative or the second derivative, then calculate the coordinates.",
     "example": "For f(x) = x³ − 3x, f′(x) = 3x² − 3. Thus x = ±1. Since f″(x) = 6x, the point (−1, 2) is a local maximum and (1, −2) a local minimum.",
     "trap": "At a stationary point the gradient vanishes. The function value itself need not vanish.",
-    "papers": [
-      {
-        "id": "d5ad99cd-5196-5ef0-bce8-4f53f75e5209",
-        "title": "StudySpark Upper Sixth Mathematics — Objective Practice 1",
-        "count": 20
-      },
-      {
-        "id": "b2bd149b-2c26-5a53-ae5c-5e119a10b263",
-        "title": "StudySpark Upper Sixth Mathematics — Objective Practice 2",
-        "count": 20
-      },
-      {
-        "id": "45d0568d-c5eb-5840-9e48-c161cbd7c646",
-        "title": "StudySpark Upper Sixth Mathematics — Structured Practice 1",
-        "count": 10
-      },
-      {
-        "id": "d824ba12-a03d-5f84-9e5d-64265a7ade7f",
-        "title": "StudySpark Upper Sixth Mathematics — Structured Practice 2",
-        "count": 10
-      },
-      {
-        "id": "30bf4a61-7dd0-53ec-bb7c-d44ad41f6cb4",
-        "title": "StudySpark Upper Sixth Mathematics — Structured Practice 3",
-        "count": 10
-      },
-      {
-        "id": "6255e31d-d80d-5679-a473-83dd18053646",
-        "title": "StudySpark Upper Sixth Mathematics — Structured Practice 4",
-        "count": 10
-      },
-      {
-        "id": "87a590df-a502-5cce-b032-4f4d5b88e3b8",
-        "title": "StudySpark Upper Sixth Mathematics — Structured Practice 5",
-        "count": 10
-      }
-    ],
     "subject": "Mathematics"
   },
   "gce-a-level-mathematics-optimising-a-rectangle": {
     "focus": "Optimising a rectangle",
     "question": "A rectangle has perimeter 40 cm. Write its area as a function of one side x and find the greatest possible area.",
-    "answer": "The other side is 20 − x. Area A = 20x − x² for 0 < x < 20. Set 20 − 2x = 0 to get x = 10. The second derivative is −2, confirming a maximum. The square has area 100 cm².",
-    "paper": {
-      "id": "d5ad99cd-5196-5ef0-bce8-4f53f75e5209",
-      "title": "StudySpark Upper Sixth Mathematics — Objective Practice 1",
-      "count": 20
-    }
+    "answer": "The other side is 20 − x. Area A = 20x − x² for 0 < x < 20. Set 20 − 2x = 0 to get x = 10. The second derivative is −2, confirming a maximum. The square has area 100 cm²."
   },
   "gce-a-level-physics": {
     "unit": "Oscillations, period and angular frequency",
     "method": "Start from the time for several complete cycles. Divide by the number of cycles to get the period, invert for frequency, then multiply by 2π for angular frequency.",
     "example": "Twenty oscillations take 16 s. The period is 0.8 s, frequency is 1.25 Hz and angular frequency is 2.5π rad/s. For simple harmonic motion the acceleration is −ω²x.",
     "trap": "Do not put frequency in hertz directly into a formula that requires angular frequency.",
-    "papers": [
-      {
-        "id": "904bbe78-a5ed-598f-ba9e-6c6e0b980dbb",
-        "title": "StudySpark Upper Sixth Physics — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "07aab953-b743-572b-8bc2-a4ebd6dba30b",
-        "title": "StudySpark Upper Sixth Physics — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "29a290dc-9e3b-5c13-a0c9-3f943ae7de9a",
-        "title": "StudySpark Upper Sixth Physics — Structured Challenge 2",
-        "count": 10
-      },
-      {
-        "id": "41b05121-eba5-50b1-af6d-091e0894a5a5",
-        "title": "StudySpark Upper Sixth Physics — Structured Challenge 3",
-        "count": 10
-      }
-    ],
     "subject": "Physics"
   },
   "gce-a-level-physics-simple-harmonic-motion": {
     "focus": "Simple harmonic motion",
     "question": "A particle moves with period 0.50 s. Find its acceleration at displacement +0.030 m from equilibrium, assuming simple harmonic motion.",
-    "answer": "Angular frequency is 2π ÷ 0.50 = 4π rad/s. Then a = −(4π)² × 0.030 ≈ −4.74 m/s². The negative sign means the acceleration points towards equilibrium. At the opposite displacement it has the same magnitude and the opposite sign.",
-    "paper": {
-      "id": "904bbe78-a5ed-598f-ba9e-6c6e0b980dbb",
-      "title": "StudySpark Upper Sixth Physics — Objective Challenge 1",
-      "count": 20
-    }
+    "answer": "Angular frequency is 2π ÷ 0.50 = 4π rad/s. Then a = −(4π)² × 0.030 ≈ −4.74 m/s². The negative sign means the acceleration points towards equilibrium. At the opposite displacement it has the same magnitude and the opposite sign."
   },
   "gce-a-level-pure-mathematics-with-mechanics": {
     "unit": "Resolving forces and applying Newton’s second law",
     "method": "Draw a free-body diagram. Choose a positive direction along the motion and keep the normal reaction separate from forces parallel to the surface.",
     "example": "On a smooth slope of angle 30°, a mass of 4 kg has a downslope weight component 4 × 9.8 × sin 30° = 19.6 N. With no other parallel force, acceleration is 4.9 m/s² down the slope.",
     "trap": "The full weight acts vertically. Only its component along the chosen axis belongs in that equation of motion.",
-    "papers": [
-      {
-        "id": "4cfd1427-b2fb-5ad1-b126-19581a640941",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Mechanics — Mechanics Structured Practice 1",
-        "count": 10
-      },
-      {
-        "id": "01148d5b-1a0e-5852-b2df-62f1b127d66a",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Mechanics — Mechanics Structured Practice 2",
-        "count": 10
-      },
-      {
-        "id": "46afa6e6-0dd0-56eb-95b9-006c32caf336",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Mechanics — Mechanics Structured Practice 3",
-        "count": 10
-      },
-      {
-        "id": "c814f2bb-51d6-5a38-85d3-1332c85cc11a",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Mechanics — Objective Practice 1",
-        "count": 20
-      },
-      {
-        "id": "3aeb20ea-47c3-5fcc-a211-a747b354f8c2",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Mechanics — Objective Practice 2",
-        "count": 20
-      },
-      {
-        "id": "23033dc3-00e5-5b10-9a4a-f93a582c7bc7",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Mechanics — Pure Structured Practice 1",
-        "count": 10
-      },
-      {
-        "id": "9cf76bd1-05ea-535f-94c7-530b7aca39a3",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Mechanics — Pure Structured Practice 2",
-        "count": 10
-      }
-    ],
     "subject": "Pure Mathematics with Mechanics"
   },
   "gce-a-level-pure-mathematics-with-mechanics-motion-with-resistance": {
     "focus": "Motion with resistance",
     "question": "A horizontal force of 18 N pulls a 5 kg trolley against a constant resistance of 3 N. Starting from rest, how far does it travel in four seconds?",
-    "answer": "Net force is 15 N. Divide by 5 kg for an acceleration of 3 m/s². With zero initial velocity, s = ½at² = ½ × 3 × 16 = 24 m. Check with average speed, which is half the final speed of 12 m/s.",
-    "paper": {
-      "id": "4cfd1427-b2fb-5ad1-b126-19581a640941",
-      "title": "StudySpark Upper Sixth Pure Mathematics with Mechanics — Mechanics Structured Practice 1",
-      "count": 10
-    }
+    "answer": "Net force is 15 N. Divide by 5 kg for an acceleration of 3 m/s². With zero initial velocity, s = ½at² = ½ × 3 × 16 = 24 m. Check with average speed, which is half the final speed of 12 m/s."
   },
   "gce-a-level-pure-mathematics-with-statistics": {
     "unit": "Conditional probability and selection",
     "method": "Write the conditioning event first. Restrict the sample space to outcomes satisfying it before counting the favourable outcomes.",
     "example": "Of 60 pupils, 24 study Physics, 18 study Chemistry and 12 study both. Among Physics pupils, the probability of studying Chemistry is 12/24 = 1/2. Reversing the condition gives 12/18 = 2/3.",
     "trap": "The intersection count stays the same when the condition reverses. The denominator changes.",
-    "papers": [
-      {
-        "id": "c7c9f6de-d800-55a4-81f5-dcd9da2a5206",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Statistics — Objective Challenge 1",
-        "count": 20
-      },
-      {
-        "id": "79fcccf1-1356-5f99-b2e9-5366797f70fd",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Statistics — Structured Challenge 1",
-        "count": 10
-      },
-      {
-        "id": "7ddf9d03-4f4a-575f-8edf-dbc85c1fab08",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Statistics — Structured Challenge 2",
-        "count": 10
-      },
-      {
-        "id": "2bed6a4a-1bb7-5838-bf54-0fd6b1a45f4c",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Statistics — Structured Challenge 3",
-        "count": 10
-      },
-      {
-        "id": "a3b05608-00b5-5f13-aed5-ecacc13dc472",
-        "title": "StudySpark Upper Sixth Pure Mathematics with Statistics — Structured Challenge 4",
-        "count": 10
-      }
-    ],
     "subject": "Pure Mathematics with Statistics"
   },
   "gce-a-level-pure-mathematics-with-statistics-testing-independence": {
     "focus": "Testing independence",
     "question": "In a class of 50, 30 take Mathematics, 20 take Economics and 15 take both. Are the choices independent?",
-    "answer": "P(Economics given Mathematics) = 15/30 = 0.5. The overall probability of Economics is 20/50 = 0.4. These differ, so the choices are dependent. Independence would predict 50 × 0.6 × 0.4 = 12 pupils taking both.",
-    "paper": {
-      "id": "c7c9f6de-d800-55a4-81f5-dcd9da2a5206",
-      "title": "StudySpark Upper Sixth Pure Mathematics with Statistics — Objective Challenge 1",
-      "count": 20
-    }
+    "answer": "P(Economics given Mathematics) = 15/30 = 0.5. The overall probability of Economics is 20/50 = 0.4. These differ, so the choices are dependent. Independence would predict 50 × 0.6 × 0.4 = 12 pupils taking both."
   },
   "gce-o-level-accounting": {
     "unit": "Cash books and bank reconciliation",
     "method": "Start by updating the cash book for entries seen only on the bank statement. Then reconcile differences caused by timing, such as cheques awaiting presentation.",
     "example": "A positive cash book balance of 84,000 FCFA excludes a bank charge of 1,500 and interest received of 500. The corrected balance is 84,000 − 1,500 + 500 = 83,000 FCFA.",
     "trap": "Do not deduct the bank charge again in the reconciliation once you have recorded it in the cash book.",
-    "papers": [
-      {
-        "id": "b507630f-1ef8-c767-d0ad-f51ff5731d27",
-        "title": "CAMEROON GCE ORDINARY LEVEL ACCOUNTING P1 SET 1",
-        "count": 25
-      },
-      {
-        "id": "e8c335fd-0030-e96e-9511-b1d394e5e41c",
-        "title": "CAMEROON GCE ORDINARY LEVEL ACCOUNTING P1 SET 2",
-        "count": 25
-      },
-      {
-        "id": "15efff85-f8e0-f5b1-8863-4f4d0b8a66d6",
-        "title": "CAMEROON GCE ORDINARY LEVEL ACCOUNTING P1 SET 3",
-        "count": 25
-      },
-      {
-        "id": "9613cebe-1ecb-55bd-be89-80fd937505c1",
-        "title": "CAMEROON GCE ORDINARY LEVEL ACCOUNTING P2 SET 1",
-        "count": 8
-      },
-      {
-        "id": "947a01a5-26f8-e6d5-e4ba-5b3d38c9a7e7",
-        "title": "CAMEROON GCE ORDINARY LEVEL ACCOUNTING P2 SET 2",
-        "count": 8
-      },
-      {
-        "id": "3eb7269b-99a1-2ef8-0e48-aa3fbde992c9",
-        "title": "CAMEROON GCE ORDINARY LEVEL ACCOUNTING P2 SET 3",
-        "count": 8
-      },
-      {
-        "id": "bc590610-7185-2bc6-6b4c-a33eed7318c3",
-        "title": "CAMEROON GCE ORDINARY LEVEL ACCOUNTING P2 SET 4",
-        "count": 8
-      },
-      {
-        "id": "50532007-94e5-0c7b-4757-079a6a0ff51a",
-        "title": "CAMEROON GCE ORDINARY LEVEL ACCOUNTING P2 SET 5",
-        "count": 8
-      },
-      {
-        "id": "d409332c-c6fd-3387-281b-05b0318976d6",
-        "title": "CAMEROON GCE ORDINARY LEVEL ACCOUNTING P2 SET 7",
-        "count": 8
-      }
-    ],
     "subject": "Accounting"
   },
   "gce-o-level-accounting-reconciling-two-balances": {
     "focus": "Reconciling two balances",
     "question": "A corrected cash book shows 75,000 FCFA in the bank. A 12,000 FCFA deposit is still in transit and a cheque issued for 8,000 has not been presented. Find the statement balance.",
-    "answer": "The bank has yet to add the deposit or deduct the cheque. Start at 75,000, subtract 12,000 and add 8,000 to get 71,000 FCFA. Reverse these adjustments to recover the corrected cash book balance.",
-    "paper": {
-      "id": "b507630f-1ef8-c767-d0ad-f51ff5731d27",
-      "title": "CAMEROON GCE ORDINARY LEVEL ACCOUNTING P1 SET 1",
-      "count": 25
-    }
+    "answer": "The bank has yet to add the deposit or deduct the cheque. Start at 75,000, subtract 12,000 and add 8,000 to get 71,000 FCFA. Reverse these adjustments to recover the corrected cash book balance."
   },
   "gce-o-level-additional-mathematics": {
     "unit": "Quadratics and completing the square",
     "method": "Make the coefficient of x² equal to one inside the bracket. Halve the coefficient of x and square it, keeping the equality balanced.",
     "example": "For x² − 6x + 5, add and subtract 9 to get (x − 3)² − 4. The vertex is (3, −4). Setting the expression to zero gives x = 1 or 5.",
     "trap": "If a number multiplies the entire bracket, multiply the correction term by that number too.",
-    "papers": [
-      {
-        "id": "43c08721-a4fe-56ec-af78-b062e687882e",
-        "title": "CAMEROON GCE ORDINARY LEVEL ADDITIONAL MATHEMATICS P2 SET 4",
-        "count": 20
-      },
-      {
-        "id": "5eb36c15-3ee0-69af-1330-ab7f314774cb",
-        "title": "CAMEROON GCE ORDINARY LEVEL ADDITIONAL MATHEMATICS P2 SET 5",
-        "count": 20
-      }
-    ],
     "subject": "Additional Mathematics"
   },
   "gce-o-level-additional-mathematics-finding-a-minimum": {
     "focus": "Finding a minimum",
     "question": "Write 2x² + 8x + 3 in completed-square form. State its minimum and where it occurs.",
-    "answer": "Factor out 2 from the first two terms to obtain 2(x² + 4x) + 3. Replace the bracket by (x + 2)² − 4. This gives 2(x + 2)² − 5. Its least value is −5 at x = −2.",
-    "paper": {
-      "id": "43c08721-a4fe-56ec-af78-b062e687882e",
-      "title": "CAMEROON GCE ORDINARY LEVEL ADDITIONAL MATHEMATICS P2 SET 4",
-      "count": 20
-    }
+    "answer": "Factor out 2 from the first two terms to obtain 2(x² + 4x) + 3. Replace the bracket by (x + 2)² − 4. This gives 2(x + 2)² − 5. Its least value is −5 at x = −2."
   },
   "gce-o-level-biology": {
     "unit": "Food chains, energy and ecosystems",
     "method": "Read each arrow as the direction of energy transfer. Identify the producer and successive consumers before calculating the fraction transferred.",
     "example": "Grass stores 12,000 kJ of energy in new biomass. Grasshoppers store 1,800 kJ from that source. Transfer efficiency is 1,800 ÷ 12,000 × 100 = 15%.",
     "trap": "Energy used in respiration or remaining in uneaten material does not all enter the next consumer’s biomass.",
-    "papers": [
-      {
-        "id": "f9784da7-3fa1-8033-bcfb-45e686f387ab",
-        "title": "CAMEROON GCE ORDINARY LEVEL BIOLOGY P1 SET 1",
-        "count": 24
-      },
-      {
-        "id": "d06c3dbe-6df7-9d5c-9523-697b9b622f58",
-        "title": "CAMEROON GCE ORDINARY LEVEL BIOLOGY P1 SET 2",
-        "count": 25
-      },
-      {
-        "id": "6a6ed82c-8ea2-e164-e416-a9db6334a0ce",
-        "title": "CAMEROON GCE ORDINARY LEVEL BIOLOGY P1 SET 3",
-        "count": 23
-      },
-      {
-        "id": "989e0647-029b-449d-9277-8757cbcba0b5",
-        "title": "CAMEROON GCE ORDINARY LEVEL BIOLOGY P2 SET 1",
-        "count": 8
-      },
-      {
-        "id": "7a631cc3-3de0-50a6-9fd2-a61ce45f9fe2",
-        "title": "CAMEROON GCE ORDINARY LEVEL BIOLOGY P2 SET 4",
-        "count": 20
-      },
-      {
-        "id": "9d81b7c6-026e-5bc7-9dda-a832f4ec3268",
-        "title": "CAMEROON GCE ORDINARY LEVEL BIOLOGY P2 SET 5",
-        "count": 20
-      },
-      {
-        "id": "c6d72c9c-45a6-5e59-aaf5-1e0cd71d6a98",
-        "title": "CAMEROON GCE ORDINARY LEVEL BIOLOGY P2 SET 6",
-        "count": 20
-      },
-      {
-        "id": "f7758863-d562-50fd-b19d-39451db9fb6d",
-        "title": "Cameroon GCE Ordinary Level Forms 3–5 Biology P1 — Mixed Revision",
-        "count": 60
-      }
-    ],
     "subject": "Biology"
   },
   "gce-o-level-biology-energy-between-trophic-levels": {
     "focus": "Energy between trophic levels",
     "question": "A food chain goes from grass to grasshopper to bird. Grasshoppers store 900 kJ and birds gain 108 kJ in new biomass. Calculate the efficiency and give one reason for the difference.",
-    "answer": "Use the grasshopper total as the denominator. Efficiency is 108 ÷ 900 × 100 = 12%. Some energy is released as heat during respiration, and some material may never be eaten. The figures alone cannot tell you how much went to each route.",
-    "paper": {
-      "id": "f9784da7-3fa1-8033-bcfb-45e686f387ab",
-      "title": "CAMEROON GCE ORDINARY LEVEL BIOLOGY P1 SET 1",
-      "count": 24
-    }
+    "answer": "Use the grasshopper total as the denominator. Efficiency is 108 ÷ 900 × 100 = 12%. Some energy is released as heat during respiration, and some material may never be eaten. The figures alone cannot tell you how much went to each route."
   },
   "gce-o-level-business-studies": {
     "unit": "Costs, sales and break-even output",
     "method": "Separate fixed costs from costs that change with each unit. Selling price less variable cost is the contribution available to pay fixed costs.",
     "example": "A printer charges 250 FCFA per booklet. Paper and ink cost 150 FCFA per booklet. With fixed costs of 30,000 FCFA the break-even output is 30,000 ÷ 100 = 300 booklets.",
     "trap": "Revenue is the full selling price multiplied by units sold. Profit is what remains after both types of cost.",
-    "papers": [
-      {
-        "id": "cef450de-fb26-b1ff-e963-ce992aae209c",
-        "title": "CAMEROON GCE ORDINARY LEVEL BUSINESS STUDIES P1 SET 1",
-        "count": 23
-      },
-      {
-        "id": "5ef6ecca-96d0-609a-92d1-cee6eacab72f",
-        "title": "CAMEROON GCE ORDINARY LEVEL BUSINESS STUDIES P1 SET 2",
-        "count": 23
-      },
-      {
-        "id": "fc197b89-3ffb-4fc8-32d2-6b134b1c757c",
-        "title": "CAMEROON GCE ORDINARY LEVEL BUSINESS STUDIES P1 SET 3",
-        "count": 14
-      },
-      {
-        "id": "fd9a59db-9a0a-3b68-dd8f-6e0eef4ae707",
-        "title": "CAMEROON GCE ORDINARY LEVEL BUSINESS STUDIES P2 SET 3",
-        "count": 8
-      },
-      {
-        "id": "e66744e9-94f3-332d-7f4f-260aa078bce5",
-        "title": "CAMEROON GCE ORDINARY LEVEL BUSINESS STUDIES P2 SET 4",
-        "count": 8
-      }
-    ],
     "subject": "Business Studies"
   },
   "gce-o-level-business-studies-profit-at-a-school-event": {
     "focus": "Profit at a school event",
     "question": "A club pays 15,000 FCFA for a stall. Each item costs 200 FCFA and sells for 350. How many must it sell to break even? Find the profit at 140 sales.",
-    "answer": "Contribution per item is 150 FCFA. The club needs 15,000 ÷ 150 = 100 sales. The extra 40 sales contribute 6,000 FCFA in profit. Verify by subtracting 43,000 in costs from 49,000 in revenue.",
-    "paper": {
-      "id": "cef450de-fb26-b1ff-e963-ce992aae209c",
-      "title": "CAMEROON GCE ORDINARY LEVEL BUSINESS STUDIES P1 SET 1",
-      "count": 23
-    }
+    "answer": "Contribution per item is 150 FCFA. The club needs 15,000 ÷ 150 = 100 sales. The extra 40 sales contribute 6,000 FCFA in profit. Verify by subtracting 43,000 in costs from 49,000 in revenue."
   },
   "gce-o-level-chemistry": {
     "unit": "Chemical equations and mole ratios",
     "method": "Count atoms on both sides and adjust the numbers before each formula. Once balanced, use the coefficients as a ratio of amounts in moles.",
     "example": "In 2Mg + O₂ → 2MgO, two moles of magnesium combine with one mole of oxygen. With excess oxygen, 0.30 mol of magnesium gives 0.30 mol of magnesium oxide.",
     "trap": "Changing a subscript changes the substance. Balance by changing coefficients only.",
-    "papers": [
-      {
-        "id": "e1045255-1751-5fd4-ab3a-5c1f3d90d3f9",
-        "title": "CAMEROON GCE ORDINARY LEVEL CHEMISTRY P1 SET 2",
-        "count": 60
-      },
-      {
-        "id": "6daab007-113f-5174-b686-59c936261d2a",
-        "title": "CAMEROON GCE ORDINARY LEVEL CHEMISTRY P2 SET 5",
-        "count": 20
-      }
-    ],
     "subject": "Chemistry"
   },
   "gce-o-level-chemistry-mass-from-a-balanced-equation": {
     "focus": "Mass from a balanced equation",
     "question": "Given 2H₂ + O₂ → 2H₂O, find the mass of water formed from 0.5 mol of oxygen with hydrogen in excess. Use H = 1 and O = 16.",
-    "answer": "One mole of oxygen gives two moles of water, so 0.5 mol gives 1 mol of water. Molar mass is 2 × 1 + 16 = 18 g/mol. The predicted mass is 18 g for complete reaction.",
-    "paper": {
-      "id": "e1045255-1751-5fd4-ab3a-5c1f3d90d3f9",
-      "title": "CAMEROON GCE ORDINARY LEVEL CHEMISTRY P1 SET 2",
-      "count": 60
-    }
+    "answer": "One mole of oxygen gives two moles of water, so 0.5 mol gives 1 mol of water. Molar mass is 2 × 1 + 16 = 18 g/mol. The predicted mass is 18 g for complete reaction."
   },
   "gce-o-level-mathematics": {
     "unit": "Ratios, percentages and scale",
     "method": "Identify the whole before doing any division. In a sharing question the whole corresponds to the sum of the ratio parts. In a percentage question it is the original amount.",
     "example": "Two classmates split 18,000 FCFA in the ratio 2 to 3. Each part is 18,000 ÷ 5 = 3,600. Their shares are 7,200 and 10,800 FCFA. The smaller share represents 40% of the total.",
     "trap": "Dividing the smaller share by the larger one answers a different question from finding its fraction of the total.",
-    "papers": [
-      {
-        "id": "2b7b5dd7-4feb-51ab-8f63-957cdbe9d439",
-        "title": "CAMEROON GCE ORDINARY LEVEL MATHEMATICS P1 SET 1",
-        "count": 42
-      },
-      {
-        "id": "d40003b9-91d1-5f7d-bce8-d63fe91e421e",
-        "title": "CAMEROON GCE ORDINARY LEVEL MATHEMATICS P1 SET 2",
-        "count": 38
-      },
-      {
-        "id": "7706cdb9-f74f-5dad-9eae-5393b98dd140",
-        "title": "CAMEROON GCE ORDINARY LEVEL MATHEMATICS P1 SET 3",
-        "count": 60
-      },
-      {
-        "id": "28fbef85-29fa-4791-8b2f-8cd6f42e902a",
-        "title": "CAMEROON GCE ORDINARY LEVEL MATHEMATICS P2 SET 3",
-        "count": 42
-      },
-      {
-        "id": "2594da95-9bda-531c-adf0-50be646cefd1",
-        "title": "CAMEROON GCE ORDINARY LEVEL MATHEMATICS P2 SET 4",
-        "count": 41
-      },
-      {
-        "id": "28e847af-884a-5d7b-b6e9-1d8bd66c95d6",
-        "title": "CAMEROON GCE ORDINARY LEVEL MATHEMATICS P2 SET 5",
-        "count": 36
-      }
-    ],
     "subject": "Mathematics"
   },
   "gce-o-level-mathematics-reverse-percentages": {
     "focus": "Reverse percentages",
     "question": "A calculator costs 10,200 FCFA after a 15% reduction. Find the original price and the amount saved.",
-    "answer": "The sale price represents 85% of the original. Divide 10,200 by 0.85 to get 12,000 FCFA. The saving is 1,800 FCFA. Check by finding 10% and 5% of 12,000 and adding them.",
-    "paper": {
-      "id": "2b7b5dd7-4feb-51ab-8f63-957cdbe9d439",
-      "title": "CAMEROON GCE ORDINARY LEVEL MATHEMATICS P1 SET 1",
-      "count": 42
-    }
+    "answer": "The sale price represents 85% of the original. Divide 10,200 by 0.85 to get 12,000 FCFA. The saving is 1,800 FCFA. Check by finding 10% and 5% of 12,000 and adding them."
   },
   "gce-o-level-physics": {
     "unit": "Electricity, power and energy",
     "method": "Choose a formula from the data provided. For potential difference V and current I, power is VI. Multiply power by elapsed time to obtain energy.",
     "example": "A 12 V lamp draws 0.5 A. Its power is 6 W. In two minutes it transfers 6 × 120 = 720 J. The time must be in seconds when power is in watts and energy in joules.",
     "trap": "Power tells you the energy transferred per second. A lower-power appliance can transfer more energy if used for longer.",
-    "papers": [
-      {
-        "id": "9f59cad0-0bcb-5846-b1da-950e9c6a9f68",
-        "title": "Cameroon GCE Ordinary Level Forms 3–5 Physics P1 — Mixed Revision",
-        "count": 60
-      },
-      {
-        "id": "ab82c3b1-9e4c-517c-8a68-e97cf8a22255",
-        "title": "Cameroon GCE Ordinary Level Forms 3–5 Physics P2 — Mechanics",
-        "count": 20
-      },
-      {
-        "id": "c9b19aed-94a8-5a61-9126-53f66c94c427",
-        "title": "Cameroon GCE Ordinary Level Forms 3–5 Physics P2 — Waves, Electricity and Magnetism",
-        "count": 20
-      },
-      {
-        "id": "ef3417fb-a83b-5b95-eaea-5d684b3420d2",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P1 SET 1",
-        "count": 20
-      },
-      {
-        "id": "105a599b-9790-edaa-7eff-fcba7bf0473a",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P1 SET 2",
-        "count": 20
-      },
-      {
-        "id": "222f13e6-6a31-a069-8bb9-3a071108d767",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P1 SET 3",
-        "count": 25
-      },
-      {
-        "id": "59f323c2-2636-827a-0d0c-bde3f40cef2d",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P2 SET 1",
-        "count": 9
-      },
-      {
-        "id": "5f2685ca-5ffb-2024-2114-8c5492c88f10",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P2 SET 2",
-        "count": 9
-      },
-      {
-        "id": "49049b22-fcf1-570c-4638-ac18cf947dc9",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P2 SET 3",
-        "count": 9
-      },
-      {
-        "id": "dd15c09d-814c-0da6-d70b-62265571e566",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P2 SET 4",
-        "count": 9
-      },
-      {
-        "id": "8d5ac5cf-76e2-4923-8a7f-73abbe76512a",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P2 SET 5",
-        "count": 9
-      },
-      {
-        "id": "d9497e1c-7d04-4a7f-578f-c4c724d2c0dc",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P2 SET 6",
-        "count": 9
-      },
-      {
-        "id": "5abdb5da-3433-7b3e-0479-4cb7caeaa638",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P2 SET 7",
-        "count": 9
-      },
-      {
-        "id": "857a1335-2136-ebce-29ce-77a4e27005b5",
-        "title": "CAMEROON GCE ORDINARY LEVEL PHYSICS P2 SET 8",
-        "count": 9
-      }
-    ],
     "subject": "Physics"
   },
   "gce-o-level-physics-comparing-two-lamps": {
     "focus": "Comparing two lamps",
     "question": "A 10 W lamp runs for three hours. A 15 W lamp runs for 90 minutes. Which transfers more energy, and by how much in watt-hours?",
-    "answer": "The first lamp transfers 10 × 3 = 30 Wh. The second runs for 1.5 hours and transfers 22.5 Wh. The first transfers 7.5 Wh more, equivalent to 27,000 J.",
-    "paper": {
-      "id": "9f59cad0-0bcb-5846-b1da-950e9c6a9f68",
-      "title": "Cameroon GCE Ordinary Level Forms 3–5 Physics P1 — Mixed Revision",
-      "count": 60
-    }
+    "answer": "The first lamp transfers 10 × 3 = 30 Wh. The second runs for 1.5 hours and transfers 22.5 Wh. The first transfers 7.5 Wh more, equivalent to 27,000 J."
   },
   "baccalaureat-chimie": {
     "unit": "Avancement et réactif limitant",
     "method": "Écris l’équation équilibrée. Pour chaque réactif, divise la quantité initiale par son coefficient. La plus petite valeur fixe l’avancement maximal.",
     "example": "Pour 2H₂ + O₂ → 2H₂O, avec 0,6 mol de H₂ et 0,4 mol de O₂, on compare 0,6/2 et 0,4/1. Le dihydrogène limite la réaction à 0,3 mol d’avancement. Il reste 0,1 mol de O₂.",
     "trap": "Le réactif disponible en plus petite quantité n’est pas forcément limitant.",
-    "papers": [
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52128",
-        "title": "Baccalauréat — Sujet d’entraînement — Chimie",
-        "count": 6
-      },
-      {
-        "id": "973196eb-c2fe-629d-0645-f389792142fd",
-        "title": "Baccalauréat Chimie — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "4acebf3c-d9f2-a942-59c2-d31b12859d4c",
-        "title": "Baccalauréat Chimie — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "62ae16ae-d18b-fb47-dff2-21c5ee131fbc",
-        "title": "Baccalauréat Chimie — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "a578cbb6-a537-0c93-75b0-0bd1ddae4e08",
-        "title": "Baccalauréat Chimie — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "caa762e3-cc01-d9ba-6df6-88be57369737",
-        "title": "Baccalauréat Chimie — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "d24d4f8b-6a93-e764-6594-89a18a688cf6",
-        "title": "Baccalauréat Chimie — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "76a6972f-148c-35dd-02b9-a878f5b8672b",
-        "title": "Baccalauréat Chimie — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Chimie"
   },
   "baccalaureat-chimie-bilan-de-matiere": {
     "focus": "Bilan de matière",
     "question": "Pour N₂ + 3H₂ → 2NH₃, on dispose de 2 mol de N₂ et de 3 mol de H₂. Quel bilan prévoit une transformation totale ?",
-    "answer": "Les rapports sont 2/1 et 3/3. Le minimum vaut 1 mol. On consomme 1 mol de N₂ et les 3 mol de H₂. Il reste 1 mol de N₂ et on obtient 2 mol de NH₃.",
-    "paper": {
-      "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52128",
-      "title": "Baccalauréat — Sujet d’entraînement — Chimie",
-      "count": 6
-    }
+    "answer": "Les rapports sont 2/1 et 3/3. Le minimum vaut 1 mol. On consomme 1 mol de N₂ et les 3 mol de H₂. Il reste 1 mol de N₂ et on obtient 2 mol de NH₃."
   },
   "probatoire-chimie": {
     "unit": "Quantité de matière et concentration",
     "method": "Distingue la masse, la quantité de matière et la concentration. Convertis le volume final de la solution en litres avant de calculer C = n/V.",
     "example": "Pour 5,85 g de chlorure de sodium de masse molaire 58,5 g/mol, n = 0,10 mol. Dans 500 mL de solution, C = 0,10/0,50 = 0,20 mol/L.",
     "trap": "Le volume à retenir est celui de la solution finale. Le volume du solvant seul peut être différent.",
-    "papers": [
-      {
-        "id": "94c4fa8a-f486-98ef-f608-7dd3f03ab282",
-        "title": "Première — Chimie — Composition et bilan de matière",
-        "count": 5
-      },
-      {
-        "id": "7fe973c6-6c49-e74c-e001-33589ce86d79",
-        "title": "Seconde — Chimie — Masse, quantité de matière et solutions",
-        "count": 5
-      }
-    ],
     "subject": "Chimie"
   },
   "probatoire-chimie-concentration-apres-dilution": {
     "focus": "Concentration après dilution",
     "question": "On prélève 25 mL d’une solution à 0,40 mol/L et on complète à 100 mL. Calcule la nouvelle concentration.",
-    "answer": "Le prélèvement contient 0,40 × 0,025 = 0,010 mol. Après dilution, cette quantité occupe 0,100 L. La concentration vaut 0,10 mol/L. Un volume multiplié par quatre donne ici une concentration divisée par quatre.",
-    "paper": {
-      "id": "94c4fa8a-f486-98ef-f608-7dd3f03ab282",
-      "title": "Première — Chimie — Composition et bilan de matière",
-      "count": 5
-    }
+    "answer": "Le prélèvement contient 0,40 × 0,025 = 0,010 mol. Après dilution, cette quantité occupe 0,100 L. La concentration vaut 0,10 mol/L. Un volume multiplié par quatre donne ici une concentration divisée par quatre."
   },
   "baccalaureat-comptabilite": {
     "unit": "Amortissement linéaire et valeur nette",
     "method": "Relève le coût d’entrée, la valeur résiduelle et la durée d’utilisation. Pour des années complètes, répartis la base amortissable à parts égales.",
     "example": "Un équipement de 2 400 000 FCFA a une valeur résiduelle de 400 000 FCFA après cinq ans. L’annuité vaut 400 000 FCFA. Après trois ans, la valeur nette est de 1 200 000 FCFA.",
     "trap": "La dotation de l’exercice et le cumul des amortissements sont deux montants différents.",
-    "papers": [
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52129",
-        "title": "Baccalauréat STT — Sujet d’entraînement — Comptabilité",
-        "count": 5
-      }
-    ],
     "subject": "Comptabilité"
   },
   "baccalaureat-comptabilite-cession-dune-immobilisation": {
     "focus": "Cession d’une immobilisation",
     "question": "Un équipement de 1 500 000 FCFA est amorti sur cinq ans sans valeur résiduelle. Il est cédé après deux ans pour 950 000 FCFA. Calcule le résultat de cession hors frais.",
-    "answer": "Chaque annuité vaut 300 000 FCFA. Le cumul atteint 600 000 FCFA. La valeur nette est donc de 900 000 FCFA. Le prix dépasse cette valeur de 50 000 FCFA, ce qui donne un gain.",
-    "paper": {
-      "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52129",
-      "title": "Baccalauréat STT — Sujet d’entraînement — Comptabilité",
-      "count": 5
-    }
+    "answer": "Chaque annuité vaut 300 000 FCFA. Le cumul atteint 600 000 FCFA. La valeur nette est donc de 900 000 FCFA. Le prix dépasse cette valeur de 50 000 FCFA, ce qui donne un gain."
   },
   "probatoire-comptabilite": {
     "unit": "Journal et partie double",
     "method": "Identifie les comptes concernés, leur nature et le sens de variation. Termine chaque écriture en vérifiant l’égalité du total des débits et des crédits.",
     "example": "Un client règle 45 000 FCFA par virement. Le compte Banque augmente au débit et le compte Client diminue au crédit du même montant. La créance est encaissée.",
     "trap": "Enregistrer à nouveau une vente lors du règlement compterait deux fois le produit.",
-    "papers": [
-      {
-        "id": "416303b7-6868-547f-990c-b33e20df23e2",
-        "title": "Probatoire — Comptabilité — Exercices — Série 1",
-        "count": 25
-      },
-      {
-        "id": "8f0118cf-bb52-5849-bf7e-94fa2e3d4820",
-        "title": "Probatoire — Comptabilité — Exercices — Série 2",
-        "count": 25
-      },
-      {
-        "id": "add6bbcb-ccf9-5159-a44d-53b661f9846e",
-        "title": "Probatoire — Comptabilité — Exercices — Série 3",
-        "count": 25
-      },
-      {
-        "id": "360aad2d-1081-4b91-1f45-a31988562690",
-        "title": "Probatoire Comptabilité — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "05556015-d2d8-3da9-3f79-ac932902cdf0",
-        "title": "Probatoire Comptabilité — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "0f553dbb-dd6c-6a4b-327a-a3ced5430ddd",
-        "title": "Probatoire Comptabilité — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "bcec7f7f-c0d3-8b3a-46c2-c838ba0ee8e4",
-        "title": "Probatoire Comptabilité — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "9b844d46-e29b-2f20-36c0-e7efdd3ef20a",
-        "title": "Probatoire Comptabilité — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "da40c8d7-8dae-0f88-bc52-671a47dee520",
-        "title": "Probatoire Comptabilité — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "d7827120-eea7-5ac0-d135-8097ed47043d",
-        "title": "Probatoire Comptabilité — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Comptabilité"
   },
   "probatoire-comptabilite-reglement-dun-fournisseur": {
     "focus": "Règlement d’un fournisseur",
     "question": "Une dette fournisseur de 90 000 FCFA est réglée pour un tiers en caisse et le reste par banque. Présente les mouvements.",
-    "answer": "La dette diminue de 90 000 FCFA au débit du compte Fournisseurs. La caisse est créditée de 30 000 FCFA et la banque de 60 000 FCFA. Les crédits totalisent 90 000 FCFA, comme le débit.",
-    "paper": {
-      "id": "416303b7-6868-547f-990c-b33e20df23e2",
-      "title": "Probatoire — Comptabilité — Exercices — Série 1",
-      "count": 25
-    }
+    "answer": "La dette diminue de 90 000 FCFA au débit du compte Fournisseurs. La caisse est créditée de 30 000 FCFA et la banque de 60 000 FCFA. Les crédits totalisent 90 000 FCFA, comme le débit."
   },
   "probatoire-economie": {
     "unit": "Indice des prix et pouvoir d’achat",
     "method": "Choisis l’année de base et donne-lui la valeur 100. Pour suivre le pouvoir d’achat, compare l’évolution du revenu à celle des prix du même panier.",
     "example": "Un panier passe de 20 000 à 22 000 FCFA. Son indice passe de 100 à 110. Avec un revenu inchangé, on peut acheter 100/110 de la quantité initiale, soit environ 90,9 %.",
     "trap": "Une hausse de prix de 10 % ne réduit pas le pouvoir d’achat de 10 % exactement.",
-    "papers": [
-      {
-        "id": "e41b42fb-bb9c-bc8a-f7c1-eccba35e0129",
-        "title": "Probatoire Économie — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "ecd5cda1-6501-054d-c9a4-c301122934c1",
-        "title": "Probatoire Économie — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "0b66b080-97ae-d692-a3f1-cea1627987b0",
-        "title": "Probatoire Économie — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "0beb5512-04a2-a4c1-6fea-3de5e425902a",
-        "title": "Probatoire Économie — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "f1c6d89f-809a-f800-08b0-9d5d1886f53e",
-        "title": "Probatoire Économie — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "17042851-2afd-0a94-ec53-05b93c449323",
-        "title": "Probatoire Économie — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "ec04c120-0cd8-9f0a-34a2-43d81e81ffbf",
-        "title": "Probatoire Économie — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Économie"
   },
   "probatoire-economie-revenu-reel": {
     "focus": "Revenu réel",
     "question": "Un revenu augmente de 8 % tandis que les prix augmentent de 5 %. De combien le pouvoir d’achat progresse-t-il ?",
-    "answer": "Le facteur de variation réel est 1,08/1,05 ≈ 1,02857. Retire 1 puis multiplie par 100. Le gain est proche de 2,86 %. Soustraire 5 à 8 donne seulement une approximation.",
-    "paper": {
-      "id": "e41b42fb-bb9c-bc8a-f7c1-eccba35e0129",
-      "title": "Probatoire Économie — QCM (Épreuve 1) — Série 1",
-      "count": 10
-    }
+    "answer": "Le facteur de variation réel est 1,08/1,05 ≈ 1,02857. Retire 1 puis multiplie par 100. Le gain est proche de 2,86 %. Soustraire 5 à 8 donne seulement une approximation."
   },
   "baccalaureat-economie-d-entreprise": {
     "unit": "Seuil de rentabilité et décision",
     "method": "Calcule la marge unitaire sur coût variable. Elle sert d’abord à couvrir les charges fixes puis à former le résultat.",
     "example": "Un atelier vend une pièce 3 500 FCFA pour un coût variable de 2 000 FCFA. Avec 450 000 FCFA de charges fixes, le seuil est de 450 000/1 500 = 300 pièces.",
     "trap": "Un seuil exprimé en unités doit être multiplié par le prix de vente pour obtenir le chiffre d’affaires correspondant.",
-    "papers": [
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52126",
-        "title": "Baccalauréat STT — Sujet d’entraînement — Économie et Comptabilité",
-        "count": 6
-      }
-    ],
     "subject": "Économie d'Entreprise"
   },
   "baccalaureat-economie-d-entreprise-effet-dune-baisse-de-prix": {
     "focus": "Effet d’une baisse de prix",
     "question": "Un atelier a 240 000 FCFA de charges fixes. Le prix passe de 2 500 à 2 200 FCFA et le coût variable reste à 1 700 FCFA. Compare les seuils.",
-    "answer": "La marge passe de 800 à 500 FCFA. Il fallait vendre 300 pièces. Il en faut désormais 480. La baisse exige donc 180 ventes supplémentaires pour seulement atteindre l’équilibre.",
-    "paper": {
-      "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52126",
-      "title": "Baccalauréat STT — Sujet d’entraînement — Économie et Comptabilité",
-      "count": 6
-    }
+    "answer": "La marge passe de 800 à 500 FCFA. Il fallait vendre 300 pièces. Il en faut désormais 480. La baisse exige donc 180 ventes supplémentaires pour seulement atteindre l’équilibre."
   },
   "probatoire-economie-d-entreprise": {
     "unit": "Productivité du travail",
     "method": "Rapporte la quantité produite au nombre total d’heures travaillées. Vérifie que les productions comparées ont la même unité et la même qualité.",
     "example": "Quatre personnes produisent 240 cahiers en cinq heures. Les 20 heures de travail cumulées donnent une productivité de 12 cahiers par personne et par heure.",
     "trap": "Diviser par cinq donne la cadence de l’équipe entière.",
-    "papers": [
-      {
-        "id": "1177eb93-ff71-571a-9809-47beea38bd9b",
-        "title": "Probatoire — Économie d'Entreprise — Exercices — Série 1",
-        "count": 25
-      },
-      {
-        "id": "aa259a1e-dc17-586c-b106-f83527f003ad",
-        "title": "Probatoire — Économie d'Entreprise — Exercices — Série 2",
-        "count": 25
-      },
-      {
-        "id": "83eedbb8-ee7c-5f08-8d23-d3e68fc0034b",
-        "title": "Probatoire — Économie d'Entreprise — Exercices — Série 3",
-        "count": 25
-      }
-    ],
     "subject": "Économie d'Entreprise"
   },
   "probatoire-economie-d-entreprise-comparer-deux-ateliers": {
     "focus": "Comparer deux ateliers",
     "question": "L’atelier A fabrique 360 unités avec six salariés en cinq heures. B produit 300 unités avec cinq salariés en quatre heures. Quel atelier a la meilleure productivité horaire par salarié ?",
-    "answer": "A utilise 30 heures de travail, donc 12 unités par heure. B utilise 20 heures, donc 15 unités par heure. B produit 25 % de plus par heure travaillée, même si sa production totale est moindre.",
-    "paper": {
-      "id": "1177eb93-ff71-571a-9809-47beea38bd9b",
-      "title": "Probatoire — Économie d'Entreprise — Exercices — Série 1",
-      "count": 25
-    }
+    "answer": "A utilise 30 heures de travail, donc 12 unités par heure. B utilise 20 heures, donc 15 unités par heure. B produit 25 % de plus par heure travaillée, même si sa production totale est moindre."
   },
   "baccalaureat-francais": {
     "unit": "Commentaire et procédés littéraires",
     "method": "Pars d’une citation courte, nomme le procédé puis explique son effet sur la lecture. Relie enfin cet effet à ton axe de commentaire.",
     "example": "Dans « La ville bâille et referme ses paupières », la personnification transforme la tombée du soir en geste humain. Les deux verbes suggèrent un ralentissement progressif de la vie urbaine.",
     "trap": "Identifier une figure ne suffit pas. Précise ce que cette figure fait imaginer au lecteur.",
-    "papers": [
-      {
-        "id": "06db3f57-fb13-38dc-2da5-c7cc5f7a4f76",
-        "title": "Baccalauréat Français — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "3f167916-76f1-2ff6-1172-d8e9cd7a277d",
-        "title": "Baccalauréat Français — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "2ab689c2-238d-511d-2bbb-ce060b99d1a4",
-        "title": "Baccalauréat Français — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "94bce295-19e5-e2e8-8b95-0f65f88778df",
-        "title": "Baccalauréat Français — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "23e8977b-6017-83b6-6783-daa9a2f9e3a9",
-        "title": "Baccalauréat Français — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "0e483f75-1b80-abdb-4ee9-e398f11b6ee3",
-        "title": "Baccalauréat Français — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "420820a2-7a2f-3b3d-2178-c0ba3fed5d39",
-        "title": "Baccalauréat Français — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Français"
   },
   "baccalaureat-francais-lire-une-metaphore": {
     "focus": "Lire une métaphore",
     "question": "Commente en deux phrases « Ses promesses étaient des ponts de papier ». Explique le rôle de chaque image.",
-    "answer": "Le pont représente une possibilité de rejoindre l’autre ou de rétablir la confiance. La fragilité du papier rend cette promesse de passage incertaine. On peut ainsi défendre une lecture critique en s’appuyant sur les deux noms.",
-    "paper": {
-      "id": "06db3f57-fb13-38dc-2da5-c7cc5f7a4f76",
-      "title": "Baccalauréat Français — QCM (Épreuve 1) — Série 1",
-      "count": 10
-    }
+    "answer": "Le pont représente une possibilité de rejoindre l’autre ou de rétablir la confiance. La fragilité du papier rend cette promesse de passage incertaine. On peut ainsi défendre une lecture critique en s’appuyant sur les deux noms."
   },
   "probatoire-francais": {
     "unit": "Argumentation et concession",
     "method": "Repère l’idée admise puis la thèse que l’auteur veut maintenir. Les connecteurs permettent de distinguer la concession de la conclusion.",
     "example": "Dans « Certes, le trajet est long, mais la bibliothèque offre un calme précieux », le locuteur reconnaît une difficulté puis défend l’intérêt du déplacement.",
     "trap": "En résumant seulement la première proposition, tu risques d’attribuer à l’auteur la position opposée.",
-    "papers": [
-      {
-        "id": "d3e51c28-ff63-7f3e-978d-5f1a5ab78450",
-        "title": "Première — Français — Argumentation et concession",
-        "count": 5
-      },
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52007",
-        "title": "Probatoire A4 — Sujet d’entraînement — Français et Philosophie",
-        "count": 5
-      },
-      {
-        "id": "1a580b89-90a8-ed04-15d9-b60adcab168c",
-        "title": "Seconde — Français — Lecture et point de vue",
-        "count": 5
-      },
-      {
-        "id": "15bf184e-a884-167d-38ac-6e6938d2aec1",
-        "title": "Seconde et Première — Français — QCM — Série 1",
-        "count": 20
-      },
-      {
-        "id": "2f7b20b2-484e-3f8e-5349-a6d74e2384a5",
-        "title": "Seconde et Première — Français — QCM — Série 2",
-        "count": 20
-      },
-      {
-        "id": "aef4738b-beb8-faa3-e224-da7c2271d5a5",
-        "title": "Seconde et Première — Français — QCM — Série 3",
-        "count": 20
-      }
-    ],
     "subject": "Français"
   },
   "probatoire-francais-reformuler-un-argument": {
     "focus": "Reformuler un argument",
     "question": "Réunis « Le téléphone peut distraire » et « Il facilite la consultation des dictionnaires » dans une concession qui défend son usage encadré.",
-    "answer": "« Bien que le téléphone puisse distraire, il facilite la consultation des dictionnaires lorsque son usage est encadré. » Le subjonctif suit « bien que ». La proposition principale porte l’argument défendu.",
-    "paper": {
-      "id": "d3e51c28-ff63-7f3e-978d-5f1a5ab78450",
-      "title": "Première — Français — Argumentation et concession",
-      "count": 5
-    }
+    "answer": "« Bien que le téléphone puisse distraire, il facilite la consultation des dictionnaires lorsque son usage est encadré. » Le subjonctif suit « bien que ». La proposition principale porte l’argument défendu."
   },
   "probatoire-histoire-geographie": {
     "unit": "Lecture critique de sources historiques",
     "method": "Note la date, l’auteur, le destinataire et le but du document. Sépare les informations observées des jugements de l’auteur avant de les comparer à une autre source.",
     "example": "Un rapport présente un marché comme prospère. Un registre indique une hausse de la fréquentation. Cette hausse confirme une activité plus forte, mais ne renseigne pas directement sur le revenu des commerçants.",
     "trap": "Deux textes qui reprennent le même témoignage ne constituent pas deux confirmations indépendantes.",
-    "papers": [
-      {
-        "id": "d19cae3d-6570-e543-f673-e0dacd170731",
-        "title": "Première — Histoire-Géographie — Histoire du Cameroun et lecture de sources",
-        "count": 5
-      },
-      {
-        "id": "a7771d7d-60bb-6fe9-2674-494a97b466b5",
-        "title": "Seconde — Histoire-Géographie — Cartes et peuplement",
-        "count": 5
-      }
-    ],
     "subject": "Histoire-Géographie"
   },
   "probatoire-histoire-geographie-confronter-deux-documents": {
     "focus": "Confronter deux documents",
     "question": "Un discours annonce le désenclavement d’un village après la construction d’une route. Quel document chercher et quel indicateur comparer ?",
-    "answer": "Des relevés de temps de trajet avant et après les travaux permettraient de tester le gain d’accessibilité. Compare le même itinéraire à la même saison. Un trajet plus court appuie une partie du discours sans prouver une hausse générale des revenus.",
-    "paper": {
-      "id": "d19cae3d-6570-e543-f673-e0dacd170731",
-      "title": "Première — Histoire-Géographie — Histoire du Cameroun et lecture de sources",
-      "count": 5
-    }
+    "answer": "Des relevés de temps de trajet avant et après les travaux permettraient de tester le gain d’accessibilité. Compare le même itinéraire à la même saison. Un trajet plus court appuie une partie du discours sans prouver une hausse générale des revenus."
   },
   "baccalaureat-informatique": {
     "unit": "Bases de données et jointures",
     "method": "Repère la clé primaire de chaque table puis la clé étrangère qui les relie. Anticipe le nombre de lignes avant d’écrire la requête.",
     "example": "Avec Eleve(id, nom) et Note(eleve_id, valeur), la jointure sur Eleve.id = Note.eleve_id donne une ligne par note correspondante. Un élève ayant trois notes apparaît trois fois.",
     "trap": "Une jointure interne écarte les élèves sans note. Une jointure externe gauche permet de les conserver.",
-    "papers": [
-      {
-        "id": "1180db4d-49b8-894c-e457-bc3e14acb6e8",
-        "title": "Baccalauréat Informatique — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "b87c4e32-2371-5196-f73a-cefeea818338",
-        "title": "Baccalauréat Informatique — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "8143826d-d981-309f-8014-ceae67c207a5",
-        "title": "Baccalauréat Informatique — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "30bcb479-232a-6127-dfce-4fb23dd32139",
-        "title": "Baccalauréat Informatique — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "a5497200-6404-14bf-a7ed-ddfdfd62061b",
-        "title": "Baccalauréat Informatique — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "bc29da20-fa6d-73c0-3048-30dd8fc5954f",
-        "title": "Baccalauréat Informatique — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "8cbb086c-0d40-4430-bbca-ff14597259f7",
-        "title": "Baccalauréat Informatique — Sujet structuré — Série 7",
-        "count": 20
-      },
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52131",
-        "title": "Lycée — Sujet d’entraînement — Informatique",
-        "count": 6
-      }
-    ],
     "subject": "Informatique"
   },
   "baccalaureat-informatique-agregation-en-sql": {
     "focus": "Agrégation en SQL",
     "question": "Écris une requête donnant le nombre de notes non nulles par élève, y compris pour les élèves sans note.",
-    "answer": "SELECT e.id, COUNT(n.valeur) FROM Eleve e LEFT JOIN Note n ON e.id = n.eleve_id GROUP BY e.id. COUNT ignore les valeurs nulles. Avec COUNT(*), la ligne créée pour un élève sans note serait comptée à tort.",
-    "paper": {
-      "id": "1180db4d-49b8-894c-e457-bc3e14acb6e8",
-      "title": "Baccalauréat Informatique — QCM (Épreuve 1) — Série 1",
-      "count": 10
-    }
+    "answer": "SELECT e.id, COUNT(n.valeur) FROM Eleve e LEFT JOIN Note n ON e.id = n.eleve_id GROUP BY e.id. COUNT ignore les valeurs nulles. Avec COUNT(*), la ligne créée pour un élève sans note serait comptée à tort."
   },
   "probatoire-informatique": {
     "unit": "Algorithmes et parcours de listes",
     "method": "Prépare une colonne pour l’élément lu et une autre pour la variable mise à jour. Inscris les valeurs initiales avant la première itération.",
     "example": "Pour compter les éléments pairs de [3, 8, 2, 5], initialise le compteur à 0. Après chaque lecture il vaut 0, 1, 2 puis 2. La condition est le reste nul dans la division par deux.",
     "trap": "Un compteur augmente de un. Un accumulateur de somme ajoute la valeur retenue.",
-    "papers": [
-      {
-        "id": "6d922f47-fb71-721e-0680-218df9b5e383",
-        "title": "Première — Informatique — Algorithmes et traitement de listes",
-        "count": 5
-      },
-      {
-        "id": "db65d46d-126b-f303-1f44-d49a62580b57",
-        "title": "Seconde — Informatique — Données, tableur et logique",
-        "count": 5
-      },
-      {
-        "id": "8c1d62a8-2d42-8861-2538-bf2f7baf7aac",
-        "title": "Seconde et Première — Informatique — QCM — Série 2",
-        "count": 20
-      },
-      {
-        "id": "7f50e0fd-3fd5-6fb6-1dfc-d18dd6b0469d",
-        "title": "Seconde et Première — Informatique — QCM — Série 3",
-        "count": 20
-      }
-    ],
     "subject": "Informatique"
   },
   "probatoire-informatique-boucle-et-condition": {
     "focus": "Boucle et condition",
     "question": "Une boucle part de s = 0 et ajoute chaque valeur strictement supérieure à 5 dans [5, 7, 2, 9, 6]. Donne les valeurs successives de s.",
-    "answer": "Après 5, la somme reste nulle car la comparaison est stricte. Les valeurs suivantes donnent 7, 7, 16 puis 22. Avec une condition supérieure ou égale à 5, la somme finale serait 27.",
-    "paper": {
-      "id": "6d922f47-fb71-721e-0680-218df9b5e383",
-      "title": "Première — Informatique — Algorithmes et traitement de listes",
-      "count": 5
-    }
+    "answer": "Après 5, la somme reste nulle car la comparaison est stricte. Les valeurs suivantes donnent 7, 7, 16 puis 22. Avec une condition supérieure ou égale à 5, la somme finale serait 27."
   },
   "baccalaureat-mathematiques": {
     "unit": "Dérivée et variations",
     "method": "Précise le domaine, calcule la dérivée et repère ses zéros. Établis le signe sur chaque intervalle avant de conclure sur les variations.",
     "example": "Pour f(x) = x³ − 12x, f′(x) = 3(x − 2)(x + 2). La fonction croît avant −2, décroît entre −2 et 2, puis croît après 2. Les valeurs aux deux extremums sont 16 et −16.",
     "trap": "Un zéro de la dérivée sans changement de signe ne suffit pas à établir un extremum.",
-    "papers": [
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52113",
-        "title": "Baccalauréat — Sujet d’entraînement — Mathématiques Série C/D/TI",
-        "count": 5
-      },
-      {
-        "id": "76b65413-8cf0-4230-ab7c-7c8aaa267279",
-        "title": "Baccalauréat C/D/TI — Sujet d’entraînement — Analyse et suites",
-        "count": 5
-      },
-      {
-        "id": "23819241-d44e-1a22-8d4a-bf829ecb050b",
-        "title": "Baccalauréat Mathématiques — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "e1a6bfbd-94a8-c56e-191c-31a07146eb1e",
-        "title": "Baccalauréat Mathématiques — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "5399969a-c75c-1347-91da-aed9a25a77b5",
-        "title": "Baccalauréat Mathématiques — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "910641e2-c81f-2c33-3ad5-cc950d9735ff",
-        "title": "Baccalauréat Mathématiques — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "b0ac4782-684d-d472-4bed-488a80376f09",
-        "title": "Baccalauréat Mathématiques — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "fdd86dc0-0124-5b59-f073-bd1475f4eab0",
-        "title": "Baccalauréat Mathématiques — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "ea783c69-5824-7f12-e6a7-a686676040b9",
-        "title": "Baccalauréat Mathématiques — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Mathématiques"
   },
   "baccalaureat-mathematiques-etude-dune-fonction-rationnelle": {
     "focus": "Étude d’une fonction rationnelle",
     "question": "Pour x strictement positif, détermine le minimum de f(x) = x + 9/x et justifie sa nature.",
-    "answer": "La dérivée est 1 − 9/x² = (x − 3)(x + 3)/x². Sur le domaine, son signe est celui de x − 3. La fonction décroît puis croît. Son minimum vaut f(3) = 6.",
-    "paper": {
-      "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52113",
-      "title": "Baccalauréat — Sujet d’entraînement — Mathématiques Série C/D/TI",
-      "count": 5
-    }
+    "answer": "La dérivée est 1 − 9/x² = (x − 3)(x + 3)/x². Sur le domaine, son signe est celui de x − 3. La fonction décroît puis croît. Son minimum vaut f(3) = 6."
   },
   "probatoire-mathematiques": {
     "unit": "Second degré et optimisation",
     "method": "Identifie la grandeur à optimiser et les contraintes sur la variable. La forme canonique permet de lire le sommet de la parabole.",
     "example": "Un rectangle de périmètre 28 m a pour aire x(14 − x) = 49 − (x − 7)². Le carré soustrait est positif ou nul. L’aire maximale vaut donc 49 m² pour x = 7.",
     "trap": "Vérifie que l’abscisse du sommet appartient à l’intervalle autorisé.",
-    "papers": [
-      {
-        "id": "deadf44d-cd84-0fec-563a-2d82f8ef1bb2",
-        "title": "Première — Mathématiques — Second degré et optimisation",
-        "count": 5
-      },
-      {
-        "id": "1012460d-d9d1-4374-5068-ede34af4c59a",
-        "title": "Seconde — Mathématiques — Fonctions affines et coûts",
-        "count": 5
-      },
-      {
-        "id": "5c26ef55-0ecc-cac6-6d09-73f9e6a5c35d",
-        "title": "Seconde et Première — Mathématiques — QCM — Série 1",
-        "count": 20
-      },
-      {
-        "id": "348960d2-df14-6a46-ad77-fdfd1619d3a9",
-        "title": "Seconde et Première — Mathématiques — QCM — Série 2",
-        "count": 20
-      },
-      {
-        "id": "c5f6f02c-81c2-c304-8bbc-ec32cc1e8515",
-        "title": "Seconde et Première — Mathématiques — QCM — Série 3",
-        "count": 20
-      }
-    ],
     "subject": "Mathématiques"
   },
   "probatoire-mathematiques-maximum-sous-contrainte": {
     "focus": "Maximum sous contrainte",
     "question": "Une recette modélisée par R(x) = −x² + 12x + 5 est étudiée sur [0, 4]. Détermine son maximum sur cet intervalle.",
-    "answer": "Écris R(x) = 41 − (x − 6)². Le sommet se trouve en 6, hors de l’intervalle. Entre 0 et 4, le point le plus proche de 6 est 4. La recette maximale vaut R(4) = 37.",
-    "paper": {
-      "id": "deadf44d-cd84-0fec-563a-2d82f8ef1bb2",
-      "title": "Première — Mathématiques — Second degré et optimisation",
-      "count": 5
-    }
+    "answer": "Écris R(x) = 41 − (x − 6)². Le sommet se trouve en 6, hors de l’intervalle. Entre 0 et 4, le point le plus proche de 6 est 4. La recette maximale vaut R(4) = 37."
   },
   "baccalaureat-mathematiques-appliquees": {
     "unit": "Suites géométriques et évolution d’un stock",
     "method": "Transforme une variation en coefficient multiplicateur et précise l’indice de départ. Chaque période correspond à une multiplication.",
     "example": "Un stock initial de 500 unités diminue de 10 % à chaque période. Le modèle est uₙ = 500 × 0,9ⁿ. Après deux périodes il reste 405 unités.",
     "trap": "Une baisse constante en pourcentage ne correspond pas à une quantité constante retirée.",
-    "papers": [
-      {
-        "id": "5958a546-59cc-5c71-b1fc-43dc5e56dcf3",
-        "title": "Baccalauréat — Mathématiques Appliquées — Exercices — Série 1",
-        "count": 25
-      },
-      {
-        "id": "bc136f06-b629-5c4c-83ea-fd514b8cd140",
-        "title": "Baccalauréat — Mathématiques Appliquées — Exercices — Série 2",
-        "count": 25
-      },
-      {
-        "id": "2a681699-7e4f-5515-9333-3465c671c1a8",
-        "title": "Baccalauréat — Mathématiques Appliquées — Exercices — Série 3",
-        "count": 25
-      },
-      {
-        "id": "0f8fb9fe-7950-d8ee-1e9e-8feb9c008d23",
-        "title": "Baccalauréat Mathématiques Appliquées — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "15455566-861f-036c-278e-f9223d3b1aa1",
-        "title": "Baccalauréat Mathématiques Appliquées — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "8a5fca89-4a0e-1afc-07b6-c7dbcc0cb9f4",
-        "title": "Baccalauréat Mathématiques Appliquées — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "70ed2dfd-630f-0963-acf0-9e5e36039c08",
-        "title": "Baccalauréat Mathématiques Appliquées — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "883dc5e2-5e42-e0ef-684e-c42b1a745fd9",
-        "title": "Baccalauréat Mathématiques Appliquées — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "28292bcb-670e-4cfd-d60e-4668717d610c",
-        "title": "Baccalauréat Mathématiques Appliquées — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "5cf4c5a1-9743-339f-9951-7f11b6135394",
-        "title": "Baccalauréat Mathématiques Appliquées — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Mathématiques Appliquées"
   },
   "baccalaureat-mathematiques-appliquees-evolutions-successives": {
     "focus": "Évolutions successives",
     "question": "Un indice initial de 200 augmente de 20 % puis baisse de 20 %. Revient-il à sa valeur initiale ?",
-    "answer": "Après la hausse il vaut 200 × 1,2 = 240. La baisse porte sur 240 et ramène l’indice à 192. Le coefficient global 1,2 × 0,8 = 0,96 correspond à une baisse de 4 %.",
-    "paper": {
-      "id": "5958a546-59cc-5c71-b1fc-43dc5e56dcf3",
-      "title": "Baccalauréat — Mathématiques Appliquées — Exercices — Série 1",
-      "count": 25
-    }
+    "answer": "Après la hausse il vaut 200 × 1,2 = 240. La baisse porte sur 240 et ramène l’indice à 192. Le coefficient global 1,2 × 0,8 = 0,96 correspond à une baisse de 4 %."
   },
   "baccalaureat-philosophie": {
     "unit": "Dissertation et construction du problème",
     "method": "Définis les termes en distinguant deux sens possibles. Construis une difficulté qui rende une réponse immédiate insuffisante.",
     "example": "Pour « La vérité suffit-elle à convaincre ? », distingue la validité d’une proposition de l’adhésion d’un interlocuteur. Une preuve peut être exacte tout en restant incomprise.",
     "trap": "Une succession d’opinions ne remplace pas un raisonnement. Indique ce que chaque objection oblige à préciser.",
-    "papers": [
-      {
-        "id": "0b16abdd-c1ee-5794-a7a8-d98f4d8bac2a",
-        "title": "Baccalauréat — Philosophie — Exercices — Série 1",
-        "count": 25
-      },
-      {
-        "id": "9b2ca590-dfd5-5c41-8ca2-e2913ff31240",
-        "title": "Baccalauréat — Philosophie — Exercices — Série 2",
-        "count": 25
-      },
-      {
-        "id": "30c5b80b-6083-5a8d-865e-2b8e37f3c020",
-        "title": "Baccalauréat — Philosophie — Exercices — Série 3",
-        "count": 25
-      },
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52132",
-        "title": "Baccalauréat — Sujet d’entraînement — Philosophie",
-        "count": 4
-      },
-      {
-        "id": "04c113ad-f8c1-1b03-8379-0509888b42cc",
-        "title": "Baccalauréat Philosophie — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "418a2048-3104-149e-a1d9-48650fa64abf",
-        "title": "Baccalauréat Philosophie — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "a6bcf0ea-8fec-6c20-b459-fdc9d51a1ed3",
-        "title": "Baccalauréat Philosophie — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "07ce38a9-2eae-bd96-123e-b0f93c4e72a4",
-        "title": "Baccalauréat Philosophie — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "bc166e9f-60d5-9eaf-c5c2-0fc50ffb6782",
-        "title": "Baccalauréat Philosophie — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "d53ec416-6953-ae26-e006-19c6fc33bb4c",
-        "title": "Baccalauréat Philosophie — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "b8194cec-cc42-198f-43c2-f22b972ed5ac",
-        "title": "Baccalauréat Philosophie — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Philosophie"
   },
   "baccalaureat-philosophie-problematiser-un-sujet": {
     "focus": "Problématiser un sujet",
     "question": "Propose une problématique et une objection pour « Peut-on penser seul ? ».",
-    "answer": "On peut former un jugement personnel, mais la langue et les concepts employés se sont construits avec les autres. Une objection consiste à rappeler que l’origine sociale de nos outils ne dicte pas nos conclusions. La question devient celle des conditions de l’autonomie intellectuelle.",
-    "paper": {
-      "id": "0b16abdd-c1ee-5794-a7a8-d98f4d8bac2a",
-      "title": "Baccalauréat — Philosophie — Exercices — Série 1",
-      "count": 25
-    }
+    "answer": "On peut former un jugement personnel, mais la langue et les concepts employés se sont construits avec les autres. Une objection consiste à rappeler que l’origine sociale de nos outils ne dicte pas nos conclusions. La question devient celle des conditions de l’autonomie intellectuelle."
   },
   "probatoire-philosophie": {
     "unit": "Liberté, choix et responsabilité",
     "method": "Sépare la possibilité matérielle de choisir, la connaissance des conséquences et la capacité de justifier un acte.",
     "example": "Un élève qui tient une promesse malgré une invitation plus attirante illustre la différence entre suivre son désir immédiat et agir selon une règle qu’il approuve.",
     "trap": "Une contrainte extérieure et une obligation librement acceptée ne jouent pas le même rôle dans le jugement moral.",
-    "papers": [
-      {
-        "id": "78951561-64dd-95af-b5e3-7de1d32fac68",
-        "title": "Première — Philosophie — Liberté et responsabilité",
-        "count": 5
-      },
-      {
-        "id": "79c933b5-dc64-5316-65f2-4bab1c4e6e1b",
-        "title": "Seconde — Philosophie — Opinion et justification",
-        "count": 5
-      },
-      {
-        "id": "5bcd2df2-75fa-d303-369f-aa20c1f8282e",
-        "title": "Seconde et Première — Philosophie — QCM — Série 2",
-        "count": 20
-      }
-    ],
     "subject": "Philosophie"
   },
   "probatoire-philosophie-examiner-une-these": {
     "focus": "Examiner une thèse",
     "question": "« Être libre, c’est pouvoir changer d’avis à tout moment. » Donne un argument favorable et une limite.",
-    "answer": "Réviser son avis après une découverte montre qu’on peut se dégager d’une erreur. Pourtant, changer d’avis sous chaque pression du groupe peut signaler une dépendance. Le critère à examiner est donc la raison du changement.",
-    "paper": {
-      "id": "78951561-64dd-95af-b5e3-7de1d32fac68",
-      "title": "Première — Philosophie — Liberté et responsabilité",
-      "count": 5
-    }
+    "answer": "Réviser son avis après une découverte montre qu’on peut se dégager d’une erreur. Pourtant, changer d’avis sous chaque pression du groupe peut signaler une dépendance. Le critère à examiner est donc la raison du changement."
   },
   "baccalaureat-physique": {
     "unit": "Condensateurs et énergie électrique",
     "method": "Distingue la charge Q = CU de l’énergie E = CU²/2. Convertis les microfarads en farads avant de remplacer les grandeurs.",
     "example": "Un condensateur de 200 µF sous 10 V porte une charge de 0,002 C. Son énergie vaut 0,5 × 0,0002 × 100 = 0,010 J.",
     "trap": "Doubler la tension double la charge mais multiplie l’énergie par quatre à capacité constante.",
-    "papers": [
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52114",
-        "title": "Baccalauréat — Sujet d’entraînement — Physique-Chimie",
-        "count": 6
-      },
-      {
-        "id": "fb64949e-5d41-fffc-3d90-463fafdb96cc",
-        "title": "Baccalauréat Physique — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "ca1ae60a-ecfb-0c1d-3f3d-738e1b084ba1",
-        "title": "Baccalauréat Physique — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "73130f6c-69f8-f2c1-1e9f-527ec5ecebc3",
-        "title": "Baccalauréat Physique — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "28fccfc2-af51-50ff-f9f9-847ed50aefcd",
-        "title": "Baccalauréat Physique — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "235afd6d-6924-8819-765e-f6c8857f8498",
-        "title": "Baccalauréat Physique — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "216c166e-f0c4-59fb-fa64-9379e11a56d1",
-        "title": "Baccalauréat Physique — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "56a2a516-d34b-1533-8832-5d316ae82f90",
-        "title": "Baccalauréat Physique — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Physique"
   },
   "baccalaureat-physique-energie-stockee": {
     "focus": "Énergie stockée",
     "question": "Un condensateur de 50 µF passe de 4 V à 12 V. Calcule la variation de son énergie.",
-    "answer": "Utilise ΔE = C(12² − 4²)/2. On obtient 0,000050 × 128/2 = 0,0032 J, soit 3,2 mJ. Il faut soustraire les carrés des tensions et non calculer le carré de leur différence.",
-    "paper": {
-      "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52114",
-      "title": "Baccalauréat — Sujet d’entraînement — Physique-Chimie",
-      "count": 6
-    }
+    "answer": "Utilise ΔE = C(12² − 4²)/2. On obtient 0,000050 × 128/2 = 0,0032 J, soit 3,2 mJ. Il faut soustraire les carrés des tensions et non calculer le carré de leur différence."
   },
   "probatoire-physique": {
     "unit": "Électricité et bilan énergétique",
     "method": "Repère la durée de fonctionnement et l’énergie utile. En régime continu la puissance électrique reçue vaut UI. Le rendement compare l’énergie utile à l’énergie reçue.",
     "example": "Un moteur reçoit 12 V sous 2 A pendant 10 s. Il absorbe 240 J. Si le travail utile vaut 180 J, le rendement est 180/240 = 75 %.",
     "trap": "Lorsque la durée est identique, le rapport des puissances donne aussi le rendement.",
-    "papers": [
-      {
-        "id": "b5c151d2-6ea6-9215-3470-df195cfaf4e2",
-        "title": "Première — Physique — Électricité et bilan énergétique",
-        "count": 5
-      },
-      {
-        "id": "46e9d215-1d5a-f6c8-0486-1e54760cf902",
-        "title": "Seconde — Physique — Mouvement et représentation graphique",
-        "count": 5
-      },
-      {
-        "id": "4110b39e-89b8-456f-bc31-084f14f4868d",
-        "title": "Seconde et Première — Physique — QCM — Série 1",
-        "count": 20
-      },
-      {
-        "id": "8038d128-1a7c-7955-ae5e-38b104613fa9",
-        "title": "Seconde et Première — Physique — QCM — Série 3",
-        "count": 20
-      }
-    ],
     "subject": "Physique"
   },
   "probatoire-physique-pertes-dun-moteur": {
     "focus": "Pertes d’un moteur",
     "question": "Un moteur absorbe 60 W pendant deux minutes avec un rendement de 80 %. Détermine l’énergie utile et les pertes.",
-    "answer": "La durée vaut 120 s. L’énergie reçue est 60 × 120 = 7 200 J. La part utile est de 5 760 J. La différence, 1 440 J, correspond aux pertes du modèle.",
-    "paper": {
-      "id": "b5c151d2-6ea6-9215-3470-df195cfaf4e2",
-      "title": "Première — Physique — Électricité et bilan énergétique",
-      "count": 5
-    }
+    "answer": "La durée vaut 120 s. L’énergie reçue est 60 × 120 = 7 200 J. La part utile est de 5 760 J. La différence, 1 440 J, correspond aux pertes du modèle."
   },
   "baccalaureat-svt": {
     "unit": "Génétique et interprétation des croisements",
     "method": "Définis les allèles et la relation de dominance avant de construire le tableau des gamètes. Distingue ensuite génotypes et phénotypes.",
     "example": "Dans un modèle à dominance complète, le croisement Aa × Aa donne les proportions 1/4 AA, 1/2 Aa et 1/4 aa. Les deux premiers génotypes présentent le même phénotype.",
     "trap": "Les proportions théoriques sont des probabilités. Une petite descendance peut s’en écarter.",
-    "papers": [
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52127",
-        "title": "Baccalauréat D — Sujet d’entraînement — SVT",
-        "count": 5
-      },
-      {
-        "id": "921cca5b-379a-213c-2d87-f58517707ad3",
-        "title": "Baccalauréat Sciences de la Vie et de la Terre — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "30ea9491-2bdb-fd07-3e34-351965e40913",
-        "title": "Baccalauréat Sciences de la Vie et de la Terre — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "1e5a2482-d808-5410-7f68-824300cf79b1",
-        "title": "Baccalauréat Sciences de la Vie et de la Terre — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "aa6ab21b-f7d0-5e08-4dda-267fe5c60ad2",
-        "title": "Baccalauréat Sciences de la Vie et de la Terre — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "f4fc0aa0-3e90-9af1-256d-692c55730150",
-        "title": "Baccalauréat Sciences de la Vie et de la Terre — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "2db85f63-a74c-45c7-d79b-6ef1431fff73",
-        "title": "Baccalauréat Sciences de la Vie et de la Terre — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "d07b02e6-6ed9-4392-faad-4a1daa792e45",
-        "title": "Baccalauréat Sciences de la Vie et de la Terre — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Sciences de la Vie et de la Terre"
   },
   "baccalaureat-svt-croisement-test": {
     "focus": "Croisement test",
     "question": "Une plante au phénotype dominant est croisée avec une plante aa. Des descendants au phénotype récessif apparaissent. Que peut-on déduire dans ce modèle ?",
-    "answer": "Un descendant aa a reçu un allèle a de chaque parent. La plante dominante porte donc aussi a. Son génotype est Aa. Le croisement Aa × aa prévoit en moyenne autant de descendants Aa que de descendants aa.",
-    "paper": {
-      "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52127",
-      "title": "Baccalauréat D — Sujet d’entraînement — SVT",
-      "count": 5
-    }
+    "answer": "Un descendant aa a reçu un allèle a de chaque parent. La plante dominante porte donc aussi a. Son génotype est Aa. Le croisement Aa × aa prévoit en moyenne autant de descendants Aa que de descendants aa."
   },
   "probatoire-svt": {
     "unit": "Génétique et probabilités",
     "method": "Pour un caractère étudié dans un modèle simple, écris la probabilité de chaque issue. Pour deux événements indépendants, multiplie leurs probabilités.",
     "example": "Si la probabilité d’un phénotype vaut 1/4 pour chaque graine, celle de l’observer sur deux graines indépendantes vaut 1/4 × 1/4 = 1/16.",
     "trap": "Pour « au moins une fois », le calcul par l’événement contraire évite de compter deux fois certaines issues.",
-    "papers": [
-      {
-        "id": "637ab651-d1e5-9696-8e21-980d2f22bec0",
-        "title": "Première — Sciences de la Vie et de la Terre — Génétique et probabilités",
-        "count": 5
-      },
-      {
-        "id": "c41631f3-6c13-b06b-404f-23916a63a718",
-        "title": "Seconde — Sciences de la Vie et de la Terre — Écosystème et circulation de la matière",
-        "count": 5
-      },
-      {
-        "id": "63fda00c-c2d6-019b-7461-f4cd1bb25713",
-        "title": "Seconde et Première — Sciences de la Vie et de la Terre — QCM — Série 1",
-        "count": 20
-      },
-      {
-        "id": "3a3dce63-a277-fba9-b9d9-27be2693a58b",
-        "title": "Seconde et Première — Sciences de la Vie et de la Terre — QCM — Série 2",
-        "count": 20
-      }
-    ],
     "subject": "Sciences de la Vie et de la Terre"
   },
   "probatoire-svt-probabilite-dun-phenotype": {
     "focus": "Probabilité d’un phénotype",
     "question": "Deux graines indépendantes ont chacune une probabilité de 1/4 de présenter un caractère. Quelle est la probabilité qu’au moins une le présente ?",
-    "answer": "Chaque graine a une probabilité de 3/4 de ne pas le présenter. La probabilité de deux absences vaut 9/16. Son complément est 1 − 9/16 = 7/16.",
-    "paper": {
-      "id": "637ab651-d1e5-9696-8e21-980d2f22bec0",
-      "title": "Première — Sciences de la Vie et de la Terre — Génétique et probabilités",
-      "count": 5
-    }
+    "answer": "Chaque graine a une probabilité de 3/4 de ne pas le présenter. La probabilité de deux absences vaut 9/16. Son complément est 1 − 9/16 = 7/16."
   },
   "baccalaureat-ses": {
     "unit": "Statistiques et inégalités de revenu",
     "method": "Ordonne les observations. Compare moyenne et médiane puis identifie les valeurs qui expliquent l’écart.",
     "example": "Pour des revenus de 40, 50, 60, 70 et 280 milliers de FCFA, la moyenne est de 100 et la médiane de 60. Le dernier revenu tire la moyenne vers le haut.",
     "trap": "Une moyenne en hausse ne signifie pas que tous les ménages ont vu leur revenu progresser.",
-    "papers": [
-      {
-        "id": "58a13283-79a5-5c5c-968d-ed1497c5dced",
-        "title": "Baccalauréat — Sciences Économiques et Sociales — Exercices — Série 1",
-        "count": 25
-      },
-      {
-        "id": "e8fa7220-786a-54b3-aa11-8e48149a31b6",
-        "title": "Baccalauréat — Sciences Économiques et Sociales — Exercices — Série 2",
-        "count": 25
-      },
-      {
-        "id": "7c1c7252-03c6-5907-8515-739f1a8cf998",
-        "title": "Baccalauréat — Sciences Économiques et Sociales — Exercices — Série 3",
-        "count": 25
-      },
-      {
-        "id": "3126c9c7-4826-3315-595b-791cb9e93b86",
-        "title": "Baccalauréat Sciences Économiques et Sociales — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "f667b080-e8ed-d192-f966-2881a76e45ea",
-        "title": "Baccalauréat Sciences Économiques et Sociales — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "754b25ca-8a85-c685-b12b-97e433746242",
-        "title": "Baccalauréat Sciences Économiques et Sociales — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "38f96a9d-fe98-1cd3-6338-56672831fc8f",
-        "title": "Baccalauréat Sciences Économiques et Sociales — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "ffe42863-baee-43d2-bb18-4f7f2a921a98",
-        "title": "Baccalauréat Sciences Économiques et Sociales — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "546c1c3b-1eed-7c25-db1f-1a250acd23b2",
-        "title": "Baccalauréat Sciences Économiques et Sociales — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "43830d73-63e9-7290-733e-3c363cf84bf6",
-        "title": "Baccalauréat Sciences Économiques et Sociales — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Sciences Économiques et Sociales"
   },
   "baccalaureat-ses-effet-dune-valeur-extreme": {
     "focus": "Effet d’une valeur extrême",
     "question": "Dans la série 10, 12, 14, 16, 18, remplace 18 par 48. Compare la variation de la moyenne et celle de la médiane.",
-    "answer": "La somme augmente de 30 pour cinq observations. La moyenne passe donc de 14 à 20. La troisième observation reste 14. La médiane ne varie pas, ce qui illustre sa moindre sensibilité à une valeur extrême.",
-    "paper": {
-      "id": "58a13283-79a5-5c5c-968d-ed1497c5dced",
-      "title": "Baccalauréat — Sciences Économiques et Sociales — Exercices — Série 1",
-      "count": 25
-    }
+    "answer": "La somme augmente de 30 pour cinq observations. La moyenne passe donc de 14 à 20. La troisième observation reste 14. La médiane ne varie pas, ce qui illustre sa moindre sensibilité à une valeur extrême."
   },
   "bepc-anglais": {
     "unit": "Anglais et récit au passé",
     "method": "Repère les marqueurs de temps. Le prétérit simple raconte les événements terminés. Le prétérit continu présente une action déjà en cours.",
     "example": "Dans « I was studying when the lights went out », le travail avait déjà commencé lorsque la lumière s’est éteinte. Le récit associe was + studying et le prétérit irrégulier went.",
     "trap": "Dans une question avec did, le verbe principal reprend sa base verbale.",
-    "papers": [
-      {
-        "id": "b819547f-2d59-5364-9d55-807b32f0d5b1",
-        "title": "BEPC — Anglais — Exercices — Série 1",
-        "count": 18
-      },
-      {
-        "id": "b45e193c-bdac-5a79-a1d0-c25e1f676245",
-        "title": "BEPC — Anglais — Exercices — Série 2",
-        "count": 18
-      },
-      {
-        "id": "19bf4d58-69e5-5e87-bdda-c601514ff4b3",
-        "title": "BEPC — Anglais — Exercices — Série 3",
-        "count": 18
-      },
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52118",
-        "title": "BEPC — Sujet d’entraînement — Anglais",
-        "count": 6
-      },
-      {
-        "id": "aa06c477-affd-c909-351b-f094e0dcf180",
-        "title": "BEPC Anglais — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "4a13871b-3b24-19ec-1482-5cbec7583e98",
-        "title": "BEPC Anglais — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "4068bf79-93aa-8efb-511b-b5be5612c135",
-        "title": "BEPC Anglais — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "b2b7fab0-6b85-95e4-0149-a16d0deaaa6d",
-        "title": "BEPC Anglais — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "979cb84d-27ba-d670-8098-1b0567c7bb58",
-        "title": "BEPC Anglais — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "fbd21a2c-aaa8-d677-32d9-e1a497bfbcb1",
-        "title": "BEPC Anglais — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "0f5da525-1000-5d72-c6b6-b516dfde5078",
-        "title": "BEPC Anglais — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Anglais"
   },
   "bepc-anglais-choisir-le-bon-temps": {
     "focus": "Choisir le bon temps",
     "question": "Complète « While we … (walk) home, it … (start) to rain ». Transforme ensuite la seconde action en question.",
-    "answer": "« While we were walking home, it started to rain. » Le sujet we impose were. La pluie constitue le nouvel événement. Pour poser la question, écris « Did it start to rain? » La marque du passé est portée par did.",
-    "paper": {
-      "id": "b819547f-2d59-5364-9d55-807b32f0d5b1",
-      "title": "BEPC — Anglais — Exercices — Série 1",
-      "count": 18
-    }
+    "answer": "« While we were walking home, it started to rain. » Le sujet we impose were. La pluie constitue le nouvel événement. Pour poser la question, écris « Did it start to rain? » La marque du passé est portée par did."
   },
   "bepc-ecm": {
     "unit": "Citoyenneté et décisions collectives",
     "method": "Distingue le droit de s’exprimer, la procédure de décision et la responsabilité de rendre compte. Illustre chaque notion par un acte précis.",
     "example": "Une classe choisit un projet. Chaque groupe explique sa proposition, les élèves votent puis les délégués annoncent le résultat et les dépenses prévues. Les trois étapes rendent la décision vérifiable.",
     "trap": "Une décision majoritaire ne dispense pas d’écouter les personnes concernées.",
-    "papers": [
-      {
-        "id": "9ccd006f-b632-5a58-9a45-a1c760a22768",
-        "title": "BEPC — Éducation à la Citoyenneté et à la Morale — Exercices — Série 1",
-        "count": 25
-      },
-      {
-        "id": "fb52a8af-f725-55e0-80ff-f0fd4b418a53",
-        "title": "BEPC — Éducation à la Citoyenneté et à la Morale — Exercices — Série 2",
-        "count": 25
-      },
-      {
-        "id": "29a7d548-d33e-59e2-979e-9a8e68560c38",
-        "title": "BEPC — Éducation à la Citoyenneté et à la Morale — Exercices — Série 3",
-        "count": 25
-      },
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52130",
-        "title": "BEPC — Sujet d’entraînement — ECM",
-        "count": 6
-      },
-      {
-        "id": "4fc58411-1d9b-b263-b21f-d111d3282fea",
-        "title": "BEPC Éducation à la Citoyenneté et à la Morale — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "def660cc-75aa-4a35-d5de-d766f47c8510",
-        "title": "BEPC Éducation à la Citoyenneté et à la Morale — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "33f59eb5-e1f7-9c1a-102e-e8a6f5aad739",
-        "title": "BEPC Éducation à la Citoyenneté et à la Morale — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "a97fbea9-2d6f-fb62-f964-042f1fb274e5",
-        "title": "BEPC Éducation à la Citoyenneté et à la Morale — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "ae80e44e-b880-cff6-8049-1aafbcb492aa",
-        "title": "BEPC Éducation à la Citoyenneté et à la Morale — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "4a792a33-5391-09e4-0a0a-755ff78a7aa9",
-        "title": "BEPC Éducation à la Citoyenneté et à la Morale — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "c5921495-af36-610f-efde-6e789fa4afd0",
-        "title": "BEPC Éducation à la Citoyenneté et à la Morale — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Éducation à la Citoyenneté et à la Morale"
   },
   "bepc-ecm-organiser-une-consultation": {
     "focus": "Organiser une consultation",
     "question": "Deux groupes souhaitent utiliser la même salle au même moment. Propose une démarche équitable et un moyen de vérifier son application.",
-    "answer": "Recueille les besoins de chaque groupe, puis propose une alternance fondée sur un critère connu de tous. Affiche le calendrier et désigne un responsable pour recueillir les réclamations. Un bilan après deux semaines permet de vérifier le partage effectif.",
-    "paper": {
-      "id": "9ccd006f-b632-5a58-9a45-a1c760a22768",
-      "title": "BEPC — Éducation à la Citoyenneté et à la Morale — Exercices — Série 1",
-      "count": 25
-    }
+    "answer": "Recueille les besoins de chaque groupe, puis propose une alternance fondée sur un critère connu de tous. Affiche le calendrier et désigne un responsable pour recueillir les réclamations. Un bilan après deux semaines permet de vérifier le partage effectif."
   },
   "bepc-francais": {
     "unit": "Accord du participe passé avec avoir",
     "method": "Cherche le complément d’objet direct et repère sa place par rapport au participe. Commence avec une phrase simple sans infinitif.",
     "example": "« Elle a écrit les lettres » devient « Les lettres qu’elle a écrites ». Le pronom qu’ reprend lettres, féminin pluriel, et précède le participe. La terminaison devient donc -es.",
     "trap": "Le sujet du verbe ne commande pas cet accord avec avoir.",
-    "papers": [
-      {
-        "id": "9e639c13-7a61-5df4-8833-7b8153968c96",
-        "title": "BEPC — Français — Exercices — Série 1",
-        "count": 22
-      },
-      {
-        "id": "50d833e8-bd78-5e5e-b16c-f6200448621f",
-        "title": "BEPC — Français — Exercices — Série 2",
-        "count": 22
-      },
-      {
-        "id": "98144476-d3b5-5805-9719-7bd4318099a9",
-        "title": "BEPC — Français — Exercices — Série 3",
-        "count": 22
-      },
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52003",
-        "title": "BEPC — Sujet d’entraînement — Français",
-        "count": 5
-      },
-      {
-        "id": "4084a1e5-155f-7de9-8be1-4533e6be8d5f",
-        "title": "BEPC Français — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "0232b458-223d-c5bf-e681-39e0de21b027",
-        "title": "BEPC Français — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "ddbd824d-50d0-f34f-1e86-27a0d49eb211",
-        "title": "BEPC Français — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "8bf7085f-009e-b765-534e-8705268d600e",
-        "title": "BEPC Français — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "10df859a-8243-ff76-9ecc-06f13bbb0cf3",
-        "title": "BEPC Français — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "9f562106-7112-d39c-53d1-970a5402f51e",
-        "title": "BEPC Français — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "20e917d8-2101-0529-ecda-8e85ce089e57",
-        "title": "BEPC Français — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Français"
   },
   "bepc-francais-corriger-deux-accords": {
     "focus": "Corriger deux accords",
     "question": "Complète « Les histoires que Paul a racont… » et « Paul a racont… des histoires ». Explique la différence.",
-    "answer": "Écris « Les histoires que Paul a racontées » car que reprend histoires avant le participe. Dans « Paul a raconté des histoires », le complément vient après. Le participe garde sa forme de base.",
-    "paper": {
-      "id": "9e639c13-7a61-5df4-8833-7b8153968c96",
-      "title": "BEPC — Français — Exercices — Série 1",
-      "count": 22
-    }
+    "answer": "Écris « Les histoires que Paul a racontées » car que reprend histoires avant le participe. Dans « Paul a raconté des histoires », le complément vient après. Le participe garde sa forme de base."
   },
   "bepc-histoire-geographie": {
     "unit": "Échelles et lecture de carte",
     "method": "Lis d’abord la légende et l’échelle. Garde la même unité des deux côtés de la proportion avant de convertir en kilomètres.",
     "example": "À l’échelle 1/200 000, un centimètre représente 200 000 cm, soit 2 km. Un segment de 3,5 cm représente donc 7 km à vol d’oiseau.",
     "trap": "La longueur d’un trajet routier peut dépasser la distance en ligne droite mesurée sur la carte.",
-    "papers": [
-      {
-        "id": "25b4106a-e7a9-528b-801a-f78c7a7e86f3",
-        "title": "BEPC — Histoire-Géographie — Exercices — Série 1",
-        "count": 25
-      },
-      {
-        "id": "a1f38be0-1376-5a1e-a509-391987400aa0",
-        "title": "BEPC — Histoire-Géographie — Exercices — Série 2",
-        "count": 20
-      },
-      {
-        "id": "1ce286cf-ac0a-5b1b-ad78-7e2228703d5c",
-        "title": "BEPC — Histoire-Géographie — Exercices — Série 3",
-        "count": 20
-      },
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52117",
-        "title": "BEPC — Sujet d’entraînement — Histoire-Géographie et ECM",
-        "count": 6
-      },
-      {
-        "id": "677b5b9a-e86a-4481-8e43-af850e54798f",
-        "title": "BEPC Histoire-Géographie — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "51ac473d-a6d8-176e-31e1-b59622712646",
-        "title": "BEPC Histoire-Géographie — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "1ce65546-a147-3fb0-d08c-d765a71604de",
-        "title": "BEPC Histoire-Géographie — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "3ca41b9f-abe0-e20c-e602-8830134898e8",
-        "title": "BEPC Histoire-Géographie — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "14d6c4b6-57d3-25a7-a62a-882cbc343010",
-        "title": "BEPC Histoire-Géographie — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "e541a62c-6704-e6ed-a237-e5e6189c3f8f",
-        "title": "BEPC Histoire-Géographie — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "0bbbe30f-6611-64db-3e5b-fe81ba31eafd",
-        "title": "BEPC Histoire-Géographie — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Histoire-Géographie"
   },
   "bepc-histoire-geographie-retrouver-une-echelle": {
     "focus": "Retrouver une échelle",
     "question": "Une distance réelle de 15 km est représentée par 5 cm. Détermine l’échelle puis la distance correspondant à 8 cm.",
-    "answer": "Quinze kilomètres valent 1 500 000 cm. Divise par 5 pour obtenir 300 000. L’échelle est 1/300 000, soit 3 km par centimètre. Huit centimètres représentent 24 km.",
-    "paper": {
-      "id": "25b4106a-e7a9-528b-801a-f78c7a7e86f3",
-      "title": "BEPC — Histoire-Géographie — Exercices — Série 1",
-      "count": 25
-    }
+    "answer": "Quinze kilomètres valent 1 500 000 cm. Divise par 5 pour obtenir 300 000. L’échelle est 1/300 000, soit 3 km par centimètre. Huit centimètres représentent 24 km."
   },
   "bepc-informatique": {
     "unit": "Informatique et écriture binaire",
     "method": "Écris les poids des positions de droite à gauche en partant de 1. Double le poids à chaque déplacement vers la gauche.",
     "example": "Dans 10110₂, les chiffres 1 occupent les positions de poids 16, 4 et 2. La valeur décimale est donc 22.",
     "trap": "Un zéro ne contribue pas à la somme mais conserve la place des autres chiffres.",
-    "papers": [
-      {
-        "id": "ed6702e2-cd0b-590d-9dcc-209b11af39e3",
-        "title": "BEPC — Informatique — Exercices — Série 1",
-        "count": 25
-      },
-      {
-        "id": "4b923da3-8cbf-53b3-bef9-66d345fbad02",
-        "title": "BEPC — Informatique — Exercices — Série 2",
-        "count": 25
-      },
-      {
-        "id": "12db25c9-0a1d-59f7-9964-4bb5e7095203",
-        "title": "BEPC — Informatique — Exercices — Série 3",
-        "count": 25
-      },
-      {
-        "id": "b5f82c56-74d8-335a-581d-9df9563df250",
-        "title": "BEPC Informatique — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "5f3cae13-98a5-dcb6-9889-970c155f0bb4",
-        "title": "BEPC Informatique — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "a6c2d719-4477-d2f3-9b89-08ba6116a797",
-        "title": "BEPC Informatique — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "f913048a-dbe4-5c14-9df1-b5c2a7ca3d81",
-        "title": "BEPC Informatique — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "7c26eeee-b9c5-3cec-ff42-aa6d768e4e4c",
-        "title": "BEPC Informatique — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "a3e6c9c5-7904-2158-4448-8debbee36b86",
-        "title": "BEPC Informatique — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "2736cf81-891d-d7ee-0498-73f7ea3436ac",
-        "title": "BEPC Informatique — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Informatique"
   },
   "bepc-informatique-conversion-en-base-deux": {
     "focus": "Conversion en base deux",
     "question": "Écris 45 en binaire et vérifie ta réponse en revenant à la base dix.",
-    "answer": "La plus grande puissance de deux disponible est 32. Il reste 13, soit 8 + 4 + 1. Les poids 32, 16, 8, 4, 2 et 1 donnent 101101₂. La somme 32 + 8 + 4 + 1 redonne 45.",
-    "paper": {
-      "id": "ed6702e2-cd0b-590d-9dcc-209b11af39e3",
-      "title": "BEPC — Informatique — Exercices — Série 1",
-      "count": 25
-    }
+    "answer": "La plus grande puissance de deux disponible est 32. Il reste 13, soit 8 + 4 + 1. Les poids 32, 16, 8, 4, 2 et 1 donnent 101101₂. La somme 32 + 8 + 4 + 1 redonne 45."
   },
   "bepc-mathematiques": {
     "unit": "Thalès et triangles semblables",
     "method": "Repère les côtés parallèles et écris les longueurs correspondantes dans le même ordre. Identifie le petit et le grand triangle avant tout calcul.",
     "example": "Dans ABC, D appartient à [AB], E à [AC] et DE est parallèle à BC. Si AD = 4 cm, AB = 10 cm et AC = 15 cm, alors AE/15 = 4/10, donc AE = 6 cm.",
     "trap": "Le rapport AD/AB utilise le côté entier AB. Employer DB au dénominateur changerait le rapport.",
-    "papers": [
-      {
-        "id": "228cfb6d-c4a1-503b-bfa3-41c6e07df010",
-        "title": "BEPC — Mathématiques — Exercices — Série 1",
-        "count": 16
-      },
-      {
-        "id": "6c544e94-b67f-589d-8197-993d0abd8b26",
-        "title": "BEPC — Mathématiques — Exercices — Série 2",
-        "count": 22
-      },
-      {
-        "id": "75e7e484-a791-50c1-b48f-b5284327e0a8",
-        "title": "BEPC — Mathématiques — Exercices — Série 3",
-        "count": 18
-      },
-      {
-        "id": "3eb41e0c-6931-8e21-e3ce-cae4380f3137",
-        "title": "BEPC Mathématiques — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "3e7ee059-8cfc-b4d5-e968-46f9963587c9",
-        "title": "BEPC Mathématiques — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "07ed82b8-4104-f812-d986-a11073a42990",
-        "title": "BEPC Mathématiques — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "3b3358d0-2734-128a-6c44-76e682256505",
-        "title": "BEPC Mathématiques — Sujet structuré — Série 4",
-        "count": 25
-      }
-    ],
     "subject": "Mathématiques"
   },
   "bepc-mathematiques-calculer-une-longueur": {
     "focus": "Calculer une longueur",
     "question": "Dans la même configuration, AD = 6 cm, DB = 3 cm et BC = 12 cm. Calcule DE puis indique si ta réponse est cohérente.",
-    "answer": "AB = 6 + 3 = 9 cm. Par le théorème de Thalès, DE/BC = AD/AB = 6/9. On obtient DE = 12 × 6/9 = 8 cm. Le côté du petit triangle est bien plus court que celui du grand.",
-    "paper": {
-      "id": "228cfb6d-c4a1-503b-bfa3-41c6e07df010",
-      "title": "BEPC — Mathématiques — Exercices — Série 1",
-      "count": 16
-    }
+    "answer": "AB = 6 + 3 = 9 cm. Par le théorème de Thalès, DE/BC = AD/AB = 6/9. On obtient DE = 12 × 6/9 = 8 cm. Le côté du petit triangle est bien plus court que celui du grand."
   },
   "bepc-physique-chimie": {
     "unit": "Masse volumique et conversions",
     "method": "Note la masse du récipient vide avant de déterminer celle du contenu. Divise la masse du contenu par son volume et précise les unités.",
     "example": "Une éprouvette vide pèse 80 g. Avec 50 mL de liquide, elle pèse 120 g. La masse du liquide vaut 40 g et sa masse volumique 0,8 g/mL.",
     "trap": "Le volume déplacé est la différence entre deux lectures lorsque le solide est entièrement immergé.",
-    "papers": [
-      {
-        "id": "180fe3cb-8df7-5a24-8f09-87bb109be150",
-        "title": "BEPC — Physique-Chimie — Exercices — Série 1",
-        "count": 23
-      },
-      {
-        "id": "05812654-4cac-5497-8d5b-f9e9afbc35b8",
-        "title": "BEPC — Physique-Chimie — Exercices — Série 2",
-        "count": 23
-      },
-      {
-        "id": "66f7d3ba-bd01-5109-9da6-35cd4395f353",
-        "title": "BEPC — Physique-Chimie — Exercices — Série 3",
-        "count": 25
-      },
-      {
-        "id": "2b47cf2a-b1ec-4527-a8fe-4a64fca52109",
-        "title": "BEPC — Sujet d’entraînement — Physique-Chimie et SVT",
-        "count": 7
-      },
-      {
-        "id": "6f2ef91b-15cf-436c-a90c-10ef4cac7e9e",
-        "title": "BEPC Physique-Chimie — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "505fb455-24e5-6e43-2e3c-41c62fc175e2",
-        "title": "BEPC Physique-Chimie — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "9a6eb1a1-5499-aee9-f687-f5c723366d30",
-        "title": "BEPC Physique-Chimie — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "f5757116-6764-e00d-18f4-0b1cd57dd762",
-        "title": "BEPC Physique-Chimie — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "d3cfc2a9-f83b-7ffe-a0e1-b46a8b3a6b74",
-        "title": "BEPC Physique-Chimie — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "e0c25c42-3c0b-6918-91ca-a94e8dfa880d",
-        "title": "BEPC Physique-Chimie — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "e1c59ae8-0d34-8e9a-dd2a-7e35fdd1b7cf",
-        "title": "BEPC Physique-Chimie — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Physique-Chimie"
   },
   "bepc-physique-chimie-volume-par-deplacement": {
     "focus": "Volume par déplacement",
     "question": "Un solide de 135 g fait passer le niveau de l’eau de 60 à 110 mL. Détermine sa masse volumique en g/cm³ puis en kg/m³.",
-    "answer": "Le solide occupe 50 mL, soit 50 cm³. Le quotient 135/50 vaut 2,7 g/cm³. Comme 1 g/cm³ vaut 1 000 kg/m³, le résultat est 2 700 kg/m³.",
-    "paper": {
-      "id": "180fe3cb-8df7-5a24-8f09-87bb109be150",
-      "title": "BEPC — Physique-Chimie — Exercices — Série 1",
-      "count": 23
-    }
+    "answer": "Le solide occupe 50 mL, soit 50 cm³. Le quotient 135/50 vaut 2,7 g/cm³. Comme 1 g/cm³ vaut 1 000 kg/m³, le résultat est 2 700 kg/m³."
   },
   "bepc-svt": {
     "unit": "Chaînes alimentaires et réseaux trophiques",
     "method": "Commence par le producteur. Oriente chaque flèche de la ressource vers l’organisme qui la consomme. Relie ensuite les chaînes qui partagent une espèce.",
     "example": "Dans herbe → criquet → lézard, l’herbe est le producteur, le criquet le consommateur primaire et le lézard le consommateur secondaire.",
     "trap": "Une flèche indique un transfert de matière et d’énergie. Elle ne représente pas le sens du déplacement du prédateur.",
-    "papers": [
-      {
-        "id": "b075d792-b859-5e90-9afc-2beded740d0c",
-        "title": "BEPC — Sciences de la Vie et de la Terre — Exercices — Série 1",
-        "count": 24
-      },
-      {
-        "id": "af15597d-8a6a-55c4-827e-8774401ea2ee",
-        "title": "BEPC — Sciences de la Vie et de la Terre — Exercices — Série 2",
-        "count": 24
-      },
-      {
-        "id": "a8337cb7-cc77-53a0-89fa-411da1f0639e",
-        "title": "BEPC — Sciences de la Vie et de la Terre — Exercices — Série 3",
-        "count": 25
-      },
-      {
-        "id": "9f839507-bd15-0a70-c6e2-b58a8eb66f03",
-        "title": "BEPC Sciences de la Vie et de la Terre — QCM (Épreuve 1) — Série 1",
-        "count": 10
-      },
-      {
-        "id": "f758d21f-c9bc-30d6-9622-bea7e2a2eb25",
-        "title": "BEPC Sciences de la Vie et de la Terre — QCM (Épreuve 1) — Série 2",
-        "count": 10
-      },
-      {
-        "id": "5b16a47d-1bb2-4fd7-e36f-0cebf27f03cb",
-        "title": "BEPC Sciences de la Vie et de la Terre — QCM (Épreuve 1) — Série 3",
-        "count": 10
-      },
-      {
-        "id": "ceff7090-fd57-e982-c027-eb2d3a85ae0f",
-        "title": "BEPC Sciences de la Vie et de la Terre — Sujet structuré — Série 4",
-        "count": 20
-      },
-      {
-        "id": "e00b933a-4c57-754a-812f-47edc93abfb9",
-        "title": "BEPC Sciences de la Vie et de la Terre — Sujet structuré — Série 5",
-        "count": 20
-      },
-      {
-        "id": "b5274931-0a1d-aa3e-2315-3b569ad301a0",
-        "title": "BEPC Sciences de la Vie et de la Terre — Sujet structuré — Série 6",
-        "count": 20
-      },
-      {
-        "id": "12a69021-7c1f-7d95-1d23-b6986dda0878",
-        "title": "BEPC Sciences de la Vie et de la Terre — Sujet structuré — Série 7",
-        "count": 20
-      }
-    ],
     "subject": "Sciences de la Vie et de la Terre"
   },
   "bepc-svt-prevoir-une-consequence-ecologique": {
     "focus": "Prévoir une conséquence écologique",
     "question": "Dans un réseau, des oiseaux et des lézards mangent des criquets. Les criquets consomment des herbes. Quelle conséquence peut avoir une diminution des criquets ?",
-    "answer": "La nourriture disponible pour les deux consommateurs peut diminuer et les herbes peuvent subir moins de prélèvements. Le résultat dépend aussi des autres proies disponibles. Une réponse solide distingue donc la conséquence directe d’une évolution simplement possible.",
-    "paper": {
-      "id": "b075d792-b859-5e90-9afc-2beded740d0c",
-      "title": "BEPC — Sciences de la Vie et de la Terre — Exercices — Série 1",
-      "count": 24
-    }
+    "answer": "La nourriture disponible pour les deux consommateurs peut diminuer et les herbes peuvent subir moins de prélèvements. Le résultat dépend aussi des autres proies disponibles. Une réponse solide distingue donc la conséquence directe d’une évolution simplement possible."
   }
 }

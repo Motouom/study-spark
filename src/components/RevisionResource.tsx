@@ -4,7 +4,7 @@ import { bySlug, childrenOf } from "@/lib/revision-directory";
 import type { resourceFor } from "@/lib/revision-resources";
 
 type Resource = ReturnType<typeof resourceFor>;
-type Paper = Extract<Resource, { resource: "practice" }>["paper"];
+import type { Paper } from "@/lib/revision-resources";
 const heading = "font-display text-3xl mt-9 mb-4";
 const link = "underline underline-offset-4";
 const card = "rounded-xl border bg-surface p-5 my-5";
@@ -87,7 +87,7 @@ function Points() {
 function Preview({ paper, fr }: { paper: Paper; fr: boolean }) {
   const [minutes, set] = useState("30");
   const review = Math.ceil(Number(minutes) / 5);
-  const seconds = Math.floor(((Number(minutes) - review) * 60) / paper.count);
+  const seconds = Math.floor(((Number(minutes) - review) * 60) / Math.max(1, paper.count));
   const id = "paper-" + paper.id;
   return (
     <article className={card + " scroll-mt-6 target:ring-2 target:ring-primary"} id={id}>
@@ -96,34 +96,39 @@ function Preview({ paper, fr }: { paper: Paper; fr: boolean }) {
           {paper.title}
         </a>
       </h3>
-      <p className="mt-2 text-sm">
-        {paper.count} {fr ? "blocs de questions" : "question blocks"}
-      </p>
-      <details className="my-4">
-        <summary className="cursor-pointer font-semibold">
-          {fr ? "Planifier ma séance" : "Plan my practice session"}
-        </summary>
-        <label className="my-3 block">
-          {fr ? "Durée choisie (min)" : "Available minutes"}{" "}
-          <input
-            className="w-24 rounded border bg-background p-2"
-            type="number"
-            min="5"
-            max="180"
-            value={minutes}
-            onChange={(e) => set(e.target.value)}
-          />
-        </label>
-        <output>
-          {+minutes >= 5 && +minutes <= 180 && Number.isInteger(+minutes)
-            ? fr
-              ? `Prévois environ ${seconds} s par bloc et garde ${review} min pour la relecture. Adapte ce rythme au barème.`
-              : `Allow about ${seconds} seconds per block and save ${review} minutes for review. Adjust for the marks available.`
-            : fr
-              ? "Entre un nombre entier de 5 à 180."
-              : "Enter a whole number from 5 to 180."}
-        </output>
-      </details>
+      {paper.count > 0 && (
+        <>
+          {" "}
+          <p className="mt-2 text-sm">
+            {paper.count} {fr ? "blocs de questions" : "question blocks"}
+          </p>
+          <details className="my-4">
+            <summary className="cursor-pointer font-semibold">
+              {fr ? "Planifier ma séance" : "Plan my practice session"}
+            </summary>
+            <label className="my-3 block">
+              {fr ? "Durée choisie (min)" : "Available minutes"}{" "}
+              <input
+                className="w-24 rounded border bg-background p-2"
+                type="number"
+                min="5"
+                max="180"
+                value={minutes}
+                onChange={(e) => set(e.target.value)}
+              />
+            </label>
+            <output>
+              {+minutes >= 5 && +minutes <= 180 && Number.isInteger(+minutes)
+                ? fr
+                  ? `Prévois environ ${seconds} s par bloc et garde ${review} min pour la relecture. Adapte ce rythme au barème.`
+                  : `Allow about ${seconds} seconds per block and save ${review} minutes for review. Adjust for the marks available.`
+                : fr
+                  ? "Entre un nombre entier de 5 à 180."
+                  : "Enter a whole number from 5 to 180."}
+            </output>
+          </details>
+        </>
+      )}
       <a
         className="inline-block rounded-lg bg-primary px-4 py-2 text-primary-foreground"
         href={"/course/" + paper.id}
@@ -176,14 +181,16 @@ export function RevisionResource({ g }: { g: Resource }) {
       </>
     );
   const subject = g.resource === "subject";
-  const papers = subject ? g.papers : [g.paper];
+  const papers = g.papers;
   return (
     <>
       {subject ? (
         <>
-          <a className={"mt-5 inline-block " + link} href="#papers">
-            {fr ? "Voir les sujets" : "Browse practice papers"} ({papers.length})
-          </a>
+          {papers.length > 0 && (
+            <a className={"mt-5 inline-block " + link} href="#papers">
+              {fr ? "Voir les sujets" : "Browse practice papers"} ({papers.length})
+            </a>
+          )}
           <h2 className={heading}>{g.unit}</h2>
           <p>{g.method}</p>
           <section className={card}>
@@ -213,11 +220,23 @@ export function RevisionResource({ g }: { g: Resource }) {
       <h2 className={heading} id="papers">
         {fr ? "Sujets d’entraînement" : "Practice papers"}
       </h2>
-      <p>
-        {fr
-          ? "Les exemples gratuits sont indépendants des sujets. La consultation intégrale nécessite une connexion et peut dépendre de ta classe et de ton abonnement."
-          : "The free examples are separate from the papers. Sign in for full access, which depends on your class and plan."}
-      </p>
+      {papers.length === 0 ? (
+        <p>
+          {g.unavailable
+            ? fr
+              ? "Les aperçus sont temporairement indisponibles."
+              : "Paper previews are temporarily unavailable."
+            : fr
+              ? "Aucun sujet disponible pour le moment."
+              : "No papers are currently available."}
+        </p>
+      ) : (
+        <p>
+          {fr
+            ? "Les exemples gratuits sont indépendants des sujets. La consultation intégrale nécessite une connexion et peut dépendre de ta classe et de ton abonnement."
+            : "The free examples are separate from the papers. Sign in for full access, which depends on your class and plan."}
+        </p>
+      )}
       {papers.map((p) => (
         <Preview key={p.id} paper={p} fr={fr} />
       ))}

@@ -11,7 +11,9 @@ export async function findGuide(slug: string, fr: boolean) {
   const entry = bySlug(slug);
   if (entry && entry.fr === fr) {
     const { resourceFor } = await import("@/lib/revision-resources");
-    return resourceFor(entry);
+    if (entry.kind === "strategy") return resourceFor(entry);
+    const { loadPreviews } = await import("@/lib/revision-preview");
+    return resourceFor(entry, await loadPreviews({ data: entry.slug }));
   }
   const topic = topics.find((t) => t.slug === slug && t.fr === fr);
   if (!topic) throw notFound();
