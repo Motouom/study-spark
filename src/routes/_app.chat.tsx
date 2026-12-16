@@ -54,7 +54,7 @@ function loadChatHistory(userId: string) {
 
 function StudyChatMarkdown({ children }: { children: string }) {
   return (
-    <div className="chat-markdown min-w-0 text-sm leading-relaxed">
+    <div className="chat-markdown min-w-0 max-w-full text-sm leading-relaxed">
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[rehypeKatex]}
@@ -82,13 +82,13 @@ function StudyChatMarkdown({ children }: { children: string }) {
             </code>
           ),
           pre: ({ children: content }) => (
-            <pre className="my-3 overflow-x-auto rounded-md border border-border bg-secondary/50 p-3 text-xs">
+            <pre className="my-3 max-w-full overflow-x-auto overscroll-x-contain rounded-md border border-border bg-secondary/50 p-3 text-xs">
               {content}
             </pre>
           ),
           table: ({ children: content }) => (
-            <div className="my-3 overflow-x-auto rounded-md border border-border">
-              <table className="w-full min-w-[28rem] border-collapse text-xs">{content}</table>
+            <div className="my-3 max-w-full overflow-x-auto overscroll-x-contain rounded-md border border-border">
+              <table className="w-full border-collapse text-xs">{content}</table>
             </div>
           ),
           th: ({ children: content }) => (
@@ -253,14 +253,14 @@ function UserChat({ userId }: { userId: string }) {
       </PageHeader>
 
       <div className="mx-auto flex min-h-[calc(100dvh-9rem)] w-full max-w-5xl flex-col px-4 py-4 sm:px-6 md:px-10">
-        <section className="flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card">
-          <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
+        <section className="flex min-h-0 min-w-0 flex-1 flex-col rounded-lg border border-border bg-card">
+          <div className="min-w-0 flex-1 space-y-4 overflow-y-auto px-2 py-4 sm:px-4">
             {messages.map((message) => {
               const assistant = message.role === "assistant";
               return (
                 <div
                   key={message.id}
-                  className={`flex gap-3 ${assistant ? "justify-start" : "justify-end"}`}
+                  className={`flex min-w-0 gap-2 sm:gap-3 ${assistant ? "justify-start" : "justify-end"}`}
                 >
                   {assistant && (
                     <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground">
@@ -268,7 +268,7 @@ function UserChat({ userId }: { userId: string }) {
                     </div>
                   )}
                   <div
-                    className={`max-w-[min(42rem,85%)] rounded-lg px-4 py-3 text-sm leading-relaxed ${
+                    className={`min-w-0 max-w-full rounded-lg px-3 py-3 [overflow-wrap:anywhere] sm:max-w-[min(42rem,85%)] sm:px-4 text-sm leading-relaxed ${
                       assistant
                         ? "border border-border bg-background text-foreground"
                         : "bg-primary text-primary-foreground"
@@ -316,7 +316,7 @@ function UserChat({ userId }: { userId: string }) {
           </div>
 
           {error && (
-            <div className="border-t border-destructive/30 bg-destructive/10 px-4 py-2 text-sm text-destructive">
+            <div className="[overflow-wrap:anywhere] border-t border-destructive/30 bg-destructive/10 px-4 py-2 text-sm text-destructive">
               {error}
             </div>
           )}

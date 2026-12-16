@@ -238,6 +238,21 @@
     overflow-wrap: anywhere;
   }
 
+  /* Keep wide math scrollable without moving the message or its avatar. */
+  .chat-markdown .katex:not(.katex-display > .katex) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    vertical-align: middle;
+    padding-block: 0.2em;
+  }
+
+  .chat-markdown .katex-display {
+    overscroll-behavior-x: contain;
+  }
+
+  .chat-markdown .katex-display,
   .protected-markdown .katex-display {
     max-width: 100%;
     min-width: 0;
@@ -246,11 +261,13 @@
     padding: 0.5rem 0 0.75rem;
   }
 
+  .chat-markdown .katex-display > .katex,
   .protected-markdown .katex-display > .katex {
     min-width: max-content;
   }
 
   @media (max-width: 639px) {
+    .chat-markdown .katex,
     .protected-markdown .katex {
       font-size: 0.98em;
     }
