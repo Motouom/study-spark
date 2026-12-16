@@ -41,7 +41,12 @@ function LibraryPage() {
   const admin = useAdminPapers();
   const learner = useStudyContent(admin.enabled ? null : savedProfile, { includeContent: false });
   const content = admin.enabled ? { ...learner, ...admin, loaded: !admin.loading } : learner;
-  const courseDocuments = content.documents.filter((document) => document.contentKind === "paper");
+  const [language, setLanguage] = useState("all");
+  const courseDocuments = content.documents.filter(
+    (d) =>
+      d.contentKind === "paper" &&
+      (!admin.enabled || language === "all" || language === d.language),
+  );
   const useRemoteOnly = supabaseConfigured();
   const pageLoading =
     useRemoteOnly && (admin.loading || !profileLoaded || !content.loaded || content.loading);
@@ -139,7 +144,7 @@ function LibraryPage() {
         title={t("library.title")}
         description={
           admin.enabled
-            ? `Admin · ${courseDocuments.length} · English + Français`
+            ? `Admin · ${t("library.title")} · ${courseDocuments.length}`
             : savedProfile
               ? `${classLabel(savedProfile.classLevel)} · ${seriesLabel(savedProfile.series)} · ${savedProfile.language}`
               : t("library.descriptionFallback")
@@ -157,6 +162,21 @@ function LibraryPage() {
           {t("library.protectedNotice")}
         </div>
 
+        {admin.enabled && (
+          <select
+            className="w-full rounded-lg border border-border bg-card p-3 text-sm"
+            aria-label={t("library.allLanguages")}
+            value={language}
+            onChange={(e) => {
+              setSubject(null);
+              setLanguage(e.target.value);
+            }}
+          >
+            <option value="all">{t("library.allLanguages")}</option>
+            <option value="english">English</option>
+            <option value="french">Français</option>
+          </select>
+        )}
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -210,7 +230,9 @@ function LibraryPage() {
                   </div>
                   <h3 className="mt-4 text-base font-medium leading-snug">{item.name}</h3>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    {t("library.onePaperPerSubject")}
+                    {t("library.paperCount")
+                      .replace("{open}", String(item.unlocked))
+                      .replace("{total}", String(item.total))}
                   </p>
                 </button>
               ))}
