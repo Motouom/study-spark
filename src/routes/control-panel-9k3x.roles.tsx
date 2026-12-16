@@ -24,6 +24,8 @@ const ROLE_OPTIONS: Role[] = [
 function RolesAdmin() {
   const { listRoles, listUserRoles, assignRole, removeRole } = useAdminData();
   const [roles, setRoles] = useState<AppRole[]>([]);
+  const [resolved, setResolved] = useState("");
+  const [busy, setBusy] = useState(false);
   const [userId, setUserId] = useState("");
   const [selectedRole, setSelectedRole] = useState<Role>("content_admin");
   const [assignments, setAssignments] = useState<UserRoleAssignment[]>([]);
@@ -59,7 +61,11 @@ function RolesAdmin() {
     }
     setError(null);
     try {
+      setBusy(true);
+      setResolved("");
+      setAssignments([]);
       const rows = await listUserRoles(userId.trim());
+      setResolved(userId.trim());
       setAssignments(
         rows.map((row) => ({
           userId: String(row.user_id),
@@ -71,6 +77,8 @@ function RolesAdmin() {
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load role assignments.");
+    } finally {
+      setBusy(false);
     }
   }, [listUserRoles, userId]);
 
@@ -79,14 +87,22 @@ function RolesAdmin() {
   }, [loadRoles]);
 
   const handleAssign = async () => {
-    if (!userId.trim()) return;
+    if (
+      !resolved ||
+      resolved !== userId.trim() ||
+      busy ||
+      !window.confirm("Assign " + roleLabel(selectedRole) + " to " + resolved + "?")
+    )
+      return;
+    setBusy(true);
     setError(null);
     setNotice(null);
     try {
-      await assignRole(userId.trim(), selectedRole);
+      await assignRole(resolved, selectedRole);
       setNotice(`Assigned ${roleLabel(selectedRole)}.`);
       await loadAssignments();
     } catch (err) {
+      setBusy(false);
       setError(err instanceof Error ? err.message : "Could not assign role.");
     }
   };
@@ -95,10 +111,19 @@ function RolesAdmin() {
     setError(null);
     setNotice(null);
     try {
-      await removeRole(userId.trim(), role);
+      if (
+        !resolved ||
+        resolved !== userId.trim() ||
+        busy ||
+        !window.confirm("Remove " + role + " from " + resolved + "?")
+      )
+        return;
+      setBusy(true);
+      await removeRole(resolved, role);
       setNotice(`Removed ${roleLabel(role as Role)}.`);
       await loadAssignments();
     } catch (err) {
+      setBusy(false);
       setError(err instanceof Error ? err.message : "Could not remove role.");
     }
   };
@@ -138,11 +163,24 @@ function RolesAdmin() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Input
               value={userId}
-              onChange={(e) => setUserId(e.target.value)}
+              disabled={busy}
+              aria-label="User UUID"
+              onChange={(e) => {
+                setUserId(e.target.value);
+                setAssignments([]);
+                setResolved("");
+                setError(null);
+                setNotice(null);
+              }}
               placeholder="User UUID"
               className="h-9 flex-1 font-mono text-xs"
             />
+            <Button disabled={busy || !userId.trim()} onClick={() => void loadAssignments()}>
+              {busy ? "Loading…" : "Look up roles"}
+            </Button>
             <select
+              disabled={busy}
+              aria-label="Role"
               value={selectedRole}
               onChange={(e) => setSelectedRole(e.target.value as Role)}
               className="h-9 rounded-md border border-border bg-background px-3 text-sm"
@@ -153,20 +191,23 @@ function RolesAdmin() {
                 </option>
               ))}
             </select>
-            <Button onClick={() => void handleAssign()} disabled={!userId.trim()}>
+            <Button
+              onClick={() => void handleAssign()}
+              disabled={busy || !resolved || resolved !== userId.trim()}
+            >
               Assign
             </Button>
           </div>
 
           <div className="mt-6">
             <h3 className="mb-2 text-xs font-medium text-muted-foreground">
-              Current assignments for this user
+              Current assignments {resolved}
             </h3>
             {assignments.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                {userId.trim()
+                {resolved
                   ? "No role assignments found for this user."
-                  : "Enter a user UUID above to view their roles."}
+                  : "Enter a user UUID and select Look up roles."}
               </p>
             ) : (
               <ul className="divide-y divide-border rounded-lg border border-border">
@@ -184,6 +225,7 @@ function RolesAdmin() {
                     <Button
                       variant="outline"
                       size="sm"
+                      disabled={busy || !resolved}
                       onClick={() => void handleRemove(assignment.role)}
                     >
                       Remove

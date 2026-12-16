@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ function normalizeTitle(value: string) {
 }
 
 function LearningPathPage() {
+  const fr = useI18n().locale === "fr";
   const { profile } = useStudyProfile();
   const content = useStudyContent(profile);
   const progress = usePaperStudyOverview();
@@ -117,7 +119,7 @@ function LearningPathPage() {
     .slice(0, 4);
   const weeklyTarget = Math.max(12, Math.min(40, (profile?.subjects.length ?? 1) * 8));
   const markedThisWeek = progress.sessions.filter((item) => {
-    const updated = new Date(item.updatedAt);
+    const updated = new Date(item.startedAt);
     const start = new Date();
     start.setDate(start.getDate() - 6);
     start.setHours(0, 0, 0, 0);
@@ -144,8 +146,12 @@ function LearningPathPage() {
   return (
     <>
       <PageHeader
-        title="Learning path"
-        description="A focused revision route generated from your reading sessions and review marks."
+        title={fr ? "Parcours de révision" : "Learning path"}
+        description={
+          fr
+            ? "Tes séances et tes révisions guident ce parcours."
+            : "A revision plan based on your study history."
+        }
       />
       <div className="px-4 py-6 md:px-10 md:py-8">
         <PremiumGate
@@ -159,10 +165,14 @@ function LearningPathPage() {
                   <div>
                     <div className="flex items-center gap-2">
                       <Brain className="h-5 w-5" />
-                      <h2 className="text-base font-medium">AI learning path</h2>
+                      <h2 className="text-base font-medium">
+                        {fr ? "Plan de révision" : "Study plan"}
+                      </h2>
                     </div>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      Build a 7-day plan from your reading sessions, bookmarks, and weak areas.
+                      {fr
+                        ? "Crée ton plan sur sept jours, puis affine-le avec l’IA."
+                        : "Build a seven-day plan, then optionally refine it with AI."}
                     </p>
                   </div>
                   <Button
@@ -170,19 +180,29 @@ function LearningPathPage() {
                     disabled={ai.loading === "learning-path"}
                     onClick={async () => {
                       try {
-                        const result = await ai.generateLearningPath();
+                        const result = await ai.generateLearningPath(Boolean(aiPath));
                         setAiPath({
                           days: result.days,
                           source: result.source,
                           message: result.message,
                         });
                       } catch {
-                        setAiPath(null);
+                        // Keep the usable plan on enrichment failure.
                       }
                     }}
                   >
                     <Brain className="mr-1.5 h-4 w-4" />
-                    {ai.loading === "learning-path" ? "Generating..." : "Generate path"}
+                    {ai.loading === "learning-path"
+                      ? fr
+                        ? "Préparation…"
+                        : "Preparing…"
+                      : aiPath
+                        ? fr
+                          ? "Affiner avec l’IA"
+                          : "Refine with AI"
+                        : fr
+                          ? "Créer un plan"
+                          : "Generate plan"}
                   </Button>
                 </div>
                 {ai.error && (
@@ -194,7 +214,7 @@ function LearningPathPage() {
                   <div className="mt-4 rounded-lg border border-border bg-secondary/20 p-3">
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <div className="text-xs uppercase tracking-wider text-muted-foreground">
-                        {aiPath.source === "ai" ? "AI generated" : "StudySpark generated"}
+                        {aiPath.source === "ai" ? (fr ? "Avec IA" : "AI enhanced") : "StudySpark"}
                       </div>
                       <Badge variant="secondary">7 days</Badge>
                     </div>
@@ -264,29 +284,29 @@ function LearningPathPage() {
               <div className="grid grid-cols-3 gap-2 md:gap-3">
                 <div className="rounded-xl border border-border bg-card p-3 md:p-4">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <Target className="h-4 w-4" /> Weekly target
+                    <Target className="h-4 w-4" /> {fr ? "Objectif de la semaine" : "Weekly target"}
                   </div>
                   <div className="mt-2 font-display text-3xl">{weeklyPercent}%</div>
                   <p className="mt-1 text-[11px] text-muted-foreground md:text-xs">
-                    {markedThisWeek} of {weeklyTarget} study sessions
+                    {markedThisWeek} / {weeklyTarget} {fr ? "séances" : "sessions"}
                   </p>
                 </div>
                 <div className="rounded-xl border border-border bg-card p-3 md:p-4">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <FileText className="h-4 w-4" /> Active papers
+                    <FileText className="h-4 w-4" /> {fr ? "Documents actifs" : "Active materials"}
                   </div>
                   <div className="mt-2 font-display text-3xl">{unfinishedStarted.length}</div>
                   <p className="mt-1 text-[11px] text-muted-foreground md:text-xs">
-                    papers to finish or review
+                    {fr ? "à terminer ou revoir" : "to finish or review"}
                   </p>
                 </div>
                 <div className="rounded-xl border border-border bg-card p-3 md:p-4">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <TrendingUp className="h-4 w-4" /> Focus subjects
+                    <TrendingUp className="h-4 w-4" /> {fr ? "Priorités" : "Focus subjects"}
                   </div>
                   <div className="mt-2 font-display text-3xl">{weakest.length}</div>
                   <p className="mt-1 text-[11px] text-muted-foreground md:text-xs">
-                    ranked by mastery
+                    {fr ? "par niveau de maîtrise" : "ranked by mastery"}
                   </p>
                 </div>
               </div>
@@ -295,7 +315,9 @@ function LearningPathPage() {
                 <div className="rounded-xl border border-border bg-card p-5">
                   <div className="flex items-center gap-2">
                     <Clock className="h-5 w-5" />
-                    <h2 className="text-base font-medium">Continue first</h2>
+                    <h2 className="text-base font-medium">
+                      {fr ? "Reprendre ou revoir" : "Continue or review"}
+                    </h2>
                   </div>
                   <div className="mt-4 space-y-3">
                     {unfinishedStarted.map((item) => (
@@ -309,8 +331,9 @@ function LearningPathPage() {
                           <div>
                             <div className="text-sm font-medium">{item.document.title}</div>
                             <p className="mt-1 text-xs text-muted-foreground">
-                              {item.bestDepth}% read · {formatDuration(item.totalTime)} ·{" "}
-                              {item.reviewCount} review marks
+                              {item.bestDepth}% {fr ? "parcouru" : "scrolled"} ·{" "}
+                              {formatDuration(item.totalTime)} · {item.reviewCount}{" "}
+                              {fr ? "à revoir" : "review marks"}
                               {item.avgConfidence !== null &&
                                 ` · confidence ${item.avgConfidence}/5`}
                             </p>
@@ -320,7 +343,15 @@ function LearningPathPage() {
                               </p>
                             )}
                           </div>
-                          <Badge variant="secondary">{item.completion}% done</Badge>
+                          <Badge variant="secondary">
+                            {item.reviewCount
+                              ? fr
+                                ? "À revoir"
+                                : "Review"
+                              : fr
+                                ? "En cours"
+                                : "In progress"}
+                          </Badge>
                         </div>
                       </Link>
                     ))}
@@ -331,7 +362,9 @@ function LearningPathPage() {
               <div className="rounded-xl border border-border bg-card p-5">
                 <div className="flex items-center gap-2">
                   <Brain className="h-5 w-5" />
-                  <h2 className="text-base font-medium">Recommended next papers</h2>
+                  <h2 className="text-base font-medium">
+                    {fr ? "À suivre" : "Recommended next materials"}
+                  </h2>
                 </div>
                 <div className="mt-4 space-y-3">
                   {nextPapers.map((paper, index) => (
@@ -363,7 +396,9 @@ function LearningPathPage() {
             <aside className="rounded-xl border border-border bg-card p-5">
               <div className="flex items-center gap-2">
                 <Target className="h-5 w-5" />
-                <h2 className="text-base font-medium">Weak areas</h2>
+                <h2 className="text-base font-medium">
+                  {fr ? "Points à revoir" : "Areas to review"}
+                </h2>
               </div>
               <div className="mt-4 space-y-3">
                 {weakest.map((item) => (

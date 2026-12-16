@@ -4,6 +4,7 @@ export type VerifiedBrowserLocation = {
   latitude: number;
   longitude: number;
   verifiedAt: string;
+  region: string | null;
 };
 
 export function useBrowserLocation() {
@@ -29,7 +30,13 @@ export function useBrowserLocation() {
         });
       });
 
+      const { detectRegion } = await import("@/lib/region");
       return {
+        region: detectRegion(
+          position.coords.latitude,
+          position.coords.longitude,
+          position.coords.accuracy,
+        ),
         latitude: Number(position.coords.latitude.toFixed(6)),
         longitude: Number(position.coords.longitude.toFixed(6)),
         verifiedAt: new Date().toISOString(),
@@ -37,7 +44,7 @@ export function useBrowserLocation() {
     } catch (err) {
       const geolocationError = err as Partial<GeolocationPositionError>;
       const message =
-        geolocationError.code === GeolocationPositionError.PERMISSION_DENIED
+        geolocationError.code === 1
           ? "Location permission was denied."
           : err instanceof Error
             ? err.message

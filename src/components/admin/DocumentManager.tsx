@@ -745,6 +745,7 @@ function DocumentList({
   onDelete: (documentId: string) => void;
 }) {
   const [search, setSearch] = useState("");
+  const [shown, setShown] = useState(30);
   const matches = documents.filter((d) =>
     [d.title, d.subject, d.language, d.level, d.status, ...d.classLevels]
       .join(" ")
@@ -757,7 +758,10 @@ function DocumentList({
         aria-label="Filter documents"
         placeholder="Search title, subject, language or status"
         value={search}
-        onChange={(e) => setSearch(e.target.value)}
+        onChange={(e) => {
+          setShown(30);
+          setSearch(e.target.value);
+        }}
       />
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <div>
@@ -768,13 +772,13 @@ function DocumentList({
           {matches.length} / {documents.length}
         </Badge>
       </div>
-      {documents.length === 0 ? (
+      {matches.length === 0 ? (
         <div className="px-4 py-8 text-center text-sm text-muted-foreground">
-          No Markdown {noun}s uploaded yet.
+          {search ? "No matching documents." : "No documents yet."}
         </div>
       ) : (
         <div className="divide-y divide-border">
-          {matches.map((document) => (
+          {matches.slice(0, shown).map((document) => (
             <div key={document.id} className="flex items-center justify-between gap-4 px-4 py-3">
               <div className="min-w-0">
                 <div className="line-clamp-2 break-words text-sm font-medium leading-snug">
@@ -785,7 +789,7 @@ function DocumentList({
                   <span>{languageLabel(document.language)}</span>
                   <span>{document.classLevels.map((id) => classLabel(id)).join(", ")}</span>
                   <span>{document.series.map((id) => seriesLabel(id)).join(", ")}</span>
-                  <span>{document.markdownContent.length} chars</span>
+                  {document.markdownContent && <span>{document.markdownContent.length} chars</span>}
                   <span>{document.status}</span>
                   {document.reviewStatus && <span>{document.reviewStatus}</span>}
                   {document.contentKind === "textbook" && <span>textbook</span>}
@@ -798,7 +802,10 @@ function DocumentList({
                     size="icon"
                     className="h-7 w-7"
                     title={`Unpublish ${noun}`}
-                    onClick={() => onUnpublish(document.id)}
+                    onClick={() => {
+                      if (window.confirm("Unpublish " + document.title + "?"))
+                        onUnpublish(document.id);
+                    }}
                   >
                     <Undo2 className="h-3.5 w-3.5" />
                   </Button>
@@ -807,6 +814,7 @@ function DocumentList({
                   variant="ghost"
                   size="icon"
                   className="h-7 w-7"
+                  aria-label={`Edit ${document.title}`}
                   onClick={() => onEdit(document)}
                 >
                   <FileText className="h-3.5 w-3.5" />
@@ -837,6 +845,11 @@ function DocumentList({
             </div>
           ))}
         </div>
+      )}
+      {matches.length > shown && (
+        <Button variant="outline" className="m-3" onClick={() => setShown((n) => n + 30)}>
+          Show more ({matches.length - shown})
+        </Button>
       )}
     </section>
   );

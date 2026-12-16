@@ -48,7 +48,7 @@ export const Route = createFileRoute("/_app/course/$documentId")({
 
 function CourseDocumentPage() {
   const { documentId } = Route.useParams();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { profile, loaded: profileLoaded } = useStudyProfile();
   const { user } = useSupabaseUser();
   const admin = useAdminPapers(documentId);
@@ -59,6 +59,9 @@ function CourseDocumentPage() {
       : learner;
   const document = content.documents.find((item) => item.id === documentId);
 
+  useEffect(() => {
+    if (document) window.document.title = document.title + " — StudySpark";
+  }, [document?.title]);
   // Track once when the document is identified — not on every render
   useEffect(() => {
     if (!document) return;
@@ -236,11 +239,27 @@ function CourseDocumentPage() {
           ) : (
             <div className="min-w-0 space-y-4">
               <ReadingProgressBar />
-              <StudyProgressPanel
-                progress={studyProgress}
-                documentTitle={document.title}
-                kindLabel={progressKindLabel}
-              />
+              {document.contentKind === "paper" && (
+                <Button
+                  onClick={() =>
+                    window.document
+                      .querySelector<HTMLElement>("[data-study-question]")
+                      ?.scrollIntoView({ block: "start" })
+                  }
+                >
+                  {locale === "fr" ? "Commencer les questions" : "Start questions"}
+                </Button>
+              )}
+              <details className="rounded-lg border bg-card p-3">
+                <summary className="cursor-pointer text-sm font-medium">
+                  {t("document.studySession")} · {t("document.readingProgress")}
+                </summary>
+                <StudyProgressPanel
+                  progress={studyProgress}
+                  documentTitle={document.title}
+                  kindLabel={progressKindLabel}
+                />
+              </details>
               {document.contentKind === "paper" &&
                 (questionProgress.error || questionLocalError) && (
                   <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
@@ -256,10 +275,7 @@ function CourseDocumentPage() {
                 />
               )}
               {isCourse && <CourseContents markdown={document.markdownContent} />}
-              <ReportContentIssue
-                documentId={document.id}
-                isPaper={document.contentKind === "paper"}
-              />
+
               <Suspense
                 fallback={
                   <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
@@ -302,6 +318,11 @@ function CourseDocumentPage() {
                   }
                 />
               </Suspense>
+              <ReportContentIssue
+                key={document.id}
+                documentId={document.id}
+                isPaper={document.contentKind === "paper"}
+              />
             </div>
           ))}
       </div>
@@ -447,7 +468,10 @@ function CourseContents({ markdown }: { markdown: string }) {
       const lessonMatch = line.match(/^### (.+)$/);
       if (unitMatch) {
         const title = unitMatch[1].trim();
-        if (/^(how to use this course|practice questions?)/i.test(title)) continue;
+        if (/^(how to use this course|practice questions?|answers?)$/i.test(title)) {
+          current = null;
+          continue;
+        }
         current = { unit: title, lessons: [] };
         result.push(current);
       } else if (lessonMatch && current) {

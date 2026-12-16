@@ -1,0 +1,2 @@
+# Cameroon region lookup
+Regional boundaries from geoBoundaries (Runfola et al., 2020, https://www.geoboundaries.org/, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/). Cameroon ADM1 via https://github.com/GuyKaptue/cameroon-administrative-data-platform/blob/29cf595fefe0f2877552e9a0cf3a0ad3b7dcb02f/data/external/geoBoundaries-CMR-ADM1.geojson . Geometry retained, metadata removed and names aligned to StudySpark. Approximate boundaries support form suggestions only. No coordinates go to a third-party geocoder.

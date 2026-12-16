@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
 import { Calendar, Flame, Snowflake, Trophy } from "lucide-react";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/_app/streak")({
 const emptyDays = Array.from({ length: 90 }, (_, index) => index);
 
 function StreakPage() {
+  const fr = useI18n().locale === "fr";
   const { currentStreak, longestStreak, totalStudyDays, studyDays, freezeDays, loading } =
     useUnifiedStreak();
   const freezes = useStreakFreezes();
@@ -26,7 +28,7 @@ function StreakPage() {
   return (
     <>
       <PageHeader
-        title="Your streak"
+        title={fr ? "Ta série" : "Your streak"}
         description="Your streak grows from real structural paper and reading activity."
       />
 
@@ -44,24 +46,30 @@ function StreakPage() {
           <section className="grid gap-4 md:grid-cols-3">
             <div className="rounded-xl border border-border bg-card p-5">
               <div className="flex items-center gap-2 text-xs text-accent">
-                <Flame className="h-4 w-4" /> Current streak
+                <Flame className="h-4 w-4" /> {fr ? "Série actuelle" : "Current streak"}
               </div>
               <div className="mt-2 font-display text-4xl">{currentStreak}</div>
-              <div className="mt-1 text-xs text-muted-foreground">days in a row</div>
+              <div className="mt-1 text-xs text-muted-foreground">
+                {fr ? "jours consécutifs" : "days in a row"}
+              </div>
             </div>
             <div className="rounded-xl border border-border bg-card p-5">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Trophy className="h-4 w-4" /> Longest streak
+                <Trophy className="h-4 w-4" /> {fr ? "Meilleure série" : "Longest streak"}
               </div>
               <div className="mt-2 font-display text-4xl">{longestStreak}</div>
-              <div className="mt-1 text-xs text-muted-foreground">all time</div>
+              <div className="mt-1 text-xs text-muted-foreground">
+                {fr ? "depuis le début" : "all time"}
+              </div>
             </div>
             <div className="rounded-xl border border-border bg-card p-5">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Calendar className="h-4 w-4" /> Total study days
+                <Calendar className="h-4 w-4" /> {fr ? "Jours de révision" : "Total study days"}
               </div>
               <div className="mt-2 font-display text-4xl">{totalStudyDays}</div>
-              <div className="mt-1 text-xs text-muted-foreground">in the last 90 days</div>
+              <div className="mt-1 text-xs text-muted-foreground">
+                {fr ? "sur les 90 derniers jours" : "in the last 90 days"}
+              </div>
             </div>
           </section>
 
@@ -69,9 +77,12 @@ function StreakPage() {
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <div className="flex items-center gap-2 text-xs text-accent">
-                  <Snowflake className="h-4 w-4" /> Premium streak freeze
+                  <Snowflake className="h-4 w-4" />{" "}
+                  {fr ? "Protection de série Premium" : "Premium streak freeze"}
                 </div>
-                <h2 className="mt-2 text-base font-medium">Protect this week</h2>
+                <h2 className="mt-2 text-base font-medium">
+                  {fr ? "Protéger cette semaine" : "Protect this week"}
+                </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Use one freeze per week when you miss a study day. A frozen day keeps your streak
                   alive without counting as a study day.
@@ -87,7 +98,9 @@ function StreakPage() {
                   ? "Used this week"
                   : freezes.saving
                     ? "Saving..."
-                    : "Use freeze"}
+                    : fr
+                      ? "Protéger"
+                      : "Use freeze"}
               </Button>
             </div>
             {freezes.freezes.length > 0 && (
@@ -107,9 +120,13 @@ function StreakPage() {
           <section className="rounded-xl border border-border bg-card p-6">
             <div className="mb-5 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-medium">Last 90 days</h2>
+                <h2 className="text-base font-medium">
+                  {fr ? "90 derniers jours" : "Last 90 days"}
+                </h2>
                 <p className="text-xs text-muted-foreground">
-                  Each square fills after real study; frozen days are highlighted.
+                  {fr
+                    ? "Chaque case indique un jour de révision. Les jours protégés sont signalés."
+                    : "Each square fills after real study; frozen days are highlighted."}
                 </p>
               </div>
             </div>
@@ -151,13 +168,15 @@ function StreakPage() {
           {!loading && totalStudyDays === 0 && (
             <section className="rounded-xl border border-dashed border-border bg-card p-12 text-center">
               <Flame className="mx-auto h-10 w-10 text-muted-foreground" />
-              <h3 className="mt-4 text-base font-medium">No streak yet</h3>
+              <h3 className="mt-4 text-base font-medium">
+                {fr ? "Aucune série pour le moment" : "No streak yet"}
+              </h3>
               <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
                 Mark a structural question or read a paper today to begin tracking study
                 consistency.
               </p>
               <Button asChild className="mt-5">
-                <Link to="/library">Start now</Link>
+                <Link to="/library">{fr ? "Commencer" : "Start now"}</Link>
               </Button>
             </section>
           )}

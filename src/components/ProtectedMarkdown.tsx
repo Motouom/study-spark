@@ -1,3 +1,4 @@
+import { normalizeQuestionHeadings } from "@/lib/question-index";
 import { Badge } from "@/components/ui/badge";
 import type { CourseDocument } from "@/hooks/use-study-content";
 import { BookOpenCheck, FlaskConical, GraduationCap, ListChecks, ShieldCheck } from "lucide-react";
@@ -75,28 +76,12 @@ export function slugifyHeading(value: string) {
 const CHEMICAL_FORMULA_PATTERN =
   /\b(?:H|He|Li|Be|B|C|N|O|F|Ne|Na|Mg|Al|Si|P|S|Cl|Ar|K|Ca|Fe|Cu|Zn|Ag|I|Ba|Pb|Mn|Cr|Br|Hg|Au|Sn|Co|Ni|NH4|OH|NO3|SO4|CO3|PO4)(?:\d+)?(?:(?:H|He|Li|Be|B|C|N|O|F|Ne|Na|Mg|Al|Si|P|S|Cl|Ar|K|Ca|Fe|Cu|Zn|Ag|I|Ba|Pb|Mn|Cr|Br|Hg|Au|Sn|Co|Ni|NH4|OH|NO3|SO4|CO3|PO4)(?:\d+)?)+(?:[+-])?\b/g;
 const QUESTION_LABEL_PATTERN = /^(?:question|q)\.?\s*(\d+)\s*[:.)-]?\s*/i;
-const QUESTION_LINE_PATTERN =
-  /^(\s*)(?:#{1,6}\s*)?(?:[*_]{1,3})?(?:question|q)\.?\s*(\d+)\s*(?:[:.)-])?(?:[*_]{1,3})?\s*(.*)$/i;
-
 type QuestionLabelSplit = {
   questionNumber: number;
   rest: string;
 };
 
-export function normalizeQuestionHeadings(markdown: string) {
-  return markdown
-    .split("\n")
-    .map((line) => {
-      const match = line.match(QUESTION_LINE_PATTERN);
-      if (!match) return line;
-
-      const [, indent, questionNumber, rest] = match;
-      const normalizedHeading = `${indent}### Q${Number(questionNumber)}`;
-      return rest.trim() ? `${normalizedHeading}\n${indent}${rest.trimStart()}` : normalizedHeading;
-    })
-    .join("\n");
-}
-
+export { normalizeQuestionHeadings };
 const ANSWER_KEY_HEADING_PATTERN = /^#{1,6}\s*answer\s*key\s*$/i;
 const ANSWER_KEY_LINE_PATTERN = /^\d+\.\s*[A-Da-d]\s*$/;
 
@@ -347,6 +332,7 @@ export default function ProtectedMarkdown({
               const questionNumber = questionNumberFromChildren(children);
               return (
                 <h3
+                  data-study-question={questionNumber || undefined}
                   id={slugifyHeading(String(children ?? ""))}
                   className={
                     isCourse

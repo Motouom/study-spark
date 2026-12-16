@@ -137,6 +137,15 @@ function UsersAdmin() {
                     variant={learner.plan === "premium" ? "outline" : "default"}
                     size="sm"
                     onClick={() =>
+                      window.confirm(
+                        "Change " +
+                          learner.userId +
+                          " from " +
+                          learner.plan +
+                          " to " +
+                          (learner.plan === "premium" ? "free" : "premium") +
+                          "?",
+                      ) &&
                       void setLearnerPlan(
                         learner.userId,
                         learner.plan === "premium" ? "free" : "premium",

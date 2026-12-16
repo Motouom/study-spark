@@ -89,7 +89,7 @@ function SidebarContent({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { currentStreak } = useUnifiedStreak();
 
   const shownName = displayName ?? profile?.name ?? t("app.student");
@@ -194,7 +194,7 @@ function SidebarContent({
 }
 
 function AppLayout() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { user, loaded, profile: savedProfile, profileError, displayName } = useStudyProfile();
   const profile = savedProfile;
   useSyncLocaleFromProfile(profile?.language);
@@ -356,7 +356,9 @@ function AppLayout() {
             <Search className="h-3.5 w-3.5" />
             {t("app.searchPlaceholder")}
             <kbd className="ml-3 rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px]">
-              ⌘K
+              {typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform)
+                ? "⌘K"
+                : "Ctrl K"}
             </kbd>
           </button>
           <DropdownMenu>
@@ -468,7 +470,17 @@ function AppLayout() {
               }`}
             >
               <n.icon className="h-5 w-5" />
-              <span className="max-w-full truncate text-center leading-tight">{t(n.labelKey)}</span>
+              <span className="max-w-full truncate text-center leading-tight">
+                {n.to === "/dashboard"
+                  ? locale === "fr"
+                    ? "Accueil"
+                    : "Home"
+                  : n.to === "/learning-path"
+                    ? locale === "fr"
+                      ? "Parcours"
+                      : "Path"
+                    : t(n.labelKey)}
+              </span>
             </Link>
           );
         })}

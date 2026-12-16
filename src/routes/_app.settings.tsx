@@ -158,6 +158,17 @@ function SettingsPage() {
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const browserLocation = useBrowserLocation();
+  const [manualRegion, setManualRegion] = useState(false);
+  function chooseRegion(value: string) {
+    setRegion(value);
+    setManualRegion(false);
+    if (region !== value) {
+      setLocationVerified(false);
+      setLocationLatitude(null);
+      setLocationLongitude(null);
+      setLocationVerifiedAt(null);
+    }
+  }
 
   const resetCurriculumPath = (nextSystem: EducationSystem) => {
     const nextClassLevels = classLevelsForSystem(nextSystem);
@@ -246,6 +257,10 @@ function SettingsPage() {
         (savedProfile.educationSystem ?? educationSystemForLanguage(savedProfile.language)) ||
       country !== savedProfile.country ||
       region !== savedProfile.region ||
+      locationVerified !== savedProfile.locationVerified ||
+      locationVerifiedAt !== savedProfile.locationVerifiedAt ||
+      locationLatitude !== savedProfile.locationLatitude ||
+      locationLongitude !== savedProfile.locationLongitude ||
       city.trim() !== savedProfile.city ||
       classLevel !== savedProfile.classLevel ||
       series !== savedProfile.series ||
@@ -260,12 +275,17 @@ function SettingsPage() {
     language,
     name,
     region,
+    locationVerified,
+    locationVerifiedAt,
+    locationLatitude,
+    locationLongitude,
     savedProfile,
     series,
     subjects,
   ]);
 
   const resetForm = () => {
+    setManualRegion(false);
     if (!savedProfile) return;
     setName(savedProfile.name);
     setLanguage(savedProfile.language);
@@ -428,8 +448,12 @@ function SettingsPage() {
                   </SelectContent>
                 </Select>
               </Row>
-              <Row label="Region" hint="Used for regional rankings">
-                <Select value={region} onValueChange={setRegion}>
+              <Row label={t("onboarding.region")} hint="Used for regional rankings">
+                <Select
+                  disabled={browserLocation.verifying}
+                  value={region}
+                  onValueChange={chooseRegion}
+                >
                   <SelectTrigger className="max-w-md">
                     <SelectValue placeholder="Select your region" />
                   </SelectTrigger>
@@ -463,25 +487,34 @@ function SettingsPage() {
                     onClick={async () => {
                       try {
                         const verified = await browserLocation.verifyLocation();
+                        if (!verified.region) {
+                          setManualRegion(true);
+                          return;
+                        }
+                        setCountry("Cameroon");
+                        setRegion(verified.region);
+                        setManualRegion(false);
                         setLocationLatitude(verified.latitude);
                         setLocationLongitude(verified.longitude);
                         setLocationVerifiedAt(verified.verifiedAt);
                         setLocationVerified(true);
                       } catch {
-                        setLocationVerified(false);
+                        setManualRegion(true);
                       }
                     }}
                   >
                     {browserLocation.verifying
-                      ? "Verifying location..."
+                      ? t("onboarding.verifyingLocation")
                       : locationVerified
-                        ? "Verify again"
-                        : "Verify location"}
+                        ? t("onboarding.locationVerified")
+                        : t("onboarding.verifyLocation")}
                   </Button>
                   <p className="text-xs text-muted-foreground">
-                    {locationVerified
-                      ? `Verified ${locationVerifiedAt ? new Date(locationVerifiedAt).toLocaleString() : "recently"}`
-                      : (browserLocation.error ?? "Not verified yet.")}
+                    {manualRegion
+                      ? t("onboarding.manualRegion")
+                      : locationVerified
+                        ? `Verified ${locationVerifiedAt ? new Date(locationVerifiedAt).toLocaleString() : "recently"}`
+                        : (browserLocation.error ?? "Not verified yet.")}
                   </p>
                 </div>
               </Row>
@@ -590,6 +623,7 @@ function SettingsPage() {
                 <Button
                   onClick={saveStudyProfile}
                   disabled={
+                    browserLocation.verifying ||
                     !name.trim() ||
                     !country.trim() ||
                     !region.trim() ||

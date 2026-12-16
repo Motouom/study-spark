@@ -402,6 +402,7 @@ async function tryProvider(providerName: string, input: AiCallInput): Promise<Ai
 /* ────────────────────────────────────────────────────────────────────────── */
 
 export async function askAI(input: {
+  deadline?: number;
   system: string;
   prompt: string;
   maxTokens?: number;
@@ -412,7 +413,7 @@ export async function askAI(input: {
 
   console.log("[AI] askAI called. Checking providers in order:", PROVIDER_ORDER);
 
-  const deadline = input.brief ? Date.now() + 12000 : undefined;
+  const deadline = input.deadline ?? (input.brief ? Date.now() + 12000 : undefined);
   for (const providerName of PROVIDER_ORDER) {
     if (deadline && Date.now() >= deadline) break;
     const config = getProviderConfig(providerName);

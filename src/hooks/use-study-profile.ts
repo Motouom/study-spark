@@ -16,7 +16,11 @@ type ProfileChangedDetail = {
 
 export function clearStudySparkLocalData() {
   for (const key of Object.keys(localStorage)) {
-    if (key.startsWith(profileKey("")) || key === SUBSCRIPTION_REFRESH_KEY) {
+    if (
+      key.startsWith("studyspark.content.") ||
+      key.startsWith(profileKey("")) ||
+      key === SUBSCRIPTION_REFRESH_KEY
+    ) {
       localStorage.removeItem(key);
     }
   }

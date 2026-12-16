@@ -58,7 +58,18 @@
 
   function canShowPrompt() {
     // Keep public reading and sign-in flows free of install overlays.
-    if (/^\/(?:fr(?:\/.*)?|revision\/.*|pricing|terms|privacy|refund|signin|auth\/.*)?\/?$/.test(window.location.pathname)) return false;
+    if (
+      /^\/(?:fr(?:\/.*)?|revision\/.*|pricing|terms|privacy|refund|signin|auth\/.*)?\/?$/.test(
+        window.location.pathname,
+      )
+    )
+      return false;
+    if (!isIOS || !isSafari() || window.location.pathname !== "/settings") return false;
+    if (
+      now() - storageNumber(DISMISS_KEY) < DISMISS_COOLDOWN_MS ||
+      now() - storageNumber(LAST_SHOWN_KEY) < SHOW_COOLDOWN_MS
+    )
+      return false;
     if (isStandalone()) return false;
     if (storageNumber(ACCEPTED_KEY)) return false;
     return true;

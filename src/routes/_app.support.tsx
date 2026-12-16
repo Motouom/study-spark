@@ -57,6 +57,9 @@ function SupportPage() {
   const premium = isPremiumActive(profile);
   const [category, setCategory] = useState<IssueCategory | "">("");
   const [message, setMessage] = useState("");
+  const [shareEmail, setShareEmail] = useState(false);
+  const [shareSubjects, setShareSubjects] = useState(false);
+  const [shareLevel, setShareLevel] = useState(false);
   const [opened, setOpened] = useState(false);
 
   const categories = locale === "fr" ? CATEGORIES_FR : CATEGORIES_EN;
@@ -65,11 +68,11 @@ function SupportPage() {
   const safeContext = [
     category ? `Category: ${category}` : null,
     `Plan: ${premium ? "Premium" : "Free"}`,
-    profile
+    shareLevel && profile
       ? `Level: ${classLabel(profile.classLevel)} · Series: ${seriesLabel(profile.series)}`
       : null,
-    profile ? `Subjects: ${profile.subjects.join(", ")}` : null,
-    user?.email ? `Account: ${user.email}` : null,
+    shareSubjects && profile ? `Subjects: ${profile.subjects.join(", ")}` : null,
+    shareEmail && user?.email ? `Account: ${user.email}` : null,
   ]
     .filter(Boolean)
     .join("\n");
@@ -152,7 +155,36 @@ function SupportPage() {
                 <p className="mb-1.5 text-xs font-medium text-muted-foreground">
                   {t("support.contextNote")}
                 </p>
-                <pre className="whitespace-pre-wrap text-xs text-muted-foreground">
+                <fieldset className="mb-2 flex flex-wrap gap-3 text-sm">
+                  <legend>
+                    {locale === "fr" ? "Inclure dans le message" : "Include in the message"}
+                  </legend>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={shareLevel}
+                      onChange={(e) => setShareLevel(e.target.checked)}
+                    />{" "}
+                    {locale === "fr" ? "Classe" : "Class"}
+                  </label>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={shareSubjects}
+                      onChange={(e) => setShareSubjects(e.target.checked)}
+                    />{" "}
+                    {locale === "fr" ? "Matières" : "Subjects"}
+                  </label>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={shareEmail}
+                      onChange={(e) => setShareEmail(e.target.checked)}
+                    />{" "}
+                    Email
+                  </label>
+                </fieldset>
+                <pre className="break-words whitespace-pre-wrap text-xs text-muted-foreground">
                   {safeContext}
                 </pre>
               </div>

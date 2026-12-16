@@ -56,6 +56,17 @@ function Onboarding() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const browserLocation = useBrowserLocation();
+  const [manualRegion, setManualRegion] = useState(false);
+  function chooseRegion(value: string) {
+    setRegion(value);
+    setManualRegion(false);
+    if (region !== value) {
+      setLocationVerified(false);
+      setLocationLatitude(null);
+      setLocationLongitude(null);
+      setLocationVerifiedAt(null);
+    }
+  }
 
   const toggleSubject = (s: Subject) =>
     setSubjects((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
@@ -304,7 +315,9 @@ function Onboarding() {
                   <button
                     key={item}
                     type="button"
-                    onClick={() => setRegion(item)}
+                    aria-pressed={region === item}
+                    disabled={browserLocation.verifying}
+                    onClick={() => chooseRegion(item)}
                     className={`rounded-lg border p-3 text-left text-sm transition-colors ${
                       region === item
                         ? "border-foreground bg-secondary"
@@ -330,12 +343,19 @@ function Onboarding() {
                 onClick={async () => {
                   try {
                     const verified = await browserLocation.verifyLocation();
+                    if (!verified.region) {
+                      setManualRegion(true);
+                      return;
+                    }
+                    setCountry("Cameroon");
+                    setRegion(verified.region);
+                    setManualRegion(false);
                     setLocationLatitude(verified.latitude);
                     setLocationLongitude(verified.longitude);
                     setLocationVerifiedAt(verified.verifiedAt);
                     setLocationVerified(true);
                   } catch {
-                    setLocationVerified(false);
+                    setManualRegion(true);
                   }
                 }}
               >
@@ -345,10 +365,14 @@ function Onboarding() {
                     ? t("onboarding.locationVerified")
                     : t("onboarding.verifyLocation")}
               </Button>
-              {(browserLocation.error || locationVerified) && (
-                <p className="mt-2 text-xs text-muted-foreground">
-                  {locationVerified ? t("onboarding.locationVerifiedHint") : browserLocation.error}
-                </p>
+              {manualRegion ? (
+                <p role="status">{t("onboarding.manualRegion")}</p>
+              ) : (
+                locationVerified && (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {t("onboarding.region")} · {region} — {t("onboarding.locationVerifiedHint")}
+                  </p>
+                )
               )}
             </div>
           )}
@@ -513,7 +537,7 @@ function Onboarding() {
             {t("onboarding.useAnotherAccount")}
           </Button>
           {step < 4 ? (
-            <Button onClick={next} disabled={!stepValid}>
+            <Button onClick={next} disabled={!stepValid || browserLocation.verifying}>
               {t("common.continue")} <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
           ) : (

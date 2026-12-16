@@ -115,7 +115,7 @@ function localStudyAnswer(question: string) {
       "$$\\Delta=\\frac12ab\\sin C=\\frac12bc\\sin A=\\frac12ca\\sin B$$",
       "",
       "### Sector and arc formulae",
-      "$$s=r\\theta,\quad A_{sector}=\\frac12r^2\\theta\\quad(\\theta\\text{ in radians})$$",
+      "$$s=r\\theta,\\quad A_{sector}=\\frac12r^2\\theta\\quad(\\theta\\text{ in radians})$$",
       "",
       "### Useful transformations",
       "$$a\\sin x+b\\cos x=R\\sin(x+\\alpha),\\quad R=\\sqrt{a^2+b^2}$$",
@@ -289,6 +289,7 @@ export const Route = createFileRoute("/api/ai/chat")({
                 "Use the learner's language when obvious from profile or question; keep answers complete enough to satisfy the request.",
                 "If the learner asks for formulae, formulas, identities, definitions, laws, or rules, give the actual formulae directly in Markdown with proper LaTeX math. Do not answer with generic advice.",
                 "For broad formula requests, organize by category, include the core formulae first, and add a brief note on when to use them.",
+                "Honor the requested sentence count and language exactly. Use Markdown without raw HTML.",
                 "Never say you need a subject/topic if the learner has already named one.",
               ].join(" "),
               prompt: JSON.stringify({
@@ -307,7 +308,7 @@ export const Route = createFileRoute("/api/ai/chat")({
                 conversation: brief ? history.slice(-2) : history,
                 question: message,
                 instruction: brief
-                  ? "Respond in the language of the question. Give the answer first and one short explanation. Keep it under 90 words unless clarity requires more."
+                  ? "Respond in the language of the question. Respect exact length requests. If no length is specified, answer first and give one short explanation. Keep it under 90 words unless clarity requires more."
                   : "Answer the learner's latest question. If it is academic, answer the academic content first. For formula requests, list the actual formulae using Markdown headings and LaTeX display math, then add a short study action. Suggest what to mark/review next using only real StudySpark actions. Keep ordinary answers under 400 words, but allow up to 900 words for broad formula lists.",
               }),
               maxTokens: brief ? 650 : 1800,

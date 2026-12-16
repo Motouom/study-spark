@@ -22,11 +22,11 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useStudyProfile } from "@/hooks/use-study-profile";
 import { useStudyContent, type CourseDocument } from "@/hooks/use-study-content";
 import { countStructuralQuestions, useStructuralProgress } from "@/hooks/use-structural-progress";
-import { supabaseConfigured } from "@/lib/supabase";
+import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { useI18n } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 
@@ -63,17 +63,62 @@ function LibraryPage() {
 
   // Best question-passage percentage per paper (only passed questions count;
   // failed/started questions do not contribute to progress).
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  const [countsError, setCountsError] = useState(false);
+  const passedIds = Array.from(
+    new Set(
+      structuralProgress.progress
+        .filter((row) => row.status === "passed")
+        .map((row) => row.documentId),
+    ),
+  )
+    .sort()
+    .join(",");
+  useEffect(() => {
+    let active = true;
+    setCountsError(false);
+    setCounts({});
+    if (!passedIds || !supabase || admin.loading) return;
+    supabase
+      .rpc("paper_progress_counts", { paper_ids: passedIds.split(","), staff: admin.enabled })
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) {
+          setCountsError(true);
+          return;
+        }
+        setCounts(
+          Object.fromEntries(
+            (data ?? []).map((row: { document_id: string; question_count: number }) => [
+              row.document_id,
+              row.question_count,
+            ]),
+          ),
+        );
+      });
+    return () => {
+      active = false;
+    };
+  }, [passedIds, admin.enabled, admin.loading]);
   const bestByDoc = useMemo(() => {
     const map = new Map<string, number>();
     for (const document of courseDocuments) {
-      const totalQuestions = countStructuralQuestions(document.markdownContent);
+      const totalQuestions =
+        counts[document.id] ?? countStructuralQuestions(document.markdownContent);
       const passed = structuralProgress.progress.filter(
         (item) => item.documentId === document.id && item.status === "passed",
       ).length;
-      map.set(document.id, totalQuestions > 0 ? Math.round((passed / totalQuestions) * 100) : 0);
+      map.set(
+        document.id,
+        totalQuestions
+          ? Math.min(100, Math.round((passed / totalQuestions) * 100))
+          : passed
+            ? -1
+            : 0,
+      );
     }
     return map;
-  }, [courseDocuments, structuralProgress.progress]);
+  }, [courseDocuments, structuralProgress.progress, counts]);
 
   const subjectProgress = useMemo(() => {
     const bySubject = new Map<string, { total: number; reached: number }>();
@@ -116,7 +161,7 @@ function LibraryPage() {
   const filteredDocuments = useMemo(() => {
     return courseDocuments
       .filter((document) => {
-        if (!searchActive && subject && document.subject !== subject) return false;
+        if (subject && document.subject !== subject) return false;
         if (!needle) return true;
         return [
           document.title,
@@ -130,7 +175,7 @@ function LibraryPage() {
           .includes(needle);
       })
       .sort((a, b) => a.title.localeCompare(b.title));
-  }, [courseDocuments, needle, searchActive, subject]);
+  }, [courseDocuments, needle, subject]);
 
   const clearSearch = () => setQ("");
 
@@ -152,6 +197,7 @@ function LibraryPage() {
       />
 
       <div className="space-y-6 px-4 py-6 md:px-10 md:py-8">
+        {countsError && <p role="alert">{t("library.loadError").replace("{error}", "Progress")}</p>}
         {content.error && (
           <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
             {t("library.loadError").replace("{error}", content.error)}
@@ -176,6 +222,11 @@ function LibraryPage() {
             <option value="english">English</option>
             <option value="french">Français</option>
           </select>
+        )}
+        {subject && searchActive && (
+          <button className="underline" onClick={() => setSubject(null)}>
+            {subject} ×
+          </button>
         )}
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -355,8 +406,8 @@ function PaperCard({ document, bestPercent }: { document: CourseDocument; bestPe
     );
   }
 
-  const inProgress = bestPercent > 0 && bestPercent < 85;
-  const readThrough = bestPercent >= 85;
+  const inProgress = bestPercent > 0 && bestPercent < 100;
+  const readThrough = bestPercent >= 100;
   return (
     <Link
       to="/course/$documentId"
@@ -368,13 +419,15 @@ function PaperCard({ document, bestPercent }: { document: CourseDocument; bestPe
           <FileText className="h-5 w-5" />
         </div>
         <Badge variant={inProgress ? "default" : readThrough ? "success" : "secondary"}>
-          {inProgress
-            ? t("library.percentRead").replace("{percent}", String(bestPercent))
-            : readThrough
-              ? t("library.readThrough")
-              : document.accessStatus === "free_preview"
-                ? t("common.free")
-                : t("library.ready")}
+          {bestPercent < 0
+            ? "—"
+            : inProgress
+              ? t("library.percentRead").replace("{percent}", String(bestPercent))
+              : readThrough
+                ? t("library.readThrough")
+                : document.accessStatus === "free_preview"
+                  ? t("common.free")
+                  : t("library.ready")}
         </Badge>
       </div>
       <h3 className="mt-4 line-clamp-2 text-sm font-medium leading-snug group-hover:text-accent">

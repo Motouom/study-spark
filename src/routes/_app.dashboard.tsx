@@ -43,7 +43,7 @@ function countTrackableTopics(markdown: string | null | undefined) {
 }
 
 function DailyGoalRing({ percent }: { percent: number }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const radius = 26;
   const circumference = 2 * Math.PI * radius;
   const dash = (percent / 100) * circumference;
@@ -123,7 +123,7 @@ function Stat({
 }
 
 function Dashboard() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { profile: savedProfile, loaded: profileLoaded } = useStudyProfile();
   const readingProgress = usePaperStudyOverview();
   const structuralProgress = useStructuralProgress();
@@ -312,7 +312,7 @@ function Dashboard() {
       .sort((a, b) => b.mastery - a.mastery);
   }, [bestPercentByDoc, documentsById, readingProgress.checkpoints]);
   const progressData = useMemo(() => {
-    const labels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const labels = new Intl.DateTimeFormat(locale, { weekday: "short" });
     const today = new Date();
     return Array.from({ length: 7 }, (_, offset) => {
       const date = new Date(today);
@@ -326,11 +326,12 @@ function Dashboard() {
         );
       });
       return {
-        day: labels[date.getDay()],
+        day: labels.format(date),
+        sessions: daySessions.length,
         minutes: Math.round(daySessions.reduce((sum, item) => sum + item.durationSeconds, 0) / 60),
       };
     });
-  }, [readingProgress.sessions]);
+  }, [readingProgress.sessions, locale]);
   const premium = isPremiumActive(effectiveProfile);
   const pageLoading = useRemoteOnly && (!profileLoaded || !content.loaded || content.loading);
 
@@ -461,7 +462,7 @@ function Dashboard() {
             subjectBreakdown={
               subjectBreakdown.length > 0 ? subjectBreakdown : legacySubjectBreakdown
             }
-            totalStarted={learningCoverage.marked}
+            totalStarted={progressData.reduce((n, d) => n + d.sessions, 0)}
           />
         </Suspense>
       )}
