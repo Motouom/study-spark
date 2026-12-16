@@ -176,7 +176,7 @@ Learner requests AI analysis
 Developer machine
   -> GitHub repository: Motouom/study-spark
   -> Vercel project connected to main branch
-  -> Vercel build runs npm install and npm run build
+  -> Vercel build runs pnpm install --frozen-lockfile and pnpm run build
   -> Vercel serves public app and server routes
   -> Supabase hosts auth and database
   -> Fapshi calls production webhook

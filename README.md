@@ -45,7 +45,8 @@ The product is designed for Cameroonian learners who need focused revision witho
 Install dependencies:
 
 ```bash
-npm install
+corepack enable
+pnpm install --frozen-lockfile
 ```
 
 Create local environment variables:
@@ -59,19 +60,19 @@ Fill `.env.local` with your Supabase, Fapshi, and AI values. Do not commit `.env
 Start the local app:
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 Build for production:
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 Run lint:
 
 ```bash
-npm run lint
+pnpm run lint
 ```
 
 ## Required Environment Variables
