@@ -1,3 +1,4 @@
+import { quickReply, isBriefQuestion } from "@/lib/quick-chat";
 import { createFileRoute } from "@tanstack/react-router";
 import { aiConfigured, generateAiText, logAiFailure } from "@/lib/ai";
 import { rateLimit, rateLimitResponse } from "@/lib/rate-limit";
@@ -182,6 +183,8 @@ export const Route = createFileRoute("/api/ai/chat")({
             history?: ChatMessage[];
           };
           const message = cleanText(body.message, 1600);
+          const local = quickReply(message);
+          if (local) return Response.json({ answer: local, source: "fallback" });
           if (message.length < 3) {
             return Response.json({ error: "Ask a longer question first." }, { status: 400 });
           }
@@ -200,6 +203,7 @@ export const Route = createFileRoute("/api/ai/chat")({
                 .map((item) => ({ role: item.role, content: cleanText(item.content, 700) }))
             : [];
 
+          const brief = isBriefQuestion(message);
           const supabase = getAuthenticatedSupabase(request);
           const [
             { data: profile },
@@ -207,32 +211,36 @@ export const Route = createFileRoute("/api/ai/chat")({
             { data: checkpoints },
             { data: questionProgress },
             documents,
-          ] = await Promise.all([
-            supabase
-              .from("student_profiles")
-              .select("name,language,curriculum_path,class_level,series,subjects,plan,premium_until")
-              .eq("user_id", user.id)
-              .maybeSingle(),
-            supabase
-              .from("paper_study_sessions")
-              .select("document_id,duration_seconds,max_scroll_percent,completed,updated_at")
-              .eq("user_id", user.id)
-              .order("updated_at", { ascending: false })
-              .limit(8),
-            supabase
-              .from("paper_study_checkpoints")
-              .select("document_id,checkpoint_type,created_at")
-              .eq("user_id", user.id)
-              .order("created_at", { ascending: false })
-              .limit(12),
-            supabase
-              .from("structural_question_progress")
-              .select("document_id,question_number,status,duration_seconds,updated_at")
-              .eq("user_id", user.id)
-              .order("updated_at", { ascending: false })
-              .limit(20),
-            listAllowedChatDocuments(supabase),
-          ]);
+          ] = brief
+            ? ([{ data: null }, { data: [] }, { data: [] }, { data: [] }, []] as const)
+            : await Promise.all([
+                supabase
+                  .from("student_profiles")
+                  .select(
+                    "name,language,curriculum_path,class_level,series,subjects,plan,premium_until",
+                  )
+                  .eq("user_id", user.id)
+                  .maybeSingle(),
+                supabase
+                  .from("paper_study_sessions")
+                  .select("document_id,duration_seconds,max_scroll_percent,completed,updated_at")
+                  .eq("user_id", user.id)
+                  .order("updated_at", { ascending: false })
+                  .limit(8),
+                supabase
+                  .from("paper_study_checkpoints")
+                  .select("document_id,checkpoint_type,created_at")
+                  .eq("user_id", user.id)
+                  .order("created_at", { ascending: false })
+                  .limit(12),
+                supabase
+                  .from("structural_question_progress")
+                  .select("document_id,question_number,status,duration_seconds,updated_at")
+                  .eq("user_id", user.id)
+                  .order("updated_at", { ascending: false })
+                  .limit(20),
+                listAllowedChatDocuments(supabase),
+              ]);
 
           const documentsById = new Map(documents.map((document) => [document.id, document]));
           const recentStudy = (sessions ?? []).slice(0, 5).map((session) => ({
@@ -296,12 +304,14 @@ export const Route = createFileRoute("/api/ai/chat")({
                 recentStudy,
                 recentQuestions,
                 reviewMarks,
-                conversation: history,
+                conversation: brief ? history.slice(-2) : history,
                 question: message,
-                instruction:
-                  "Answer the learner's latest question. If it is academic, answer the academic content first. For formula requests, list the actual formulae using Markdown headings and LaTeX display math, then add a short study action. Suggest what to mark/review next using only real StudySpark actions. Keep ordinary answers under 400 words, but allow up to 900 words for broad formula lists.",
+                instruction: brief
+                  ? "Respond in the language of the question. Give the answer first and one short explanation. Keep it under 90 words unless clarity requires more."
+                  : "Answer the learner's latest question. If it is academic, answer the academic content first. For formula requests, list the actual formulae using Markdown headings and LaTeX display math, then add a short study action. Suggest what to mark/review next using only real StudySpark actions. Keep ordinary answers under 400 words, but allow up to 900 words for broad formula lists.",
               }),
-              maxTokens: 1800,
+              maxTokens: brief ? 650 : 1800,
+              brief,
             });
 
             return Response.json({ answer: answer.trim(), source: "ai" });
@@ -310,8 +320,7 @@ export const Route = createFileRoute("/api/ai/chat")({
             return Response.json({
               answer: fallback,
               source: "fallback",
-              message:
-                "StudySpark AI is unavailable right now, so this is a local study response.",
+              message: "StudySpark AI is unavailable right now, so this is a local study response.",
             });
           }
         } catch (error) {

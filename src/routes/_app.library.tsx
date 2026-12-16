@@ -1,3 +1,4 @@
+import { useAdminPapers } from "@/hooks/use-admin-papers";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
 import {
@@ -37,10 +38,13 @@ export const Route = createFileRoute("/_app/library")({
 function LibraryPage() {
   const { t } = useI18n();
   const { profile: savedProfile, loaded: profileLoaded } = useStudyProfile();
-  const content = useStudyContent(savedProfile, { includeContent: false });
+  const admin = useAdminPapers();
+  const learner = useStudyContent(admin.enabled ? null : savedProfile, { includeContent: false });
+  const content = admin.enabled ? { ...learner, ...admin, loaded: !admin.loading } : learner;
   const courseDocuments = content.documents.filter((document) => document.contentKind === "paper");
   const useRemoteOnly = supabaseConfigured();
-  const pageLoading = useRemoteOnly && (!profileLoaded || !content.loaded || content.loading);
+  const pageLoading =
+    useRemoteOnly && (admin.loading || !profileLoaded || !content.loaded || content.loading);
   const effectiveSubjects = savedProfile
     ? content.enabled
       ? Array.from(
@@ -134,9 +138,11 @@ function LibraryPage() {
       <PageHeader
         title={t("library.title")}
         description={
-          savedProfile
-            ? `${classLabel(savedProfile.classLevel)} · ${seriesLabel(savedProfile.series)} · ${savedProfile.language}`
-            : t("library.descriptionFallback")
+          admin.enabled
+            ? `Admin · ${courseDocuments.length} · English + Français`
+            : savedProfile
+              ? `${classLabel(savedProfile.classLevel)} · ${seriesLabel(savedProfile.series)} · ${savedProfile.language}`
+              : t("library.descriptionFallback")
         }
       />
 

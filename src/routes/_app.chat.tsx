@@ -1,3 +1,4 @@
+import { quickReply } from "@/lib/quick-chat";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bot, Loader2, Send, Sparkles, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -114,6 +115,8 @@ async function authHeaders() {
 }
 
 async function askStudyChat(message: string, history: ChatMessage[]) {
+  const reply = quickReply(message);
+  if (reply) return { answer: reply, source: "fallback" as const, note: undefined };
   const response = await fetch("/api/ai/chat", {
     method: "POST",
     headers: await authHeaders(),
@@ -146,7 +149,7 @@ function StudyChatPage() {
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
-  const canSend = input.trim().length >= 3 && !pending;
+  const canSend = (input.trim().length >= 3 || Boolean(quickReply(input))) && !pending;
 
   useEffect(() => {
     window.localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(limitChatHistory(messages)));
@@ -154,7 +157,7 @@ function StudyChatPage() {
 
   async function sendMessage(value = input) {
     const question = value.trim();
-    if (question.length < 3 || pending) return;
+    if ((question.length < 3 && !quickReply(question)) || pending) return;
 
     const userMessage: ChatMessage = {
       id: crypto.randomUUID(),
@@ -168,7 +171,7 @@ function StudyChatPage() {
     setPending(true);
 
     try {
-      const result = await askStudyChat(question, nextMessages);
+      const result = await askStudyChat(question, messages);
       setMessages((current) =>
         limitChatHistory([
           ...current,
@@ -288,7 +291,11 @@ function StudyChatPage() {
                 className="max-h-40 min-h-20 resize-none"
               />
               <Button type="submit" disabled={!canSend} className="h-10 shrink-0">
-                {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {pending ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
                 Send
               </Button>
             </div>

@@ -151,7 +151,11 @@ function Integrations() {
           />
           <Row
             label="Papers visible to admin"
-            value={loading ? "Checking..." : String(documents.length)}
+            value={
+              loading
+                ? "Checking..."
+                : String(documents.filter((d) => d.contentKind === "paper").length)
+            }
           />
           <Row label="Learner profiles" value={loading ? "Checking..." : String(learners.length)} />
           <Row label="Audit entries" value={loading ? "Checking..." : String(logs.length)} />

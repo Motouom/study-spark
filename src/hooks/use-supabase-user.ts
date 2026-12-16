@@ -28,7 +28,13 @@ export function useSupabaseUser() {
       // updating state on every event would re-trigger every consumer's
       // fetch effects (and re-insert study sessions mid-read).
       setUser((previous) => {
-        if (previous && nextUser && previous.id === nextUser.id) return previous;
+        if (
+          previous &&
+          nextUser &&
+          previous.id === nextUser.id &&
+          previous.app_metadata?.role === nextUser.app_metadata?.role
+        )
+          return previous;
         return nextUser;
       });
       setLoaded(true);

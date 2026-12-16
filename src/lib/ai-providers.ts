@@ -185,9 +185,11 @@ function isRetryableError(status: number): boolean {
 /* ────────────────────────────────────────────────────────────────────────── */
 
 interface AiCallInput {
+  deadline?: number;
   system: string;
   prompt: string;
   maxTokens?: number;
+  brief?: boolean;
 }
 
 interface AiCallResult {
@@ -205,7 +207,10 @@ async function callGemini(
   }
 
   const controller = new AbortController();
-  const timeoutMs = Number(readEnv("AI_TIMEOUT_MS") ?? 25000);
+  const configured = Number(readEnv("AI_TIMEOUT_MS") ?? 25000);
+  const timeoutMs = input.deadline
+    ? Math.min(configured, 6000, Math.max(1, input.deadline - Date.now()))
+    : configured;
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
@@ -283,7 +288,10 @@ async function callOpenAiCompatible(
   }
 
   const controller = new AbortController();
-  const timeoutMs = Number(readEnv("AI_TIMEOUT_MS") ?? 25000);
+  const configured = Number(readEnv("AI_TIMEOUT_MS") ?? 25000);
+  const timeoutMs = input.deadline
+    ? Math.min(configured, 6000, Math.max(1, input.deadline - Date.now()))
+    : configured;
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
@@ -376,7 +384,7 @@ async function tryProvider(providerName: string, input: AiCallInput): Promise<Ai
     } catch (error) {
       const isRetryable =
         error instanceof AiProviderError && (error.retryable || error.status === 429);
-      if (attempt === 1 && isRetryable) {
+      if (!input.brief && attempt === 1 && isRetryable) {
         // Exponential backoff: 1.5s then 3s
         await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
         continue;
@@ -397,13 +405,16 @@ export async function askAI(input: {
   system: string;
   prompt: string;
   maxTokens?: number;
+  brief?: boolean;
 }): Promise<{ content: string; provider: string }> {
   const supabase = getOptionalServiceSupabase();
   const errors: { provider: string; kind: string; status?: number; message: string }[] = [];
 
   console.log("[AI] askAI called. Checking providers in order:", PROVIDER_ORDER);
 
+  const deadline = input.brief ? Date.now() + 12000 : undefined;
   for (const providerName of PROVIDER_ORDER) {
+    if (deadline && Date.now() >= deadline) break;
     const config = getProviderConfig(providerName);
     const hasKey = Boolean(config?.apiKey);
     console.log(`[AI] ${providerName}: keyPresent=${hasKey}`);
@@ -439,7 +450,7 @@ export async function askAI(input: {
 
     try {
       console.log(`[AI] Trying ${providerName}...`);
-      const result = await tryProvider(providerName, input);
+      const result = await tryProvider(providerName, { ...input, deadline });
       await incrementUsage(supabase, providerName);
       console.log(
         `[AI] Request served by ${providerName}. Usage: ${usage + 1}/${config.dailyCap}.`,
