@@ -1,12 +1,17 @@
 import { track } from "@/lib/analytics";
 import { notFound } from "@tanstack/react-router";
-import { guides, guidePath, type Guide } from "@/lib/guides";
+import { guides, topics, guidePath, type Guide } from "@/lib/guides";
 import { canonicalUrl, jsonLdScript, SITE_NAME, OG_IMAGE_URL } from "@/lib/seo";
 
-export function findGuide(slug: string, fr: boolean) {
+export async function findGuide(slug: string, fr: boolean) {
   const guide = guides.find((g) => g.fr === fr && g.slug === slug);
-  if (!guide) throw notFound();
-  return guide;
+  if (guide) return { ...guide, question: null, answer: null };
+  const topic = topics.find((t) => t.slug === slug && t.fr === fr);
+  if (!topic) throw notFound();
+  const { lessons } = await import("@/lib/lessons");
+  const lesson = lessons.find((l) => l.slug === slug);
+  if (!lesson) throw notFound();
+  return { ...topic, ...lesson };
 }
 export function guideHead(g?: Guide) {
   if (!g) return { meta: [{ title: "404 | StudySpark" }, { name: "robots", content: "noindex" }] };
@@ -57,7 +62,10 @@ export function GuideLinks({ fr, current }: { fr: boolean; current?: string }) {
     </section>
   );
 }
-export function RevisionGuide({ guide: g }: { guide: Guide }) {
+export function RevisionGuide({ guide: g }: { guide: Awaited<ReturnType<typeof findGuide>> }) {
+  const parent = "parent" in g ? guides.find((x) => x.slug === g.parent) : undefined;
+  const related = topics.filter((t) => t.parent === (parent?.slug ?? g.slug) && t.slug !== g.slug);
+
   const home = g.fr ? "/fr" : "/";
   const url = canonicalUrl(guidePath(g));
   const schema = {
@@ -82,7 +90,17 @@ export function RevisionGuide({ guide: g }: { guide: Guide }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: SITE_NAME, item: canonicalUrl(home) },
-          { "@type": "ListItem", position: 2, name: g.title, item: url },
+          ...(parent
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: parent.title,
+                  item: canonicalUrl(guidePath(parent)),
+                },
+              ]
+            : []),
+          { "@type": "ListItem", position: parent ? 3 : 2, name: g.title, item: url },
         ],
       },
     ],
@@ -98,6 +116,15 @@ export function RevisionGuide({ guide: g }: { guide: Guide }) {
           <a className="underline" href={home}>
             StudySpark
           </a>{" "}
+          {parent && (
+            <>
+              {" "}
+              /{" "}
+              <a className="underline" href={guidePath(parent)}>
+                {parent.title}
+              </a>
+            </>
+          )}{" "}
           / {g.title}
         </nav>
         <h1 className="font-display text-4xl tracking-tight md:text-6xl">{g.title}</h1>
@@ -112,6 +139,34 @@ export function RevisionGuide({ guide: g }: { guide: Guide }) {
             ))}
           </section>
         ))}
+        {g.question && (
+          <section className="my-9 rounded-xl border bg-surface p-6">
+            <h2 className="font-display text-3xl">{g.fr ? "À toi de jouer" : "Try it yourself"}</h2>
+            <p className="my-4 leading-7">{g.question}</p>
+            <details key={g.slug}>
+              <summary className="cursor-pointer font-semibold underline underline-offset-4">
+                {g.fr ? "Voir la correction" : "Show worked solution"}
+              </summary>
+              <p className="mt-4 leading-7">{g.answer}</p>
+            </details>
+          </section>
+        )}
+        {related.length > 0 && (
+          <section className="mt-10 border-t pt-7">
+            <h2 className="font-display text-3xl">
+              {g.fr ? "Exercices corrigés par thème" : "Practice by subject"}
+            </h2>
+            <ul className="mt-4 space-y-3">
+              {related.map((t) => (
+                <li key={t.slug}>
+                  <a className="underline underline-offset-4" href={guidePath(t)}>
+                    {t.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <p className="my-8 text-sm text-muted-foreground">
           {g.fr
             ? "Exercices originaux de StudySpark. Ces exemples ne sont pas des sujets officiels."
@@ -125,7 +180,7 @@ export function RevisionGuide({ guide: g }: { guide: Guide }) {
           {g.fr ? "Choisir ma classe et mes matières" : "Choose my class and subjects"}
         </a>
       </article>
-      <GuideLinks fr={g.fr} current={g.slug} />
+      <GuideLinks fr={g.fr} current={parent?.slug ?? g.slug} />
     </main>
   );
 }
