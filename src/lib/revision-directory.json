@@ -1,0 +1,744 @@
+[
+  {
+    "slug": "gce-a-level-accounting",
+    "title": "Cameroon GCE A Level Accounting",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-accounting-asset-disposal",
+    "title": "GCE A Level Accounting · Asset disposal",
+    "fr": false,
+    "parent": "gce-a-level-accounting",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-agricultural-science",
+    "title": "Cameroon GCE A Level Agricultural Science",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-agricultural-science-marketable-yield",
+    "title": "GCE A Level Agricultural Science · Marketable yield",
+    "fr": false,
+    "parent": "gce-a-level-agricultural-science",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-biology",
+    "title": "Cameroon GCE A Level Biology",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-biology-interpreting-an-osmosis-graph",
+    "title": "GCE A Level Biology · Interpreting an osmosis graph",
+    "fr": false,
+    "parent": "gce-a-level-biology",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-business-studies",
+    "title": "Cameroon GCE A Level Business Studies",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-business-studies-choosing-between-projects",
+    "title": "GCE A Level Business Studies · Choosing between projects",
+    "fr": false,
+    "parent": "gce-a-level-business-studies",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-chemistry",
+    "title": "Cameroon GCE A Level Chemistry",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-chemistry-equilibrium-expressions",
+    "title": "GCE A Level Chemistry · Equilibrium expressions",
+    "fr": false,
+    "parent": "gce-a-level-chemistry",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-computer-science",
+    "title": "Cameroon GCE A Level Computer Science",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-computer-science-tracing-a-failed-search",
+    "title": "GCE A Level Computer Science · Tracing a failed search",
+    "fr": false,
+    "parent": "gce-a-level-computer-science",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-economics",
+    "title": "Cameroon GCE A Level Economics",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-economics-a-price-cut-at-a-bookshop",
+    "title": "GCE A Level Economics · A price cut at a bookshop",
+    "fr": false,
+    "parent": "gce-a-level-economics",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-english-language",
+    "title": "Cameroon GCE A Level English Language",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-english-language-editing-for-purpose",
+    "title": "GCE A Level English Language · Editing for purpose",
+    "fr": false,
+    "parent": "gce-a-level-english-language",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-food-science-and-nutrition",
+    "title": "Cameroon GCE A Level Food Science and Nutrition",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-food-science-and-nutrition-scaling-a-serving",
+    "title": "GCE A Level Food Science and Nutrition · Scaling a serving",
+    "fr": false,
+    "parent": "gce-a-level-food-science-and-nutrition",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-further-mathematics",
+    "title": "Cameroon GCE A Level Further Mathematics",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-further-mathematics-powers-of-a-complex-number",
+    "title": "GCE A Level Further Mathematics · Powers of a complex number",
+    "fr": false,
+    "parent": "gce-a-level-further-mathematics",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-geology",
+    "title": "Cameroon GCE A Level Geology",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-geology-ordering-geological-events",
+    "title": "GCE A Level Geology · Ordering geological events",
+    "fr": false,
+    "parent": "gce-a-level-geology",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-ict",
+    "title": "Cameroon GCE A Level ICT",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-ict-copying-a-spreadsheet-formula",
+    "title": "GCE A Level ICT · Copying a spreadsheet formula",
+    "fr": false,
+    "parent": "gce-a-level-ict",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-mathematics",
+    "title": "Cameroon GCE A Level Mathematics",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-mathematics-optimising-a-rectangle",
+    "title": "GCE A Level Mathematics · Optimising a rectangle",
+    "fr": false,
+    "parent": "gce-a-level-mathematics",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-physics",
+    "title": "Cameroon GCE A Level Physics",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-physics-simple-harmonic-motion",
+    "title": "GCE A Level Physics · Simple harmonic motion",
+    "fr": false,
+    "parent": "gce-a-level-physics",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-pure-mathematics-with-mechanics",
+    "title": "Cameroon GCE A Level Pure Mathematics with Mechanics",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-pure-mathematics-with-mechanics-motion-with-resistance",
+    "title": "GCE A Level Pure Mathematics with Mechanics · Motion with resistance",
+    "fr": false,
+    "parent": "gce-a-level-pure-mathematics-with-mechanics",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-a-level-pure-mathematics-with-statistics",
+    "title": "Cameroon GCE A Level Pure Mathematics with Statistics",
+    "fr": false,
+    "parent": "cameroon-gce-a-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-a-level-pure-mathematics-with-statistics-testing-independence",
+    "title": "GCE A Level Pure Mathematics with Statistics · Testing independence",
+    "fr": false,
+    "parent": "gce-a-level-pure-mathematics-with-statistics",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-o-level-accounting",
+    "title": "Cameroon GCE O Level Accounting",
+    "fr": false,
+    "parent": "cameroon-gce-o-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-o-level-accounting-reconciling-two-balances",
+    "title": "GCE O Level Accounting · Reconciling two balances",
+    "fr": false,
+    "parent": "gce-o-level-accounting",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-o-level-additional-mathematics",
+    "title": "Cameroon GCE O Level Additional Mathematics",
+    "fr": false,
+    "parent": "cameroon-gce-o-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-o-level-additional-mathematics-finding-a-minimum",
+    "title": "GCE O Level Additional Mathematics · Finding a minimum",
+    "fr": false,
+    "parent": "gce-o-level-additional-mathematics",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-o-level-biology",
+    "title": "Cameroon GCE O Level Biology",
+    "fr": false,
+    "parent": "cameroon-gce-o-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-o-level-biology-energy-between-trophic-levels",
+    "title": "GCE O Level Biology · Energy between trophic levels",
+    "fr": false,
+    "parent": "gce-o-level-biology",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-o-level-business-studies",
+    "title": "Cameroon GCE O Level Business Studies",
+    "fr": false,
+    "parent": "cameroon-gce-o-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-o-level-business-studies-profit-at-a-school-event",
+    "title": "GCE O Level Business Studies · Profit at a school event",
+    "fr": false,
+    "parent": "gce-o-level-business-studies",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-o-level-chemistry",
+    "title": "Cameroon GCE O Level Chemistry",
+    "fr": false,
+    "parent": "cameroon-gce-o-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-o-level-chemistry-mass-from-a-balanced-equation",
+    "title": "GCE O Level Chemistry · Mass from a balanced equation",
+    "fr": false,
+    "parent": "gce-o-level-chemistry",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-o-level-mathematics",
+    "title": "Cameroon GCE O Level Mathematics",
+    "fr": false,
+    "parent": "cameroon-gce-o-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-o-level-mathematics-reverse-percentages",
+    "title": "GCE O Level Mathematics · Reverse percentages",
+    "fr": false,
+    "parent": "gce-o-level-mathematics",
+    "kind": "practice"
+  },
+  {
+    "slug": "gce-o-level-physics",
+    "title": "Cameroon GCE O Level Physics",
+    "fr": false,
+    "parent": "cameroon-gce-o-level",
+    "kind": "subject"
+  },
+  {
+    "slug": "gce-o-level-physics-comparing-two-lamps",
+    "title": "GCE O Level Physics · Comparing two lamps",
+    "fr": false,
+    "parent": "gce-o-level-physics",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-chimie",
+    "title": "Baccalauréat Chimie Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-chimie-bilan-de-matiere",
+    "title": "Baccalauréat Chimie · Bilan de matière",
+    "fr": true,
+    "parent": "baccalaureat-chimie",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-chimie",
+    "title": "Probatoire Chimie Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-chimie-concentration-apres-dilution",
+    "title": "Probatoire Chimie · Concentration après dilution",
+    "fr": true,
+    "parent": "probatoire-chimie",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-comptabilite",
+    "title": "Baccalauréat Comptabilité Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-comptabilite-cession-dune-immobilisation",
+    "title": "Baccalauréat Comptabilité · Cession d’une immobilisation",
+    "fr": true,
+    "parent": "baccalaureat-comptabilite",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-comptabilite",
+    "title": "Probatoire Comptabilité Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-comptabilite-reglement-dun-fournisseur",
+    "title": "Probatoire Comptabilité · Règlement d’un fournisseur",
+    "fr": true,
+    "parent": "probatoire-comptabilite",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-economie",
+    "title": "Probatoire Économie Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-economie-revenu-reel",
+    "title": "Probatoire Économie · Revenu réel",
+    "fr": true,
+    "parent": "probatoire-economie",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-economie-d-entreprise",
+    "title": "Baccalauréat Économie d'Entreprise Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-economie-d-entreprise-effet-dune-baisse-de-prix",
+    "title": "Baccalauréat Économie d'Entreprise · Effet d’une baisse de prix",
+    "fr": true,
+    "parent": "baccalaureat-economie-d-entreprise",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-economie-d-entreprise",
+    "title": "Probatoire Économie d'Entreprise Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-economie-d-entreprise-comparer-deux-ateliers",
+    "title": "Probatoire Économie d'Entreprise · Comparer deux ateliers",
+    "fr": true,
+    "parent": "probatoire-economie-d-entreprise",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-francais",
+    "title": "Baccalauréat Français Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-francais-lire-une-metaphore",
+    "title": "Baccalauréat Français · Lire une métaphore",
+    "fr": true,
+    "parent": "baccalaureat-francais",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-francais",
+    "title": "Probatoire Français Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-francais-reformuler-un-argument",
+    "title": "Probatoire Français · Reformuler un argument",
+    "fr": true,
+    "parent": "probatoire-francais",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-histoire-geographie",
+    "title": "Probatoire Histoire-Géographie Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-histoire-geographie-confronter-deux-documents",
+    "title": "Probatoire Histoire-Géographie · Confronter deux documents",
+    "fr": true,
+    "parent": "probatoire-histoire-geographie",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-informatique",
+    "title": "Baccalauréat Informatique Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-informatique-agregation-en-sql",
+    "title": "Baccalauréat Informatique · Agrégation en SQL",
+    "fr": true,
+    "parent": "baccalaureat-informatique",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-informatique",
+    "title": "Probatoire Informatique Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-informatique-boucle-et-condition",
+    "title": "Probatoire Informatique · Boucle et condition",
+    "fr": true,
+    "parent": "probatoire-informatique",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-mathematiques",
+    "title": "Baccalauréat Mathématiques Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-mathematiques-etude-dune-fonction-rationnelle",
+    "title": "Baccalauréat Mathématiques · Étude d’une fonction rationnelle",
+    "fr": true,
+    "parent": "baccalaureat-mathematiques",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-mathematiques",
+    "title": "Probatoire Mathématiques Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-mathematiques-maximum-sous-contrainte",
+    "title": "Probatoire Mathématiques · Maximum sous contrainte",
+    "fr": true,
+    "parent": "probatoire-mathematiques",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-mathematiques-appliquees",
+    "title": "Baccalauréat Mathématiques Appliquées Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-mathematiques-appliquees-evolutions-successives",
+    "title": "Baccalauréat Mathématiques Appliquées · Évolutions successives",
+    "fr": true,
+    "parent": "baccalaureat-mathematiques-appliquees",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-philosophie",
+    "title": "Baccalauréat Philosophie Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-philosophie-problematiser-un-sujet",
+    "title": "Baccalauréat Philosophie · Problématiser un sujet",
+    "fr": true,
+    "parent": "baccalaureat-philosophie",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-philosophie",
+    "title": "Probatoire Philosophie Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-philosophie-examiner-une-these",
+    "title": "Probatoire Philosophie · Examiner une thèse",
+    "fr": true,
+    "parent": "probatoire-philosophie",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-physique",
+    "title": "Baccalauréat Physique Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-physique-energie-stockee",
+    "title": "Baccalauréat Physique · Énergie stockée",
+    "fr": true,
+    "parent": "baccalaureat-physique",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-physique",
+    "title": "Probatoire Physique Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-physique-pertes-dun-moteur",
+    "title": "Probatoire Physique · Pertes d’un moteur",
+    "fr": true,
+    "parent": "probatoire-physique",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-svt",
+    "title": "Baccalauréat SVT Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-svt-croisement-test",
+    "title": "Baccalauréat SVT · Croisement test",
+    "fr": true,
+    "parent": "baccalaureat-svt",
+    "kind": "practice"
+  },
+  {
+    "slug": "probatoire-svt",
+    "title": "Probatoire SVT Cameroun",
+    "fr": true,
+    "parent": "probatoire-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "probatoire-svt-probabilite-dun-phenotype",
+    "title": "Probatoire SVT · Probabilité d’un phénotype",
+    "fr": true,
+    "parent": "probatoire-svt",
+    "kind": "practice"
+  },
+  {
+    "slug": "baccalaureat-ses",
+    "title": "Baccalauréat SES Cameroun",
+    "fr": true,
+    "parent": "baccalaureat-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "baccalaureat-ses-effet-dune-valeur-extreme",
+    "title": "Baccalauréat SES · Effet d’une valeur extrême",
+    "fr": true,
+    "parent": "baccalaureat-ses",
+    "kind": "practice"
+  },
+  {
+    "slug": "bepc-anglais",
+    "title": "BEPC Anglais Cameroun",
+    "fr": true,
+    "parent": "bepc-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "bepc-anglais-choisir-le-bon-temps",
+    "title": "BEPC Anglais · Choisir le bon temps",
+    "fr": true,
+    "parent": "bepc-anglais",
+    "kind": "practice"
+  },
+  {
+    "slug": "bepc-ecm",
+    "title": "BEPC ECM Cameroun",
+    "fr": true,
+    "parent": "bepc-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "bepc-ecm-organiser-une-consultation",
+    "title": "BEPC ECM · Organiser une consultation",
+    "fr": true,
+    "parent": "bepc-ecm",
+    "kind": "practice"
+  },
+  {
+    "slug": "bepc-francais",
+    "title": "BEPC Français Cameroun",
+    "fr": true,
+    "parent": "bepc-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "bepc-francais-corriger-deux-accords",
+    "title": "BEPC Français · Corriger deux accords",
+    "fr": true,
+    "parent": "bepc-francais",
+    "kind": "practice"
+  },
+  {
+    "slug": "bepc-histoire-geographie",
+    "title": "BEPC Histoire-Géographie Cameroun",
+    "fr": true,
+    "parent": "bepc-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "bepc-histoire-geographie-retrouver-une-echelle",
+    "title": "BEPC Histoire-Géographie · Retrouver une échelle",
+    "fr": true,
+    "parent": "bepc-histoire-geographie",
+    "kind": "practice"
+  },
+  {
+    "slug": "bepc-informatique",
+    "title": "BEPC Informatique Cameroun",
+    "fr": true,
+    "parent": "bepc-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "bepc-informatique-conversion-en-base-deux",
+    "title": "BEPC Informatique · Conversion en base deux",
+    "fr": true,
+    "parent": "bepc-informatique",
+    "kind": "practice"
+  },
+  {
+    "slug": "bepc-mathematiques",
+    "title": "BEPC Mathématiques Cameroun",
+    "fr": true,
+    "parent": "bepc-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "bepc-mathematiques-calculer-une-longueur",
+    "title": "BEPC Mathématiques · Calculer une longueur",
+    "fr": true,
+    "parent": "bepc-mathematiques",
+    "kind": "practice"
+  },
+  {
+    "slug": "bepc-physique-chimie",
+    "title": "BEPC Physique-Chimie Cameroun",
+    "fr": true,
+    "parent": "bepc-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "bepc-physique-chimie-volume-par-deplacement",
+    "title": "BEPC Physique-Chimie · Volume par déplacement",
+    "fr": true,
+    "parent": "bepc-physique-chimie",
+    "kind": "practice"
+  },
+  {
+    "slug": "bepc-svt",
+    "title": "BEPC SVT Cameroun",
+    "fr": true,
+    "parent": "bepc-cameroun",
+    "kind": "subject"
+  },
+  {
+    "slug": "bepc-svt-prevoir-une-consequence-ecologique",
+    "title": "BEPC SVT · Prévoir une conséquence écologique",
+    "fr": true,
+    "parent": "bepc-svt",
+    "kind": "practice"
+  }
+]

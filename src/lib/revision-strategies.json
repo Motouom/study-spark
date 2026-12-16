@@ -1,0 +1,291 @@
+[
+  {
+    "parent": "cameroon-gce-o-level",
+    "slug": "how-to-pass-cameroon-gce-o-level",
+    "title": "How to prepare for the Cameroon GCE O Level",
+    "description": "Build a Form 5 revision plan from your last practice paper. Pick a weak skill, correct it and check it again two days later.",
+    "fr": false,
+    "intro": "Use one page of your last maths or science exercise book. Cover the corrections. Try the first five questions again without help. The first wrong step is much more useful for planning tomorrow than the total mark.",
+    "sections": [
+      [
+        "Sort the five attempts",
+        "Label each attempt R for a fact you could not recall, M for a method you could not select, or C for an error after you had chosen the right method. If three errors are M, spend your next session choosing methods from unfamiliar questions before doing any arithmetic."
+      ],
+      [
+        "Correct one mistake twice",
+        "Suppose you found a 15% discount correctly but subtracted it from the sale price. Draw a bar with the original price at 100% and the sale price at 85%. Solve a fresh version today. After two days, draw the bar again from memory with a different percentage."
+      ],
+      [
+        "Decide when to move on",
+        "Try one question from a different chapter between attempts. If you still select the right method and can explain why, move that skill to weekly review. If the same error returns, take both attempts to a teacher and ask about the precise line where your reasoning changes."
+      ]
+    ],
+    "related": [
+      "gce-o-level-mathematics",
+      "gce-o-level-biology"
+    ]
+  },
+  {
+    "parent": "cameroon-gce-o-level",
+    "slug": "form-5-revision-timetable",
+    "title": "Form 5 GCE revision timetable for one week",
+    "description": "A seven-day Cameroon GCE study timetable for school evenings, with short practice blocks, a Saturday timed session and a Sunday reset.",
+    "fr": false,
+    "intro": "Start with two 25-minute blocks and a five-minute break. If you arrive home late, do one block and keep the next day unchanged. Use the following week as a starting point and swap in your own subjects.",
+    "sections": [
+      [
+        "Monday to Wednesday",
+        "On Monday, solve three ratio problems and write a short English paragraph. On Tuesday, draw a food chain from memory and solve a circuit problem. On Wednesday, redo Monday’s hardest ratio question, then summarise a French passage in your own words."
+      ],
+      [
+        "Thursday and Friday",
+        "On Thursday, balance four equations, then draw Tuesday’s circuit without looking. On Friday, use one block for corrections and the other for an optional subject. End each block by writing one question for the following week."
+      ],
+      [
+        "Saturday and Sunday",
+        "On Saturday, spend 40 minutes on a mixed set and 20 minutes reviewing it. On Sunday, use 15 minutes to count repeated errors. Give next Monday’s first block to the topic responsible for the most repeats. Leave the rest of Sunday free."
+      ]
+    ],
+    "related": [
+      "gce-o-level-chemistry",
+      "gce-o-level-physics"
+    ]
+  },
+  {
+    "parent": "cameroon-gce-o-level",
+    "slug": "cameroon-gce-grading-results",
+    "title": "Cameroon GCE grading and reading your result slip",
+    "description": "Separate practice marks, subject grades and entry requirements when reading Cameroon GCE results. Includes a worked weighted-mark example.",
+    "fr": false,
+    "intro": "A classroom percentage, a grade on your result slip and a programme’s admission decision answer different questions. Keep each one in a separate column when you review your results.",
+    "sections": [
+      [
+        "Calculate a practice mark",
+        "For a mock test only, suppose section A counts for 40% and B for 60%. Scoring 30/40 and 36/60 gives 75% and 60% respectively. The weighted mark is 0.40 × 75 + 0.60 × 60 = 66%. Those weights are illustrative."
+      ],
+      [
+        "Read the actual document",
+        "Copy each subject name, code and grade exactly as printed. If a result is missing or a symbol is unclear, ask your examination centre for the current explanation. Do not convert the practice percentage above into a predicted grade."
+      ],
+      [
+        "Check the next requirement",
+        "Compare the subjects and grades separately with the current entry notice. A high overall total cannot establish whether a compulsory subject condition is satisfied. Record the year and source of the rule you used so that another person can check your interpretation."
+      ]
+    ],
+    "related": [
+      "cameroon-gce-a-level-points",
+      "gce-o-level-accounting"
+    ]
+  },
+  {
+    "parent": "cameroon-gce-o-level",
+    "slug": "gce-additional-mathematics-formulas",
+    "title": "GCE O Level Additional Mathematics formulas",
+    "description": "Revise quadratic roots, coordinate geometry and trigonometry with worked examples and checks for common Additional Mathematics errors.",
+    "fr": false,
+    "intro": "Make three boxes on a sheet of paper. In each box write the condition for using a formula, the formula itself and one short example. Cover the formula and use the condition as your recall prompt.",
+    "sections": [
+      [
+        "Quadratic roots",
+        "For ax² + bx + c = 0 with a ≠ 0, x = (−b ± √(b² − 4ac))/(2a). For 2x² − 5x + 2 = 0, the discriminant is 25 − 16 = 9. The roots are (5 ± 3)/4, giving 2 and 1/2. Check their product against c/a."
+      ],
+      [
+        "Gradient and midpoint",
+        "For distinct x-coordinates, gradient is (y₂ − y₁)/(x₂ − x₁). For (2, 3) and (6, 11), the gradient is 8/4 = 2. Average the coordinates separately for the midpoint (4, 7). A vertical line has no finite gradient."
+      ],
+      [
+        "Choosing a triangle formula",
+        "Use c² = a² + b² − 2ab cos C when two sides and their included angle are known. For sides 5 and 7 with angle 60°, c² = 25 + 49 − 35 = 39. Check the answer lies between 2 and 12 before rounding."
+      ]
+    ],
+    "related": [
+      "gce-o-level-additional-mathematics",
+      "gce-o-level-mathematics"
+    ]
+  },
+  {
+    "parent": "cameroon-gce-a-level",
+    "slug": "cameroon-gce-a-level-points",
+    "title": "How to calculate GCE A Level points in Cameroon",
+    "description": "Use a configurable points calculator and a worked example to check an A Level total against a programme’s published weighting rules.",
+    "fr": false,
+    "intro": "First find the current admission notice for the programme you want. Copy the grade weights, any required subjects and the maximum number of results counted. The tool below adds the values you enter. It cannot determine admission.",
+    "sections": [
+      [
+        "Work through an example",
+        "Imagine a programme that assigns 5 points to A, 4 to B and 3 to C. For A, B, B and C, counting all four gives 5 + 4 + 4 + 3 = 16. If only the best three count, remove C to obtain 13. These are example rules."
+      ],
+      [
+        "Check the subject conditions",
+        "If the example programme also requires Mathematics, circle that result first. A best-three rule may require a particular subject to be included. Rebuild the list according to the notice before adding any points."
+      ],
+      [
+        "Audit your total",
+        "Keep a short record of the subject, grade and point value on each line. Leave unused rows empty. Ask another person to total the values independently and check the original notice if you disagree."
+      ]
+    ],
+    "related": [
+      "gce-a-level-mathematics",
+      "gce-a-level-economics"
+    ]
+  },
+  {
+    "parent": "cameroon-gce-a-level",
+    "slug": "cameroon-gce-physics-practical",
+    "title": "Cameroon GCE Physics practical revision",
+    "description": "Practise a pendulum results table, a squared-period graph, the gradient calculation and a sensible comment on uncertainty.",
+    "fr": false,
+    "intro": "Use these sample observations for a graph exercise. They are invented practice readings. A pendulum of length 0.40 m takes 12.7 s for ten cycles. At 0.80 m the time is 18.0 s. How could a graph give an estimate of g?",
+    "sections": [
+      [
+        "Prepare the table",
+        "Use columns for length in metres, time for ten cycles in seconds, period T in seconds and T² in seconds squared. The periods are 1.27 s and 1.80 s. The squared periods are approximately 1.61 and 3.24 s²."
+      ],
+      [
+        "Estimate a gradient",
+        "Plot T² vertically against length horizontally. With these two points the gradient is (3.24 − 1.61)/(0.80 − 0.40) ≈ 4.08 s²/m. For a simple pendulum at small amplitude, T² = 4π²L/g. Hence g ≈ 4π²/4.08 ≈ 9.7 m/s²."
+      ],
+      [
+        "Explain a limitation",
+        "Two points cannot show whether the trend stays linear. With more readings, use a best-fit line and a large gradient triangle. Timing multiple cycles reduces the relative effect of reaction time. An incorrect length reference can still bias every measurement."
+      ]
+    ],
+    "related": [
+      "gce-a-level-physics",
+      "gce-a-level-pure-mathematics-with-mechanics"
+    ]
+  },
+  {
+    "parent": "cameroon-gce-a-level",
+    "slug": "upper-sixth-gce-revision-plan",
+    "title": "Upper Sixth revision plan for Cameroon GCE A Level",
+    "description": "Turn two weeks of A Level preparation into timed practice, written corrections and a second attempt without memorising the answer key.",
+    "fr": false,
+    "intro": "Choose three subjects and one weak skill in each. For example, choose setting integration limits, interpreting an economic graph and recognising which force acts along a slope.",
+    "sections": [
+      [
+        "Days 1 to 4",
+        "Use the first three days for one 35-minute task per subject. Save the original attempt and mark the first line where you needed help. On day four, explain each correction aloud without opening the solution."
+      ],
+      [
+        "Days 5 to 10",
+        "Mix two subjects each day. Spend ten minutes choosing the method, 25 minutes writing a response and ten minutes checking. On the next day, begin by redoing a question from the other subject with different figures."
+      ],
+      [
+        "Days 11 to 14",
+        "Complete a timed set, mark it the next day, then use the final two days for short retrieval exercises. Compare both accuracy and completion time. If speed improved while accuracy fell, shorten the set and restore a separate checking period."
+      ]
+    ],
+    "related": [
+      "gce-a-level-mathematics",
+      "gce-a-level-physics",
+      "gce-a-level-economics"
+    ]
+  },
+  {
+    "parent": "bepc-cameroun",
+    "slug": "comment-reussir-bepc-cameroun",
+    "title": "Comment préparer le BEPC au Cameroun",
+    "description": "Une méthode de révision sur sept jours pour la troisième, avec un exemple de correction en maths et un exercice de français.",
+    "fr": true,
+    "intro": "Commence par deux copies déjà corrigées. Cache les réponses puis refais une question de calcul et une question de rédaction. Sur une feuille, note la première étape que tu ne peux pas justifier.",
+    "sections": [
+      [
+        "Jours 1 et 2",
+        "En maths, distingue une erreur de lecture, une erreur de formule et une erreur de calcul. Si tu confonds le diamètre et le rayon, dessine un cercle de diamètre 10 cm et écris son rayon avant de calculer son aire, soit 25π cm²."
+      ],
+      [
+        "Jours 3 à 5",
+        "En français, résume un paragraphe en une phrase puis relève deux expressions qui justifient ton résumé. Le lendemain, relis uniquement ta phrase et vérifie si elle contient une idée absente du texte. Reprends ensuite le calcul du cercle avec un autre diamètre."
+      ],
+      [
+        "Jours 6 et 7",
+        "Réserve trente minutes à une série de questions sans correction visible. Le lendemain, réécris les réponses qui ont posé problème. Une réponse est prête pour la prochaine série si tu peux expliquer ta méthode sans réciter le corrigé."
+      ]
+    ],
+    "related": [
+      "bepc-mathematiques",
+      "bepc-francais"
+    ]
+  },
+  {
+    "parent": "probatoire-cameroun",
+    "slug": "probatoire-d-cameroun-revision",
+    "title": "Probatoire D au Cameroun · plan de révision",
+    "description": "Organise trois séances de maths, physique et SVT en première D. Entraîne-toi à lire un graphique et à justifier chaque calcul.",
+    "fr": true,
+    "intro": "Prends une feuille divisée en trois colonnes. La première contient les données, la deuxième la relation choisie et la troisième une phrase d’interprétation. Garde cette structure pour les trois séances.",
+    "sections": [
+      [
+        "Mathématiques",
+        "Étudie la fonction f(x) = −x² + 8x sur [0, 8]. En écrivant 16 − (x − 4)², on lit un maximum de 16 pour x = 4. Trace ensuite les points d’abscisses 0, 4 et 8 pour vérifier la forme."
+      ],
+      [
+        "Physique",
+        "Sur un graphique de tension en fonction de l’intensité, repère deux points alignés avec l’origine. Pour 2 V à 0,1 A et 6 V à 0,3 A, la pente vaut 4/0,2 = 20 Ω. Donne l’unité de la pente."
+      ],
+      [
+        "SVT",
+        "Compare deux séries d’observations en indiquant ce qui varie et ce qui reste constant. Si un caractère apparaît chez 18 individus sur 60, sa fréquence observée est de 30 %. Explique pourquoi un autre échantillon peut donner une valeur différente."
+      ]
+    ],
+    "related": [
+      "probatoire-mathematiques",
+      "probatoire-physique",
+      "probatoire-svt"
+    ]
+  },
+  {
+    "parent": "baccalaureat-cameroun",
+    "slug": "bac-d-cameroun-exercices-corriges",
+    "title": "Bac D Cameroun · exercices corrigés de Terminale D",
+    "description": "Trois exercices courts de Terminale D avec correction sur le logarithme, les probabilités et la lecture de données biologiques.",
+    "fr": true,
+    "intro": "Cache la suite de chaque section après avoir copié la consigne. Accorde-toi cinq minutes par question. Termine chaque correction par une phrase qui explique la validité de la réponse.",
+    "sections": [
+      [
+        "Logarithme",
+        "Résous ln(x − 1) = ln 4. Le domaine impose x > 1. Le logarithme est strictement croissant sur les réels positifs, donc x − 1 = 4 et x = 5. La solution appartient au domaine."
+      ],
+      [
+        "Probabilités",
+        "Dans un lot de cinq objets dont deux sont marqués, on tire deux objets sans remise. La probabilité de tirer les deux objets marqués vaut (2/5) × (1/4) = 1/10. Le second dénominateur tient compte du premier retrait."
+      ],
+      [
+        "Données biologiques",
+        "Une population observée passe de 80 à 100 individus. L’augmentation absolue vaut 20 individus, soit 20/80 = 25 %. La variation seule ne révèle pas sa cause. Il faudrait aussi étudier les entrées, les sorties et les conditions d’observation."
+      ]
+    ],
+    "related": [
+      "baccalaureat-mathematiques",
+      "baccalaureat-svt",
+      "bac-d-maths-logarithme-neperien"
+    ]
+  },
+  {
+    "parent": "baccalaureat-cameroun",
+    "slug": "bac-c-cameroun-maths-physique",
+    "title": "Bac C Cameroun · réviser les maths et la physique",
+    "description": "Travaille les vecteurs, la dérivation et la cinématique avec un même problème de Terminale C en trois étapes.",
+    "fr": true,
+    "intro": "Un mobile a pour coordonnées x(t) = 3t et y(t) = t², en mètres, avec t en secondes. L’objectif est de distinguer position, vitesse et accélération à partir du même mouvement.",
+    "sections": [
+      [
+        "Lire la position",
+        "À t = 2 s, les coordonnées valent (6, 4). La distance à l’origine est √(6² + 4²) = √52 m. Cette distance ne mesure pas la longueur parcourue sur la trajectoire courbe."
+      ],
+      [
+        "Calculer la vitesse",
+        "Dérive séparément les deux coordonnées. Le vecteur vitesse vaut (3, 2t). À deux secondes, ses composantes sont 3 et 4 m/s. Sa norme vaut 5 m/s. Vérifie que tu as bien utilisé les dérivées pour ce calcul."
+      ],
+      [
+        "Interpréter l’accélération",
+        "Une nouvelle dérivation donne (0, 2) en m/s². La composante horizontale de la vitesse reste constante tandis que la composante verticale augmente de 2 m/s chaque seconde. Refais le calcul à t = 3 s et vérifie que la norme de la vitesse devient √45 m/s."
+      ]
+    ],
+    "related": [
+      "baccalaureat-physique",
+      "baccalaureat-mathematiques"
+    ]
+  }
+]
