@@ -17,7 +17,7 @@ Deno.serve(async (request) => {
     const interval: BillingInterval = body.interval === "yearly" ? "yearly" : "monthly";
     const amount = PREMIUM_PRICES_XAF[interval];
     const externalId = createExternalPaymentId(interval);
-    const origin = Deno.env.get("APP_PUBLIC_URL") ?? "https://studyspark.cm";
+    const origin = Deno.env.get("APP_PUBLIC_URL") ?? "https://studysparkedu.com";
     const supabase = serviceSupabase();
 
     const { data: subscription, error: subscriptionError } = await supabase
