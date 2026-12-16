@@ -12,6 +12,10 @@ export const Route = createFileRoute("/control-panel-9k3x/logs")({
 
 function Logs() {
   const { logs, protectedEvents, loading, error, reload } = useAdminData();
+  const [eventQuery, setEventQuery] = useState("");
+  const events = protectedEvents.filter((e) =>
+    JSON.stringify(e).toLowerCase().includes(eventQuery.trim().toLowerCase()),
+  );
   const [q, setQ] = useState("");
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -58,7 +62,7 @@ function Logs() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="overflow-x-auto rounded-xl border border-border bg-card">
         <table className="w-full text-sm">
           <thead className="bg-secondary/40 text-left text-xs text-muted-foreground">
             <tr>
@@ -92,7 +96,7 @@ function Logs() {
             {!loading && filtered.length === 0 && (
               <tr>
                 <td colSpan={5} className="px-4 py-10 text-center text-sm text-muted-foreground">
-                  No audit entries yet.
+                  {q.trim() ? "No audit entries match this filter." : "No audit entries yet."}
                 </td>
               </tr>
             )}
@@ -100,9 +104,15 @@ function Logs() {
         </table>
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card">
+      <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-card">
         <div className="border-b border-border p-4">
           <h2 className="text-sm font-medium">Protected paper events</h2>
+          <Input
+            aria-label="Filter protected events"
+            placeholder="Filter protected events"
+            value={eventQuery}
+            onChange={(e) => setEventQuery(e.target.value)}
+          />
           <p className="mt-1 text-xs text-muted-foreground">
             Traceable learner view, copy-block, print-block, and tab-hidden events.
           </p>
@@ -118,7 +128,7 @@ function Logs() {
             </tr>
           </thead>
           <tbody>
-            {protectedEvents.map((event) => (
+            {events.map((event) => (
               <tr key={event.id} className="border-t border-border hover:bg-secondary/20">
                 <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
                   {new Date(event.createdAt).toLocaleString()}
@@ -137,10 +147,12 @@ function Logs() {
                 </td>
               </tr>
             ))}
-            {!loading && protectedEvents.length === 0 && (
+            {!loading && events.length === 0 && (
               <tr>
                 <td colSpan={5} className="px-4 py-10 text-center text-sm text-muted-foreground">
-                  No protected paper events yet.
+                  {eventQuery.trim()
+                    ? "No events match this filter."
+                    : "No protected paper events yet."}
                 </td>
               </tr>
             )}

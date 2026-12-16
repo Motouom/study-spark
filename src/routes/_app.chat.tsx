@@ -1,3 +1,5 @@
+import { useSupabaseUser } from "@/hooks/use-supabase-user";
+import { useI18n } from "@/lib/i18n";
 import { quickReply } from "@/lib/quick-chat";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bot, Loader2, Send, Sparkles, UserRound } from "lucide-react";
@@ -23,17 +25,17 @@ type ChatMessage = {
   source?: "ai" | "fallback";
 };
 
-const CHAT_HISTORY_KEY = "studyspark.study-chat.history.v1";
+const keyFor = (id: string) => "studyspark.study-chat.history.v2." + id;
 const CHAT_HISTORY_LIMIT = 10;
 
 function limitChatHistory(messages: ChatMessage[]) {
   return messages.slice(-CHAT_HISTORY_LIMIT);
 }
 
-function loadChatHistory() {
+function loadChatHistory(userId: string) {
   if (typeof window === "undefined") return [];
   try {
-    const stored = window.localStorage.getItem(CHAT_HISTORY_KEY);
+    const stored = window.localStorage.getItem(keyFor(userId));
     if (!stored) return [];
     const parsed = JSON.parse(stored) as ChatMessage[];
     if (!Array.isArray(parsed)) return [];
@@ -99,27 +101,34 @@ function StudyChatMarkdown({ children }: { children: string }) {
           ),
         }}
       >
-        {normalizeLegacyLatex(children)}
+        {normalizeLegacyLatex(children.replace(/<br\s*\/?>/gi, " · "))}
       </ReactMarkdown>
     </div>
   );
 }
 
-async function authHeaders() {
+async function authHeaders(userId: string) {
   if (!supabase) throw new Error("Supabase is not configured.");
   const { data } = await supabase.auth.getSession();
+  if (data.session?.user.id !== userId) throw new Error("Session changed");
   return {
     "Content-Type": "application/json",
     Authorization: `Bearer ${data.session?.access_token ?? ""}`,
   };
 }
 
-async function askStudyChat(message: string, history: ChatMessage[]) {
+async function askStudyChat(
+  message: string,
+  history: ChatMessage[],
+  userId: string,
+  signal: AbortSignal,
+) {
   const reply = quickReply(message);
   if (reply) return { answer: reply, source: "fallback" as const, note: undefined };
   const response = await fetch("/api/ai/chat", {
     method: "POST",
-    headers: await authHeaders(),
+    headers: await authHeaders(userId),
+    signal,
     body: JSON.stringify({
       message,
       history: history
@@ -143,7 +152,18 @@ async function askStudyChat(message: string, history: ChatMessage[]) {
 }
 
 function StudyChatPage() {
-  const [messages, setMessages] = useState<ChatMessage[]>(() => loadChatHistory());
+  const { user, loaded } = useSupabaseUser();
+  if (!loaded || !user) return null;
+  return <UserChat key={user.id} userId={user.id} />;
+}
+function UserChat({ userId }: { userId: string }) {
+  const { locale } = useI18n();
+  const fr = locale === "fr";
+  const request = useRef<AbortController | null>(null);
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => () => request.current?.abort(), []);
+
+  const [messages, setMessages] = useState<ChatMessage[]>(() => loadChatHistory(userId));
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -152,8 +172,19 @@ function StudyChatPage() {
   const canSend = (input.trim().length >= 3 || Boolean(quickReply(input))) && !pending;
 
   useEffect(() => {
-    window.localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(limitChatHistory(messages)));
-  }, [messages]);
+    try {
+      if (messages.length)
+        window.localStorage.setItem(keyFor(userId), JSON.stringify(limitChatHistory(messages)));
+      else window.localStorage.removeItem(keyFor(userId));
+    } catch {
+      /* Memory-only chat when browser storage is disabled. */
+    }
+  }, [messages, userId]);
+  useEffect(() => {
+    if (!pending) return;
+    const t = setInterval(() => setSeconds((n) => n + 1), 1000);
+    return () => clearInterval(t);
+  }, [pending]);
 
   async function sendMessage(value = input) {
     const question = value.trim();
@@ -169,9 +200,14 @@ function StudyChatPage() {
     setInput("");
     setError(null);
     setPending(true);
+    setSeconds(0);
+    const controller = new AbortController();
+    request.current = controller;
+    const timer = window.setTimeout(() => controller.abort("timeout"), 35000);
 
     try {
-      const result = await askStudyChat(question, messages);
+      const result = await askStudyChat(question, messages, userId, controller.signal);
+      if (controller.signal.aborted) throw new Error();
       setMessages((current) =>
         limitChatHistory([
           ...current,
@@ -183,25 +219,19 @@ function StudyChatPage() {
           },
         ]),
       );
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : "Study chat could not answer right now. Please try again.";
-      setError(message);
-      setMessages((current) =>
-        limitChatHistory([
-          ...current,
-          {
-            id: crypto.randomUUID(),
-            role: "assistant",
-            source: "fallback",
-            content:
-              "I could not answer that from the AI service right now. Try again in a moment, or ask with the subject, topic, and question number so I can help more directly.",
-          },
-        ]),
+    } catch {
+      setMessages(messages);
+      setInput(question);
+      setError(
+        controller.signal.aborted && controller.signal.reason !== "timeout"
+          ? null
+          : fr
+            ? "Réponse indisponible. Réessaie."
+            : "No response. Please try again.",
       );
     } finally {
+      window.clearTimeout(timer);
+      request.current = null;
       setPending(false);
       window.setTimeout(() => inputRef.current?.focus(), 0);
     }
@@ -209,7 +239,18 @@ function StudyChatPage() {
 
   return (
     <>
-      <PageHeader title="Study chat" />
+      <PageHeader title={fr ? "Chat d’étude" : "Study chat"}>
+        <Button
+          variant="outline"
+          disabled={pending || !messages.length}
+          onClick={() => {
+            if (window.confirm(fr ? "Effacer cette conversation ?" : "Clear this chat?"))
+              setMessages([]);
+          }}
+        >
+          {fr ? "Effacer" : "Clear chat"}
+        </Button>
+      </PageHeader>
 
       <div className="mx-auto flex min-h-[calc(100dvh-9rem)] w-full max-w-5xl flex-col px-4 py-4 sm:px-6 md:px-10">
         <section className="flex min-h-0 flex-1 flex-col rounded-lg border border-border bg-card">
@@ -241,7 +282,13 @@ function StudyChatPage() {
                     {assistant && message.source && (
                       <div className="mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground">
                         <Sparkles className="h-3 w-3" />
-                        {message.source === "ai" ? "AI answer" : "StudySpark answer"}
+                        {message.source === "ai"
+                          ? fr
+                            ? "Réponse IA"
+                            : "AI answer"
+                          : fr
+                            ? "Réponse StudySpark"
+                            : "StudySpark answer"}
                       </div>
                     )}
                   </div>
@@ -258,7 +305,12 @@ function StudyChatPage() {
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary">
                   <Loader2 className="h-4 w-4 animate-spin" />
                 </div>
-                StudySpark is thinking...
+                <span role="status">
+                  {fr ? "Réponse en cours" : "Thinking"} · {seconds}s
+                </span>
+                <Button variant="outline" onClick={() => request.current?.abort()}>
+                  {fr ? "Arrêter" : "Stop"}
+                </Button>
               </div>
             )}
           </div>
@@ -287,7 +339,10 @@ function StudyChatPage() {
                     void sendMessage();
                   }
                 }}
-                placeholder="Ask about a topic, formula, failed question, or revision plan..."
+                disabled={pending}
+                placeholder={
+                  fr ? "Pose ta question…" : "Ask about a topic, formula or revision plan…"
+                }
                 className="max-h-40 min-h-20 resize-none"
               />
               <Button type="submit" disabled={!canSend} className="h-10 shrink-0">
@@ -296,7 +351,7 @@ function StudyChatPage() {
                 ) : (
                   <Send className="h-4 w-4" />
                 )}
-                Send
+                {fr ? "Envoyer" : "Send"}
               </Button>
             </div>
           </form>

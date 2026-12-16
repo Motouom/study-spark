@@ -20,10 +20,8 @@ export async function signInWithGoogle() {
     provider: "google",
     options: {
       redirectTo: `${window.location.origin}/auth/callback`,
-      queryParams: {
-        access_type: "offline",
-        prompt: "consent",
-      },
+      // Google manages consent. Only identity scopes are needed for sign-in.
+      queryParams: { prompt: "select_account" },
     },
   });
 

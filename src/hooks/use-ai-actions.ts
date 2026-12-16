@@ -24,6 +24,7 @@ async function postAi<T>(url: string, body?: Record<string, unknown>) {
   if (!supabase) throw new Error("Supabase is not configured.");
   const response = await fetch(url, {
     method: "POST",
+    signal: AbortSignal.timeout(30000),
     headers: await authHeaders(),
     body: JSON.stringify(body ?? {}),
   });
@@ -71,11 +72,11 @@ export function useAiActions() {
   );
 
   const generateLearningPath = useCallback(
-    () =>
+    (enrich = false) =>
       run("learning-path", () => {
         track({ name: "ai_action_used", props: { action: "learning_path" } });
         return postAi<{ days: AiLearningPathDay[]; source: AiSource; message?: string }>(
-          "/api/ai/learning-path",
+          enrich ? "/api/ai/learning-path" : "/api/ai/learning-path?mode=plan",
         );
       }),
     [run],

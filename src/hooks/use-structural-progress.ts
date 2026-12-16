@@ -1,3 +1,4 @@
+import { countStructuralQuestions } from "@/lib/question-index";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { useSupabaseUser } from "@/hooks/use-supabase-user";
@@ -102,17 +103,7 @@ export function summarizeStructuralProgress(
   };
 }
 
-export function countStructuralQuestions(markdown: string | null | undefined) {
-  if (!markdown) return 0;
-  const found = new Set<number>();
-  for (const match of markdown.matchAll(
-    /(?:^|\n)\s*(?:#{1,6}\s*)?(?:[*_]{1,3})?Q(?:uestion)?\.?\s*(\d+)/gi,
-  )) {
-    found.add(Number(match[1]));
-  }
-  return found.size;
-}
-
+export { countStructuralQuestions };
 export function calculateStructuralMastery(
   progress: StructuralQuestionProgress[],
   documents: StructuralProgressDocument[],

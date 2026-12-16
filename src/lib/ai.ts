@@ -79,6 +79,7 @@ export function logAiFailure(event: string, error: unknown, context: Record<stri
 }
 
 export async function generateAiText(input: {
+  deadline?: number;
   system: string;
   prompt: string;
   maxTokens?: number;

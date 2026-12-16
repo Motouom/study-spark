@@ -48,7 +48,7 @@ function SignIn() {
       searchParams.get("error_description") ?? hashParams.get("error_description");
 
     if (errorDescription) {
-      setNotice(decodeURIComponent(errorDescription.replace(/\+/g, " ")));
+      setNotice(errorDescription);
     }
   }, []);
 

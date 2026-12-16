@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
 import { Bell, CheckCheck, CreditCard, Flame, Library, TrendingUp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -94,7 +94,22 @@ function NotificationsPage() {
                       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h2 className="break-words text-sm font-medium">{item.title}</h2>
+                            <h2 className="break-words text-sm font-medium">
+                              <Link
+                                className="hover:underline"
+                                to={
+                                  item.kind === "content"
+                                    ? "/course/" + item.id.slice(8)
+                                    : item.kind === "streak"
+                                      ? "/streak"
+                                      : item.kind === "progress"
+                                        ? "/learning-path"
+                                        : "/settings"
+                                }
+                              >
+                                {item.title}
+                              </Link>
+                            </h2>
                             {!item.read && (
                               <Badge variant="secondary">{t("notifications.new")}</Badge>
                             )}

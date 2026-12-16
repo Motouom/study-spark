@@ -1,3 +1,4 @@
+import { isPremiumActive } from "@/lib/premium";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -301,11 +302,21 @@ function PricingPage() {
                 </span>
                 <span className="text-background/60">/{t("pricing.month")}</span>
               </div>
-              <p className="mt-2 text-sm text-background/60">
+              <p className="mt-2 text-base font-semibold text-background">
                 {yearly
                   ? `${t("pricing.billedYearly")} · ${formatFcfa(yearlyPrice)}`
                   : t("pricing.billedMonthly")}
               </p>
+              {isPremiumActive(profile) && (
+                <p className="mt-3 text-sm">
+                  {locale === "fr"
+                    ? "Ton abonnement Premium est actif"
+                    : "Your Premium plan is active"}{" "}
+                  {profile?.premiumUntil
+                    ? new Date(profile.premiumUntil).toLocaleDateString(locale)
+                    : ""}
+                </p>
+              )}
               <Button
                 className="mt-6 w-full bg-background text-foreground hover:bg-background/90"
                 disabled={checkoutLoading || checkingPayment}
@@ -319,7 +330,7 @@ function PricingPage() {
                 {t("pricing.payWithFapshi")}
               </Button>
               <p className="mt-3 text-xs leading-relaxed text-background/70">
-                Secure FCFA checkout via{" "}
+                {locale === "fr" ? "Paiement en FCFA via " : "Secure FCFA checkout via "}
                 <a
                   href="https://www.fapshi.com"
                   target="_blank"

@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
 import {
@@ -122,6 +123,7 @@ function ScoreBreakdown({ row }: { row: LeaderboardRow }) {
 function LeaderboardPage() {
   const { profile, user, loaded: profileLoaded } = useStudyProfile();
   const { currentStreak } = useUnifiedStreak();
+  const fr = useI18n().locale === "fr";
   const [rows, setRows] = useState<LeaderboardRow[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -183,7 +185,7 @@ function LeaderboardPage() {
   if (supabaseConfigured() && !profileLoaded) {
     return (
       <>
-        <PageHeader title="Leaderboard" />
+        <PageHeader title={fr ? "Classement" : "Leaderboard"} />
         <div className="px-4 py-10 text-center text-sm text-muted-foreground md:px-10">
           Loading your profile...
         </div>
@@ -194,7 +196,7 @@ function LeaderboardPage() {
   if (supabaseConfigured() && profileLoaded && !user) {
     return (
       <>
-        <PageHeader title="Leaderboard" />
+        <PageHeader title={fr ? "Classement" : "Leaderboard"} />
         <div className="px-4 py-10 text-center md:px-10">
           <Trophy className="mx-auto h-10 w-10 text-muted-foreground" />
           <p className="mt-4 text-base font-medium">Sign in to see the leaderboard</p>
@@ -212,10 +214,10 @@ function LeaderboardPage() {
   return (
     <>
       <PageHeader
-        title="Leaderboard"
+        title={fr ? "Classement" : "Leaderboard"}
         description={
           profile
-            ? `Top 50 ${levelLabel(profile.level, profile.classLevel)} learners ranked by questions passed, topics understood, and questions started.`
+            ? `Top 50 ${levelLabel(profile.level, profile.classLevel)} learners ranked by question outcomes and topic understanding.`
             : "Complete your profile to join the right study cohort."
         }
       />
@@ -239,9 +241,9 @@ function LeaderboardPage() {
                   Top 50 {profile ? levelLabel(profile.level, profile.classLevel) : "students"}
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Score = completed papers (×10) + papers started (×3) + useful checkpoints (×2) +
-                  study days (×5). Repeated actions on the same paper are capped to keep rankings
-                  fair.
+                  {fr
+                    ? "Questions réussies ×3 · Thèmes compris ×5 · Questions échouées ×1 · Thèmes à revoir ×2"
+                    : "Passed questions ×3 · Understood topics ×5 · Failed questions ×1 · Topics for review ×2"}
                 </p>
               </div>
               <Button

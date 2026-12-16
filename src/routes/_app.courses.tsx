@@ -1,3 +1,4 @@
+import { usePaperStudyOverview } from "@/hooks/use-paper-study-progress";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
 import { Badge } from "@/components/ui/badge";
@@ -43,7 +44,8 @@ export const Route = createFileRoute("/_app/courses")({
 });
 
 function CoursesPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const reading = usePaperStudyOverview();
   const { profile } = useStudyProfile();
   const { documents, loaded, error } = useStudyContent(profile);
   const { progress } = useStructuralProgress();
@@ -89,15 +91,16 @@ function CoursesPage() {
             ...new Set(
               [...course.markdownContent.matchAll(/^## (.+)$/gm)].map((match) => match[1].trim()),
             ),
-          ].filter((heading) => !/^how to use this course$/i.test(heading));
+          ].filter(
+            (heading) => !/^(how to use this course|practice questions?|answers?)$/i.test(heading),
+          );
           const words = course.markdownContent.split(/\s+/).length;
           const readingMinutes = Math.max(15, Math.round(words / 200));
           const courseProgress = progress.filter((item) => item.documentId === course.id);
           const passed = courseProgress.filter((item) => item.status === "passed").length;
-          const totalTime = courseProgress.reduce(
-            (sum, item) => sum + (item.durationSeconds ?? 0),
-            0,
-          );
+          const totalTime = reading.sessions
+            .filter((x) => x.documentId === course.id)
+            .reduce((sum, item) => sum + (item.durationSeconds ?? 0), 0);
           const bestDepth = bestDepthByDoc.get(course.id) ?? 0;
           return [
             course.id,
@@ -112,7 +115,7 @@ function CoursesPage() {
           ];
         }),
       ),
-    [bestDepthByDoc, courses, progress],
+    [bestDepthByDoc, courses, progress, reading.sessions],
   );
 
   const inProgress = useMemo(
@@ -167,29 +170,20 @@ function CoursesPage() {
   const needle = q.trim().toLowerCase();
   const searchActive = needle.length > 0;
   const filteredTopics = useMemo(() => {
-    const subjectTopicSeen = new Set();
-
-    return topics
-      .filter((topic) => {
-        if (!searchActive && subject && topic.course.subject !== subject) return false;
-        if (!needle) return true;
-        return [
-          topic.title,
-          topic.course.title,
-          topic.course.subject,
-          topic.course.language,
-          ...topic.course.series,
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(needle);
-      })
-      .filter((topic) => {
-        const s = topic.course.subject;
-        if (subjectTopicSeen.has(s)) return false;
-        subjectTopicSeen.add(s);
-        return subjectTopicSeen.size <= 2;
-      });
+    return topics.filter((topic) => {
+      if (!searchActive && subject && topic.course.subject !== subject) return false;
+      if (!needle) return true;
+      return [
+        topic.title,
+        topic.course.title,
+        topic.course.subject,
+        topic.course.language,
+        ...topic.course.series,
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(needle);
+    });
   }, [topics, searchActive, subject, needle]);
 
   const clearSearch = () => setQ("");
@@ -229,8 +223,9 @@ function CoursesPage() {
                       {inProgress.course.title}
                     </h2>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {inProgress.stats.bestDepth}% read · {inProgress.stats.lessons} lessons ·{" "}
-                      {formatDuration(inProgress.stats.totalTime)} studied
+                      {inProgress.stats.bestDepth}% {locale === "fr" ? "compris" : "understood"} ·{" "}
+                      {inProgress.stats.lessons} {locale === "fr" ? "leçons" : "lessons"} ·{" "}
+                      {formatDuration(inProgress.stats.totalTime)}
                     </p>
                     <div className="mt-3 h-1.5 max-w-sm overflow-hidden rounded-full bg-secondary">
                       <div
@@ -277,7 +272,7 @@ function CoursesPage() {
                           <BookOpen className="h-5 w-5" />
                         </div>
                         <Badge variant="secondary" className="shrink-0 whitespace-nowrap">
-                          {item.subjectMastery}% mastery
+                          {item.subjectMastery}% {locale === "fr" ? "maîtrise" : "mastery"}
                         </Badge>
                       </div>
                       <h3 className="mt-4 break-words text-base font-medium leading-snug">
@@ -285,8 +280,8 @@ function CoursesPage() {
                       </h3>
                       <p className="mt-2 text-xs text-muted-foreground">
                         {t("courses.topics").replace("{count}", String(item.topics))} ·{" "}
-                        {item.courses} course
-                        {item.courses === 1 ? "" : "s"}
+                        {item.courses}{" "}
+                        {locale === "fr" ? "cours" : item.courses === 1 ? "course" : "courses"}
                       </p>
                       {item.bestDepth > 0 && (
                         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-secondary">
@@ -462,7 +457,7 @@ function TopicCard({ topic }: { topic: CourseTopic }) {
           className="shrink-0 whitespace-nowrap"
         >
           {topic.stats.bestDepth > 0
-            ? `${topic.stats.bestDepth}% ${t("common.read")}`
+            ? `${topic.stats.bestDepth}% ${t("document.topicUnderstanding")}`
             : topic.course.accessStatus === "free_preview"
               ? t("common.free")
               : t("common.topic")}
@@ -506,7 +501,7 @@ function EmptyFiltered({ label, onClear }: { label: string; onClear: () => void 
 function unitsOf(course: { markdownContent: string }) {
   return [
     ...new Set([...course.markdownContent.matchAll(/^## (.+)$/gm)].map((match) => match[1].trim())),
-  ].filter((heading) => !/^how to use this course$/i.test(heading));
+  ].filter((heading) => !/^(how to use this course|practice questions?|answers?)$/i.test(heading));
 }
 
 function classLevelText(classLevels: string[]) {

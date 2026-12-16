@@ -218,14 +218,26 @@ function AdminLayout({ role, email }: { role: string | null; email: string }) {
       {/* Main */}
       <main className="flex-1 overflow-x-hidden">
         <header className="flex h-14 items-center gap-3 border-b border-border bg-background px-6">
-          <div className="relative flex-1 max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-            <Input placeholder="Search users, papers, subjects..." className="h-9 pl-9 text-sm" />
-          </div>
-          <Button variant="ghost" size="icon" aria-label="Notifications" className="relative">
-            <Bell className="h-4 w-4" />
-            <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-accent" />
-          </Button>
+          <label className="flex flex-1 min-w-0 items-center gap-2">
+            <span className="sr-only">Admin section</span>
+            <select
+              className="md:hidden min-w-0 w-full border rounded-md bg-card p-2"
+              value={location.pathname.replace(/\/$/, "")}
+              onChange={(e) => void navigate({ to: e.target.value })}
+            >
+              {NAV.map((item) => (
+                <option key={item.to} value={item.to}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+            <span className="hidden md:block font-semibold">
+              {NAV.find((n) => n.to === location.pathname)?.label ?? "Administration"}
+            </span>
+          </label>
+          <Link to="/notifications" aria-label="Notifications" className="p-2">
+            <Bell className="w-4 h-4" />
+          </Link>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button className="flex items-center gap-2 rounded-md border border-border px-2 py-1.5 text-sm hover:bg-secondary">

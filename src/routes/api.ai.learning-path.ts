@@ -56,7 +56,9 @@ function validateAiLearningPath(days: LearningPathDay[], fixedDays: LearningPath
     GENERIC_AI_PLAN_PATTERN.test(`${day.title} ${day.paper} ${day.target} ${day.focus}`),
   );
   if (genericMatches.length > 0) {
-    throw new Error("AI returned a generic dashboard/product plan instead of a learner study plan.");
+    throw new Error(
+      "AI returned a generic dashboard/product plan instead of a learner study plan.",
+    );
   }
 
   days.forEach((day, index) => {
@@ -408,13 +410,17 @@ export const Route = createFileRoute("/api/ai/learning-path")({
               if (entry.failedQuestions.length > 0) {
                 return `Redo failed questions Q${entry.failedQuestions
                   .slice(0, 6)
-                  .join(", Q")} in the assigned paper, then mark each one Passed or Failed after checking your method.`;
+                  .join(
+                    ", Q",
+                  )} in the assigned paper, then mark each one Passed or Failed after checking your method.`;
               }
               if (entry.slowQuestions.length > 0) {
                 return `Retry slow questions Q${entry.slowQuestions
                   .map((s) => s.questionNumber)
                   .slice(0, 5)
-                  .join(", Q")} under timed conditions, then compare your working with the key formula or method.`;
+                  .join(
+                    ", Q",
+                  )} under timed conditions, then compare your working with the key formula or method.`;
               }
               if (entry.reviewCount > 0) {
                 return `Reopen the ${entry.reviewCount} checkpoint${entry.reviewCount > 1 ? "s" : ""} you marked Need review and rewrite the missing steps before moving on.`;
@@ -512,6 +518,8 @@ export const Route = createFileRoute("/api/ai/learning-path")({
           }
 
           const deterministicDays = buildDeterministicDays();
+          if (new URL(request.url).searchParams.get("mode") === "plan")
+            return Response.json({ days: deterministicDays, source: "fallback" });
 
           const fallback = fallbackLearningPath({
             weakestSubjects,
@@ -535,25 +543,24 @@ export const Route = createFileRoute("/api/ai/learning-path")({
             let days = null as ReturnType<typeof parseAiLearningPath> | null;
             let lastAiError: unknown = null;
 
-            for (let attempt = 1; attempt <= 2; attempt++) {
+            for (let attempt = 1; attempt <= 1; attempt++) {
               try {
                 console.log(
                   `[AI LearningPath] user=${user.id} — invoking generateAiText for enrichment attempt ${attempt}...`,
                 );
                 const planText = await generateAiText({
-                  system:
-                    [
-                      "You are StudySpark's Cameroon exam revision planner.",
-                      "Rewrite only the title, target, and focus text for the fixed 7-day plan.",
-                      "Never create product-management, dashboard, UI, software, or analytics topics.",
-                      "Every item must be about studying the assigned Cameroon exam paper/topic.",
-                      "Keep each paper value exactly identical to fixedDays[index].paper.",
-                      "Use only real StudySpark actions: open the assigned paper/course/cheatsheet, redo Passed/Failed questions, mark Need review, mark Understood, use review marks, and revisit the learning path.",
-                      "Do not mention official solutions, flashcards, exam mode, notifications, teacher review, or features not provided in the input.",
-                      "Write specific target and focus text of 14 to 28 words each, not generic one-line labels.",
-                      'Return only valid JSON shaped as {"days":[...]}.',
-                      "Do not add prose, markdown fences, comments, safety classifications, or explanations.",
-                    ].join(" "),
+                  system: [
+                    "You are StudySpark's Cameroon exam revision planner.",
+                    "Rewrite only the title, target, and focus text for the fixed 7-day plan.",
+                    "Never create product-management, dashboard, UI, software, or analytics topics.",
+                    "Every item must be about studying the assigned Cameroon exam paper/topic.",
+                    "Keep each paper value exactly identical to fixedDays[index].paper.",
+                    "Use only real StudySpark actions: open the assigned paper/course/cheatsheet, redo Passed/Failed questions, mark Need review, mark Understood, use review marks, and revisit the learning path.",
+                    "Do not mention official solutions, flashcards, exam mode, notifications, teacher review, or features not provided in the input.",
+                    "Write specific target and focus text of 14 to 28 words each, not generic one-line labels.",
+                    'Return only valid JSON shaped as {"days":[...]}.',
+                    "Do not add prose, markdown fences, comments, safety classifications, or explanations.",
+                  ].join(" "),
                   prompt: JSON.stringify({
                     fixedDays: deterministicDays.map((d) => ({
                       day: d.day,
@@ -580,6 +587,7 @@ export const Route = createFileRoute("/api/ai/learning-path")({
                       'Return compact JSON only: {"days":[{"day":1,"title":"...","paper":"EXACT_PAPER_NAME","target":"...","focus":"..."}]}. The paper fields must match the fixedDays paper values exactly. Titles should be concrete. Targets and focuses must be 14-28 words each, practical, learner-facing, and limited to real StudySpark actions such as redoing failed questions, marking Need review, marking Understood, timed practice, or completing the assigned paper.',
                   }),
                   maxTokens: 1400,
+                  deadline: Date.now() + 12000,
                 });
                 console.log(`[AI LearningPath] user=${user.id} — generateAiText succeeded.`);
                 days = parseAiLearningPath(planText).map((day, index) => {

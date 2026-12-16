@@ -39,7 +39,7 @@ export default function CommandMenu({
   const { t } = useI18n();
   const { profile } = useStudyProfile();
   const content = useStudyContent(open ? profile : null, { includeContent: false });
-  const searchTopics = content.topics;
+  const searchTopics = content.documents.filter((d) => !d.isLocked);
   const go = (path: string) => {
     setOpen(false);
     // Small timeout so dialog close animation doesn't fight navigation
@@ -63,20 +63,13 @@ export default function CommandMenu({
           <CommandItem onSelect={() => go("/pricing")}>
             <Sparkles className="mr-2 h-4 w-4" /> {t("app.upgradeToPremium")}
           </CommandItem>
-          <CommandItem onSelect={() => go("/learning-path")}>
-            <Brain className="mr-2 h-4 w-4" /> {t("common.learningPath")}
-          </CommandItem>
+
           {isPremiumActive(profile) && (
             <CommandItem onSelect={() => go("/streak")}>
               <Flame className="mr-2 h-4 w-4" /> {t("app.streak")}
             </CommandItem>
           )}
-          <CommandItem onSelect={() => go("/courses")}>
-            <PlayCircle className="mr-2 h-4 w-4" /> {t("common.courses")}
-          </CommandItem>
-          <CommandItem onSelect={() => go("/cheatsheets")}>
-            <BookMarked className="mr-2 h-4 w-4" /> {t("common.cheatsheets")}
-          </CommandItem>
+
           <CommandItem onSelect={() => go("/search")}>
             <Search className="mr-2 h-4 w-4" /> {t("common.advancedSearch")}
           </CommandItem>
@@ -91,11 +84,11 @@ export default function CommandMenu({
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading={t("commandMenu.topics")}>
-          {searchTopics.slice(0, 8).map((topic) => (
+          {searchTopics.map((topic) => (
             <CommandItem
               key={topic.id}
-              onSelect={() => go("/library")}
-              value={`${topic.title} ${topic.subject}`}
+              onSelect={() => go("/course/" + topic.id)}
+              value={`${topic.title} ${topic.subject} ${topic.id}`}
             >
               <Library className="mr-2 h-4 w-4" />
               <span className="flex-1">{topic.title}</span>

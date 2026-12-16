@@ -1,5 +1,5 @@
 import { useTheme, type Theme } from "@/hooks/use-theme";
-import { Switch } from "@/components/ui/switch";
+import { useI18n } from "@/lib/i18n";
 import { Moon, Sun } from "lucide-react";
 
 const options: { value: Theme; label: string }[] = [
@@ -17,6 +17,7 @@ interface ThemeToggleProps {
 }
 
 export function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
+  const { locale } = useI18n();
   const { theme, setTheme, resolvedTheme } = useTheme();
 
   if (variant === "select") {
@@ -55,14 +56,14 @@ export function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
     <button
       role="switch"
       aria-checked={isDark}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={locale === "fr" ? "Mode sombre" : "Dark mode"}
       onClick={handleToggle}
       className="flex w-full items-center justify-between rounded-lg border border-border bg-card px-4 py-3 transition-colors hover:bg-secondary/60"
     >
       <span className="text-sm font-medium text-foreground">
-        {isDark ? "Dark Mode" : "Light Mode"}
+        {locale === "fr" ? (isDark ? "Sombre" : "Clair") : isDark ? "Dark" : "Light"}
       </span>
-      <Switch checked={isDark} onCheckedChange={handleToggle} aria-hidden="true" tabIndex={-1} />
+      {isDark ? <Moon aria-hidden size={16} /> : <Sun aria-hidden size={16} />}
     </button>
   );
 }

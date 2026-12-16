@@ -2,14 +2,16 @@ import { useEffect, useState } from "react";
 import { adminDocuments } from "@/lib/admin-documents";
 import { useSupabaseUser } from "./use-supabase-user";
 import type { CourseDocument } from "./use-study-content";
-import { normalizeRole } from "@/lib/roles";
+import { useRoles } from "./use-roles";
 
 // Admin results are scoped to this session and never stored in the learner cache.
 // The database independently checks admin access for every call.
 export function useAdminPapers(documentId?: string) {
-  const { user, loaded } = useSupabaseUser();
-  const role = normalizeRole(user?.app_metadata?.role);
-  const enabled = role === "platform_admin" || role === "content_admin";
+  const { user, loaded: ready } = useSupabaseUser();
+  const { roles, loaded: resolved } = useRoles();
+  const loaded = ready && resolved;
+  const enabled =
+    loaded && roles.some((role) => role === "platform_admin" || role === "content_admin");
   const key = enabled ? JSON.stringify([user?.id, documentId]) : "";
   const [state, setState] = useState<{
     key: string;
