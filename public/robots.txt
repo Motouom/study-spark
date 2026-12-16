@@ -22,4 +22,4 @@ Disallow: /streak
 Disallow: /support
 Disallow: /signin
 
-Sitemap: https://studyspark.cm/sitemap.xml
+Sitemap: https://studysparkedu.com/sitemap.xml
