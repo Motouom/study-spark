@@ -103,7 +103,8 @@ Canonical production deployment:
 
 ```text
 Vercel project: study-spark
-Production URL: https://study-spark-237.vercel.app
+Production URL: https://studysparkedu.com
+Vercel fallback URL: https://study-spark-237.vercel.app
 Git repository: Motouom/study-spark
 Production branch: main
 ```
@@ -141,7 +142,7 @@ Premium payments are handled through Fapshi:
 The production webhook URL should be:
 
 ```text
-https://study-spark-237.vercel.app/api/payments/fapshi/webhook
+https://studysparkedu.com/api/payments/fapshi/webhook
 ```
 
 ## SEO And Public Visibility
@@ -153,7 +154,7 @@ The public landing page and pricing page define route metadata for titles, descr
 - `site.webmanifest`
 - `favicon.ico`
 
-Canonical production URLs currently use `https://study-spark-237.vercel.app`. Keep `robots.txt`, `sitemap.xml`, `APP_PUBLIC_URL`, Supabase Auth URLs, Google OAuth, and Fapshi webhook settings aligned with that production origin unless a future custom domain replaces it.
+Canonical production URLs currently use `https://studysparkedu.com`. Keep `robots.txt`, `sitemap.xml`, `APP_PUBLIC_URL`, Supabase Auth URLs, Google OAuth, and Fapshi webhook settings aligned with that production origin during the domain cutover.
 
 ## Security Notes
 
