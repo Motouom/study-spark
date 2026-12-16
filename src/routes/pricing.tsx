@@ -6,7 +6,13 @@ import { Logo } from "@/components/Logo";
 import { Check, Sparkles, X, ArrowLeft, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useStudyProfile } from "@/hooks/use-study-profile";
-import { supabase } from "@/lib/supabase";
+import {
+  checkoutNotice,
+  openCheckout,
+  paymentRequest,
+  readCheckout,
+  rememberCheckout,
+} from "@/lib/payment-client";
 import { alternateLinks, canonicalUrl, jsonLdScript, OG_IMAGE_URL, pricingSchema } from "@/lib/seo";
 import { useI18n, useSyncLocaleFromProfile, type TranslationKey } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
@@ -94,126 +100,76 @@ function PricingPage() {
     track({ name: "premium_view" });
   }, []);
 
+  const [retry, setRetry] = useState(0);
+  const [canCheck, setCanCheck] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
   useEffect(() => {
-    if (!userId || !supabase) return;
+    if (!userId) return;
     const params = new URLSearchParams(window.location.search);
-    const hasReturnFlag = params.has("payment_return");
-    const transactionId = sessionStorage.getItem("studyspark.checkout.transactionId") ?? undefined;
-
-    // Only verify when returning from checkout: either the explicit return
-    // flag or a stored in-flight transaction id (Fapshi may drop the query
-    // param on redirect, leaving the learner on the pricing page).
-    if (!hasReturnFlag && !transactionId) return;
-
-    if (hasReturnFlag) {
-      // Strip the return flag so refreshes/back-navigation don't re-trigger
-      // verification, and remember which transaction to verify.
-      params.delete("payment_return");
-      const query = params.toString();
-      window.history.replaceState(
-        null,
-        "",
-        `${window.location.pathname}${query ? `?${query}` : ""}`,
-      );
+    const ref = readCheckout(userId, params);
+    if (!ref) {
+      if (params.has("payment_return")) setPaymentMessage(t("pricing.paymentCheckFailed"));
+      return;
     }
-
+    rememberCheckout(userId, ref);
+    const controller = new AbortController();
+    const signal = controller.signal;
+    let timer: number | undefined;
     setCheckingPayment(true);
-    const client = supabase;
-
-    const verifyOnce = async () => {
-      const { data } = await client.auth.getSession();
-      return fetch("/api/payments/fapshi/verify", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${data.session?.access_token ?? ""}`,
-        },
-        body: JSON.stringify(transactionId ? { transactionId } : {}),
-      }).then(async (response) => ({
-        ok: response.ok,
-        payload: (await response.json().catch(() => ({}))) as {
-          status?: string;
-          error?: string;
-        },
-      }));
-    };
-
-    // Fapshi may lag behind the redirect: poll a few times before giving up.
-    const poll = async () => {
-      const maxAttempts = 5;
-      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-        try {
-          const { ok, payload } = await verifyOnce();
-          if (ok && payload.status === "successful") {
-            sessionStorage.removeItem("studyspark.checkout.transactionId");
-            track({ name: "payment_success" });
-            setPaymentMessage(t("pricing.paymentConfirmed"));
-            window.setTimeout(() => window.location.assign("/dashboard"), 1200);
-            return;
-          }
-          if (
-            ok &&
-            (payload.status === "pending" || payload.status === "created") &&
-            attempt < maxAttempts
-          ) {
-            await new Promise((resolve) => window.setTimeout(resolve, 4000));
-            continue;
-          }
-          const isPending = payload.status === "pending" || payload.status === "created";
-          if (isPending) {
-            track({ name: "payment_pending" });
-          } else {
-            track({ name: "payment_failure", props: { reason: payload.status ?? "unconfirmed" } });
-            sessionStorage.removeItem("studyspark.checkout.transactionId");
-          }
-          setPaymentMessage(
-            isPending ? t("pricing.paymentPending") : t("pricing.paymentNotConfirmed"),
-          );
+    setCanCheck(false);
+    async function poll(id: string, order: NonNullable<typeof ref>, attempt: number) {
+      try {
+        const { ok, http, payload } = await paymentRequest(id, "verify", order, signal);
+        if (signal.aborted) return;
+        if (ok && payload.status === "successful") {
+          rememberCheckout(id, null);
+          setConfirmed(true);
+          track({ name: "payment_success" });
+          setPaymentMessage(t("pricing.paymentConfirmed"));
+          timer = window.setTimeout(() => window.location.replace("/dashboard"), 1200);
           return;
-        } catch {
-          if (attempt === maxAttempts) {
-            track({ name: "payment_failure", props: { reason: "check_failed" } });
-            setPaymentMessage(t("pricing.paymentCheckFailed"));
-            return;
-          }
-          await new Promise((resolve) => window.setTimeout(resolve, 4000));
         }
+        if (ok && ["expired", "failed"].includes(payload.status)) {
+          rememberCheckout(id, null);
+          window.history.replaceState(window.history.state, "", window.location.pathname);
+          setPaymentMessage(t("pricing.paymentNotConfirmed"));
+          setCheckingPayment(false);
+          return;
+        }
+        if (ok && attempt < 5) {
+          timer = window.setTimeout(() => void poll(id, order, attempt + 1), 4000);
+          return;
+        }
+        if (http === 404) rememberCheckout(id, null);
+        setPaymentMessage(t(ok ? "pricing.paymentPending" : "pricing.paymentCheckFailed"));
+        setCanCheck(http !== 404);
+      } catch {
+        if (signal.aborted) return;
+        setPaymentMessage(t("pricing.paymentCheckFailed"));
+        setCanCheck(true);
       }
+      setCheckingPayment(false);
+    }
+    void poll(userId, ref, 1);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
     };
-
-    void poll().finally(() => setCheckingPayment(false));
-  }, [t, userId]);
+  }, [userId, t, retry]);
 
   async function startCheckout() {
-    if (!user || !supabase) {
+    if (!user) {
       window.location.assign("/signin");
       return;
     }
-
+    if (checkoutLoading || checkingPayment || confirmed || isPremiumActive(profile)) return;
     setCheckoutLoading(true);
     setPaymentMessage(null);
-    track({ name: "checkout_started", props: { interval: yearly ? "yearly" : "monthly" } });
-    try {
-      const { data } = await supabase.auth.getSession();
-      const response = await fetch("/api/payments/fapshi/initiate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${data.session?.access_token ?? ""}`,
-        },
-        body: JSON.stringify({ interval: yearly ? "yearly" : "monthly" }),
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok || !payload.checkoutUrl) {
-        throw new Error("payment-start-failed");
-      }
-      sessionStorage.setItem(
-        "studyspark.checkout.transactionId",
-        String(payload.transactionId ?? ""),
-      );
-      window.location.assign(payload.checkoutUrl);
-    } catch {
-      setPaymentMessage(t("pricing.paymentStartFailed"));
+    const interval = yearly ? "yearly" : "monthly";
+    track({ name: "checkout_started", props: { interval } });
+    const code = await openCheckout(user.id, interval).catch(() => "unavailable");
+    if (code !== "redirect") {
+      setPaymentMessage(checkoutNotice(code, locale === "fr"));
       setCheckoutLoading(false);
     }
   }
@@ -319,7 +275,9 @@ function PricingPage() {
               )}
               <Button
                 className="mt-6 w-full bg-background text-foreground hover:bg-background/90"
-                disabled={checkoutLoading || checkingPayment}
+                disabled={
+                  checkoutLoading || checkingPayment || confirmed || isPremiumActive(profile)
+                }
                 onClick={startCheckout}
               >
                 {checkoutLoading ? (
@@ -327,7 +285,13 @@ function PricingPage() {
                 ) : (
                   <Sparkles className="mr-1.5 h-4 w-4" />
                 )}
-                {t("pricing.payWithFapshi")}
+                {checkingPayment
+                  ? locale === "fr"
+                    ? "Vérification…"
+                    : "Checking payment…"
+                  : isPremiumActive(profile) || confirmed
+                    ? "Premium ✓"
+                    : t("pricing.payWithFapshi")}
               </Button>
               <p className="mt-3 text-xs leading-relaxed text-background/70">
                 {locale === "fr" ? "Paiement en FCFA via " : "Secure FCFA checkout via "}
@@ -356,7 +320,15 @@ function PricingPage() {
               </p>
               {paymentMessage ? (
                 <div className="mt-3 rounded-lg bg-background/10 px-3 py-2 text-sm text-background/80">
-                  <p>{paymentMessage}</p>
+                  <p role="status">{paymentMessage}</p>
+                  {canCheck && (
+                    <button className="underline mr-3" onClick={() => setRetry((x) => x + 1)}>
+                      {locale === "fr" ? "Vérifier à nouveau" : "Check again"}
+                    </button>
+                  )}
+                  <Link to="/settings" className="mr-3 underline">
+                    {locale === "fr" ? "Historique" : "Payment history"}
+                  </Link>
                   <a
                     href="/support"
                     className="mt-1.5 inline-block text-xs underline underline-offset-2 opacity-70 hover:opacity-100"

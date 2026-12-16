@@ -137,7 +137,7 @@ StudySpark uses Supabase Auth. Google OAuth is configured in Supabase, not direc
 Premium payments are handled through Fapshi:
 
 - `POST /api/payments/fapshi/initiate` creates a subscription and payment transaction, then returns a checkout URL.
-- `POST /api/payments/fapshi/verify` verifies a returning learner's latest payment.
+- `POST /api/payments/fapshi/verify` verifies one authenticated learner order by transactionId or externalId.
 - `POST /api/payments/fapshi/webhook` accepts Fapshi webhook callbacks and upgrades the learner when payment is successful.
 
 The production webhook URL should be:
@@ -172,3 +172,11 @@ The full architecture reference is in [docs/arc42.md](docs/arc42.md). It covers 
 ## License
 
 This repository is private product code unless a separate license file is added.
+
+### Payment regression tests
+
+Run `npm test` for the simulated HTTP and browser-client tests. All Fapshi calls are intercepted. The integration supports Fapshi hosted checkout. The learner selects an available payment method on Fapshi.
+
+For concurrency tests, run a disposable PostgreSQL cluster bound to 127.0.0.1 with an empty database named studyspark_simulation. Use an admin account on that disposable cluster only. The runner creates test roles, tables and functions. Install pg in an isolated directory, copy scripts/fapshi-race.mjs into that directory, then run the copy from the repository root with PGHOST=127.0.0.1 PGDATABASE=studyspark_simulation and your local PGPORT, PGUSER and PGPASSWORD. Destroy the disposable cluster afterwards. The runner exercises rollback and retries, twelve concurrent checkout requests, twelve concurrent callbacks, and role restrictions.
+
+Apply 20261216190000_atomic_fapshi.sql before deploying the server. Use FAPSHI_ENVIRONMENT=live only in production. Use sandbox with a separate test database for provider testing. Configure the webhook secret on both sides. Never use the production database for sandbox payments. The SQL functions for reservation and settlement require the service role. Unfinished checkout reservations with no link become retryable after two minutes. If a payment is delayed, use Check status in Settings before attempting another checkout. If a payment is disputed, reconcile the provider reference, amount and subscription before taking manual action.
