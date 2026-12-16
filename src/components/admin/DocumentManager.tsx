@@ -182,7 +182,7 @@ export function DocumentManager({ kind }: { kind: CourseContentKind }) {
     archiveCourseDocument,
     deleteCourseDocument,
     resolveContentIssueReport,
-  } = useAdminData();
+  } = useAdminData("documents");
   const [mode, setMode] = useState<"list" | "document">("list");
   const [documentDraft, setDocumentDraft] = useState<CourseDocumentDraft>(
     emptyDocument(config.contentKind),

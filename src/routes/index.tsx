@@ -15,7 +15,7 @@ import {
   Sparkles,
   Lock,
 } from "lucide-react";
-import { useStudyProfile } from "@/hooks/use-study-profile";
+import { useProfileSource } from "@/hooks/use-study-profile";
 import {
   alternateLinks,
   canonicalUrl,
@@ -461,12 +461,12 @@ function Footer() {
 
 function Landing() {
   const navigate = useNavigate();
-  const { user, profile, loaded } = useStudyProfile();
+  const { user, profile, loaded, profileError } = useProfileSource();
 
   useEffect(() => {
     if (!loaded || !user) return;
-    void navigate({ to: profile ? "/dashboard" : "/onboarding", replace: true });
-  }, [loaded, navigate, profile, user]);
+    void navigate({ to: profile || profileError ? "/dashboard" : "/onboarding", replace: true });
+  }, [loaded, navigate, profile, profileError, user]);
 
   // Fire once on mount — not on re-renders or focus return
   useEffect(() => {

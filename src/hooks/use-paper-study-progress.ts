@@ -1,3 +1,4 @@
+import { pendingRead } from "@/lib/pending-read";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { useSupabaseUser } from "@/hooks/use-supabase-user";
@@ -392,6 +393,25 @@ function summarizeReadingProgress(
   };
 }
 
+function queryOverview(client: NonNullable<typeof supabase>) {
+  return Promise.all([
+    client
+      .from("paper_study_sessions")
+      .select(
+        "id, document_id, started_at, ended_at, duration_seconds, max_scroll_percent, completed, updated_at",
+      )
+      .order("updated_at", { ascending: false }),
+    client
+      .from("paper_study_checkpoints")
+      .select("id, document_id, checkpoint_type, note, scroll_percent, created_at")
+      .order("created_at", { ascending: false }),
+    client
+      .from("paper_study_reflections")
+      .select("id, document_id, confidence, difficult_parts, add_to_revision, updated_at")
+      .order("updated_at", { ascending: false }),
+  ]);
+}
+const readOverview = pendingRead<Awaited<ReturnType<typeof queryOverview>>>();
 export function usePaperStudyOverview() {
   const { user, loaded: userLoaded } = useSupabaseUser();
   const { freezeDays } = useStreakFreezeDays();
@@ -415,40 +435,27 @@ export function usePaperStudyOverview() {
     setLoading(true);
     setError(null);
 
-    Promise.all([
-      supabase
-        .from("paper_study_sessions")
-        .select(
-          "id, document_id, started_at, ended_at, duration_seconds, max_scroll_percent, completed, updated_at",
-        )
-        .order("updated_at", { ascending: false }),
-      supabase
-        .from("paper_study_checkpoints")
-        .select("id, document_id, checkpoint_type, note, scroll_percent, created_at")
-        .order("created_at", { ascending: false }),
-      supabase
-        .from("paper_study_reflections")
-        .select("id, document_id, confidence, difficult_parts, add_to_revision, updated_at")
-        .order("updated_at", { ascending: false }),
-    ]).then(([sessionResult, checkpointResult, reflectionResult]) => {
-      if (cancelled) return;
+    readOverview(user.id, () => queryOverview(supabase!)).then(
+      ([sessionResult, checkpointResult, reflectionResult]) => {
+        if (cancelled) return;
 
-      const firstError =
-        sessionResult.error ?? checkpointResult.error ?? reflectionResult.error ?? null;
-      if (firstError) {
-        setError(firstError.message);
-        setSessions([]);
-        setCheckpoints([]);
-        setReflections([]);
+        const firstError =
+          sessionResult.error ?? checkpointResult.error ?? reflectionResult.error ?? null;
+        if (firstError) {
+          setError(firstError.message);
+          setSessions([]);
+          setCheckpoints([]);
+          setReflections([]);
+          setLoading(false);
+          return;
+        }
+
+        setSessions(((sessionResult.data ?? []) as SessionRow[]).map(sessionFromRow));
+        setCheckpoints(((checkpointResult.data ?? []) as CheckpointRow[]).map(checkpointFromRow));
+        setReflections(((reflectionResult.data ?? []) as ReflectionRow[]).map(reflectionFromRow));
         setLoading(false);
-        return;
-      }
-
-      setSessions(((sessionResult.data ?? []) as SessionRow[]).map(sessionFromRow));
-      setCheckpoints(((checkpointResult.data ?? []) as CheckpointRow[]).map(checkpointFromRow));
-      setReflections(((reflectionResult.data ?? []) as ReflectionRow[]).map(reflectionFromRow));
-      setLoading(false);
-    });
+      },
+    );
 
     return () => {
       cancelled = true;

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { useSupabaseUser } from "@/hooks/use-supabase-user";
-import { markSubscriptionRefreshed, shouldRefreshSubscription } from "@/hooks/use-study-profile";
+import { refreshSubscription } from "@/hooks/use-study-profile";
 
 export type SubscriptionSummary = {
   plan: "free" | "premium";
@@ -45,12 +45,8 @@ export function useSubscription() {
     let active = true;
     void (async () => {
       try {
-        // Share the same 5-minute throttle as the profile hook so the RPC
-        // runs once per session window, not once per mounting hook.
-        if (shouldRefreshSubscription()) {
-          await client.rpc("refresh_my_subscription_status");
-          markSubscriptionRefreshed();
-        }
+        await refreshSubscription(user.id);
+        if (!active) return;
         const { data, error } = await client.rpc("list_my_subscription").maybeSingle();
 
         if (!active) return;

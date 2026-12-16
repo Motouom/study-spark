@@ -1,3 +1,4 @@
+import { pendingRead } from "@/lib/pending-read";
 import { countStructuralQuestions } from "@/lib/question-index";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
@@ -171,6 +172,7 @@ export function calculateStructuralMastery(
 // instead of once per mounting component.
 type ProgressCache = { userId: string; rows: StructuralQuestionProgress[] };
 
+const readProgress = pendingRead<{ data: unknown[] | null; error: { message: string } | null }>();
 let progressCache: ProgressCache | null = null;
 
 export function useStructuralProgress(documentId?: string | null) {
@@ -215,7 +217,7 @@ export function useStructuralProgress(documentId?: string | null) {
 
     let cancelled = false;
 
-    query.then(({ data, error }) => {
+    readProgress(JSON.stringify([user.id, documentId]), () => query).then(({ data, error }) => {
       if (cancelled) return;
 
       if (error) {

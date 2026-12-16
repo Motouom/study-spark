@@ -11,7 +11,7 @@ export const Route = createFileRoute("/control-panel-9k3x/logs")({
 });
 
 function Logs() {
-  const { logs, protectedEvents, loading, error, reload } = useAdminData();
+  const { logs, protectedEvents, loading, error, reload } = useAdminData("logs");
   const [eventQuery, setEventQuery] = useState("");
   const events = protectedEvents.filter((e) =>
     JSON.stringify(e).toLowerCase().includes(eventQuery.trim().toLowerCase()),

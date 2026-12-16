@@ -25,9 +25,9 @@ export const Route = createFileRoute("/_app/cheatsheets")({
 });
 
 function CheatsheetsPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { profile } = useStudyProfile();
-  const { documents } = useStudyContent(profile, { includeContent: false });
+  const { documents, loading, error } = useStudyContent(profile, { kind: "cheatsheet" });
   const topicProgress = useTopicUnderstandingOverview();
   const [subject, setSubject] = useState<string | null>(null);
   const [q, setQ] = useState("");
@@ -90,7 +90,16 @@ function CheatsheetsPage() {
     <>
       <PageHeader title={t("cheatsheets.title")} description={t("cheatsheets.description")} />
       <div className="px-4 py-6 md:px-10 md:py-8">
-        {cheatsheets.length === 0 ? (
+        {loading ? (
+          <p role="status">{locale === "fr" ? "Chargement des fiches…" : "Loading cheatsheets…"}</p>
+        ) : error ? (
+          <p role="alert">
+            {locale === "fr" ? "Impossible de charger les fiches." : "Could not load cheatsheets."}{" "}
+            <button className="underline" onClick={() => window.location.reload()}>
+              {locale === "fr" ? "Réessayer" : "Retry"}
+            </button>
+          </p>
+        ) : cheatsheets.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border bg-card p-12 text-center">
             <BookMarked className="mx-auto h-10 w-10 text-muted-foreground" />
             <h2 className="mt-4 text-base font-medium">{t("cheatsheets.emptyTitle")}</h2>
@@ -108,7 +117,12 @@ function CheatsheetsPage() {
             />
 
             {searchActive ? (
-              <CheatsheetResults sheets={filteredSheets} query={q} onClear={clearSearch} />
+              <CheatsheetResults
+                progressByDoc={progressByDoc}
+                sheets={filteredSheets}
+                query={q}
+                onClear={clearSearch}
+              />
             ) : !subject ? (
               <section className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -219,11 +233,13 @@ function SearchBox({
 }
 
 function CheatsheetResults({
+  progressByDoc,
   sheets,
   query,
   onClear,
 }: {
   sheets: CourseDocument[];
+  progressByDoc: Map<string, number>;
   query: string;
   onClear: () => void;
 }) {
@@ -244,7 +260,11 @@ function CheatsheetResults({
       </div>
       <div className="grid gap-3 md:grid-cols-2">
         {sheets.map((sheet) => (
-          <CheatsheetCard key={sheet.id} sheet={sheet} progressPercent={0} />
+          <CheatsheetCard
+            key={sheet.id}
+            sheet={sheet}
+            progressPercent={progressByDoc.get(sheet.id) ?? 0}
+          />
         ))}
       </div>
     </section>

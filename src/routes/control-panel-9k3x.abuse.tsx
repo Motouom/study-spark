@@ -12,7 +12,7 @@ export const Route = createFileRoute("/control-panel-9k3x/abuse")({
 const STATUS_OPTIONS = ["open", "reviewing", "resolved", "rejected", "archived"] as const;
 
 function AbuseAdmin() {
-  const { listAbuseReports, updateAbuseReport } = useAdminData();
+  const { listAbuseReports, updateAbuseReport } = useAdminData("actions");
   const [reports, setReports] = useState<AbuseReport[]>([]);
   const [filter, setFilter] = useState<string>("open");
   const [loading, setLoading] = useState(false);

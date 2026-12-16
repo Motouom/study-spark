@@ -13,7 +13,7 @@ export const Route = createFileRoute("/control-panel-9k3x/users")({
 });
 
 function UsersAdmin() {
-  const { learners, loading, error, reload, setLearnerPlan } = useAdminData();
+  const { learners, loading, error, reload, setLearnerPlan } = useAdminData("learners");
   const [q, setQ] = useState("");
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();

@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Logo } from "@/components/Logo";
 import { Check, Sparkles, X, ArrowLeft, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useStudyProfile } from "@/hooks/use-study-profile";
+import { useProfileSource } from "@/hooks/use-study-profile";
 import {
   checkoutNotice,
   openCheckout,
@@ -84,7 +84,7 @@ function PricingPage() {
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkingPayment, setCheckingPayment] = useState(false);
   const [paymentMessage, setPaymentMessage] = useState<string | null>(null);
-  const { user, profile } = useStudyProfile();
+  const { user, profile } = useProfileSource();
   useSyncLocaleFromProfile(profile?.language);
   const userId = user?.id;
   const returnPath = user && profile ? "/dashboard" : "/";

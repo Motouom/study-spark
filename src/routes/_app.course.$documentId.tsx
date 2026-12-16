@@ -52,7 +52,9 @@ function CourseDocumentPage() {
   const { profile, loaded: profileLoaded } = useStudyProfile();
   const { user } = useSupabaseUser();
   const admin = useAdminPapers(documentId);
-  const learner = useStudyContent(admin.loading || admin.documents.length ? null : profile);
+  const learner = useStudyContent(admin.loading || admin.documents.length ? null : profile, {
+    documentId,
+  });
   const content =
     admin.enabled && (admin.loading || admin.documents.length || admin.error)
       ? { ...learner, ...admin, loaded: !admin.loading }

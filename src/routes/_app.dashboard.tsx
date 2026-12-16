@@ -133,6 +133,17 @@ function Dashboard() {
   const effectiveProfile = savedProfile;
   const content = useStudyContent(savedProfile);
   const availablePapers = content.documents;
+  const { questionTotals, topicTotals } = useMemo(() => {
+    const questionTotals = new Map<string, number>(),
+      topicTotals = new Map<string, number>();
+    for (const doc of availablePapers) {
+      if (doc.contentKind === "paper")
+        questionTotals.set(doc.id, countStructuralQuestions(doc.markdownContent));
+      else if (doc.contentKind === "course" || doc.contentKind === "cheatsheet")
+        topicTotals.set(doc.id, countTrackableTopics(doc.markdownContent));
+    }
+    return { questionTotals, topicTotals };
+  }, [availablePapers]);
   const documentsById = useMemo(
     () => new Map(availablePapers.map((document) => [document.id, document])),
     [availablePapers],
@@ -143,14 +154,14 @@ function Dashboard() {
   const bestPercentByDoc = useMemo(() => {
     const map = new Map<string, number>();
     for (const document of availablePapers) {
-      const totalQuestions = countStructuralQuestions(document.markdownContent);
+      const totalQuestions = questionTotals.get(document.id) ?? 0;
       const passed = structuralProgress.progress.filter(
         (item) => item.documentId === document.id && item.status === "passed",
       ).length;
       map.set(document.id, totalQuestions > 0 ? Math.round((passed / totalQuestions) * 100) : 0);
     }
     return map;
-  }, [availablePapers, structuralProgress.progress]);
+  }, [availablePapers, questionTotals, structuralProgress.progress]);
 
   // "Continue where you left off": the most recently touched unfinished
   // unlocked paper, showing its best depth; otherwise the first unlocked paper.
@@ -201,14 +212,14 @@ function Dashboard() {
       (document) => document.contentKind === "course" || document.contentKind === "cheatsheet",
     );
     const detectedQuestions = questionDocuments.reduce(
-      (sum, document) => sum + countStructuralQuestions(document.markdownContent),
+      (sum, document) => sum + (questionTotals.get(document.id) ?? 0),
       0,
     );
     const markedQuestions = structuralProgress.progress.filter(
       (item) => item.status === "passed" || item.status === "failed",
     ).length;
     const detectedTopics = topicDocuments.reduce(
-      (sum, document) => sum + countTrackableTopics(document.markdownContent),
+      (sum, document) => sum + (topicTotals.get(document.id) ?? 0),
       0,
     );
     const markedTopics = topicProgress.progress.length;
@@ -221,7 +232,14 @@ function Dashboard() {
       marked,
       total,
     };
-  }, [availablePapers, papers, structuralProgress.progress, topicProgress.progress]);
+  }, [
+    availablePapers,
+    papers,
+    questionTotals,
+    topicTotals,
+    structuralProgress.progress,
+    topicProgress.progress,
+  ]);
 
   const subjectBreakdown = useMemo(() => {
     const subjects = new Map<string, { score: number; count: number }>();
@@ -229,7 +247,7 @@ function Dashboard() {
       const subject = document.subject;
       const current = subjects.get(subject) ?? { score: 0, count: 0 };
       if (document.contentKind === "paper") {
-        const totalQuestions = countStructuralQuestions(document.markdownContent);
+        const totalQuestions = questionTotals.get(document.id) ?? 0;
         const documentMarks = structuralProgress.progress.filter(
           (item) => item.documentId === document.id,
         );
@@ -242,7 +260,7 @@ function Dashboard() {
         current.score += Math.round(coverage * 55 + passRate * 45);
         current.count += 1;
       } else if (document.contentKind === "course" || document.contentKind === "cheatsheet") {
-        const totalTopics = countTrackableTopics(document.markdownContent);
+        const totalTopics = topicTotals.get(document.id) ?? 0;
         const documentTopics = topicProgress.progress.filter(
           (item) => item.documentId === document.id,
         );
@@ -263,15 +281,24 @@ function Dashboard() {
       }))
       .filter((item) => item.mastery > 0)
       .sort((a, b) => b.mastery - a.mastery);
-  }, [availablePapers, structuralProgress.progress, topicProgress.progress]);
+  }, [
+    availablePapers,
+    questionTotals,
+    topicTotals,
+    structuralProgress.progress,
+    topicProgress.progress,
+  ]);
 
   const recentMarkedDocuments = useMemo(() => {
     const bestByDoc = new Map<string, { documentId: string; updatedAt: string; status: string }>();
     for (const item of structuralProgress.progress) {
       if (item.status !== "passed" && item.status !== "failed") continue;
+      const timestamp = item.completedAt ?? item.updatedAt;
+      const previous = bestByDoc.get(item.documentId);
+      if (previous && new Date(previous.updatedAt) >= new Date(timestamp)) continue;
       bestByDoc.set(item.documentId, {
         documentId: item.documentId,
-        updatedAt: item.completedAt ?? item.updatedAt,
+        updatedAt: timestamp,
         status: item.status,
       });
     }

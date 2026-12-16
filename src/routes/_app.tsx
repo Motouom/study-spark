@@ -30,7 +30,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import type { StudentProfile } from "@/lib/study-reference-data";
 import { supabaseConfigured } from "@/lib/supabase";
-import { useStudyProfile } from "@/hooks/use-study-profile";
+import { StudyProfileContext, useProfileSource, useStudyProfile } from "@/hooks/use-study-profile";
 import { useLearnerNotifications } from "@/hooks/use-learner-notifications";
 import { useAdminSession } from "@/hooks/use-admin-session";
 import { useUnifiedStreak } from "@/hooks/use-unified-streak";
@@ -194,6 +194,14 @@ function SidebarContent({
 }
 
 function AppLayout() {
+  const value = useProfileSource();
+  return (
+    <StudyProfileContext.Provider value={value}>
+      <LearnerShell key={value.user?.id ?? "anonymous"} />
+    </StudyProfileContext.Provider>
+  );
+}
+function LearnerShell() {
   const { t, locale } = useI18n();
   const { user, loaded, profile: savedProfile, profileError, displayName } = useStudyProfile();
   const profile = savedProfile;
@@ -276,6 +284,17 @@ function AppLayout() {
     );
   }
 
+  if (profileError && !profile)
+    return (
+      <main className="mx-auto max-w-lg p-8">
+        <p>
+          {locale === "fr" ? "Impossible de charger ton profil." : "Your profile could not load."}
+        </p>
+        <Button onClick={() => window.location.reload()}>
+          {locale === "fr" ? "Réessayer" : "Retry"}
+        </Button>
+      </main>
+    );
   // Mobile bottom tab bar (compressed to 5 items)
   const mobileNav = NAV.slice(0, 4);
 

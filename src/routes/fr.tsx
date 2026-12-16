@@ -13,7 +13,7 @@ import {
 import { Logo } from "@/components/Logo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useStudyProfile } from "@/hooks/use-study-profile";
+import { useProfileSource } from "@/hooks/use-study-profile";
 import {
   alternateLinks,
   canonicalUrl,
@@ -58,7 +58,7 @@ function FrenchLanding() {
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const { setLocale } = useI18n();
-  const { user, profile, loaded } = useStudyProfile();
+  const { user, profile, loaded, profileError } = useProfileSource();
 
   useEffect(() => {
     setLocale("fr");
@@ -67,8 +67,8 @@ function FrenchLanding() {
   useEffect(() => {
     if (pathname.replace(/\/$/, "") !== "/fr") return;
     if (!loaded || !user) return;
-    void navigate({ to: profile ? "/dashboard" : "/onboarding", replace: true });
-  }, [loaded, navigate, pathname, profile, user]);
+    void navigate({ to: profile || profileError ? "/dashboard" : "/onboarding", replace: true });
+  }, [loaded, navigate, pathname, profile, profileError, user]);
 
   if (pathname.replace(/\/$/, "") !== "/fr") {
     return <Outlet />;

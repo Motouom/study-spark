@@ -39,7 +39,11 @@ function LibraryPage() {
   const { t } = useI18n();
   const { profile: savedProfile, loaded: profileLoaded } = useStudyProfile();
   const admin = useAdminPapers();
-  const learner = useStudyContent(admin.enabled ? null : savedProfile, { includeContent: false });
+  const learner = useStudyContent(admin.enabled ? null : savedProfile, {
+    includeContent: false,
+    topics: true,
+    kind: "paper",
+  });
   const content = admin.enabled ? { ...learner, ...admin, loaded: !admin.loading } : learner;
   const [language, setLanguage] = useState("all");
   const courseDocuments = content.documents.filter(

@@ -9,7 +9,7 @@ export const Route = createFileRoute("/control-panel-9k3x/")({
 });
 
 function Overview() {
-  const { documents, learners, logs, loading, error, reload } = useAdminData();
+  const { documents, learners, logs, loading, error, reload } = useAdminData("overview");
   const published = documents.filter((item) => item.status === "published").length;
   const archived = documents.filter((item) => item.status === "archived").length;
   const started = learners.reduce((sum, learner) => sum + learner.questionsStarted, 0);

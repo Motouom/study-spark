@@ -1,3 +1,4 @@
+import { pendingRead } from "@/lib/pending-read";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { useSupabaseUser } from "@/hooks/use-supabase-user";
@@ -10,6 +11,7 @@ import {
   type Role,
 } from "@/lib/roles";
 
+const readRoles = pendingRead<{ data: unknown; error: { message: string } | null }>();
 export type RolesState = {
   roles: Role[];
   primaryRole: Role | null;
@@ -55,7 +57,9 @@ export function useRoles(): RolesState {
     let active = true;
     (async () => {
       try {
-        const { data, error: rpcError } = await supabase.rpc("current_user_roles");
+        const { data, error: rpcError } = await readRoles(user.id, () =>
+          supabase!.rpc("current_user_roles"),
+        );
         if (!active) return;
         if (rpcError) {
           console.warn("Could not load roles", rpcError);

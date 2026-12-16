@@ -31,7 +31,17 @@ export function indexQuestions(markdown: string) {
   return { count: numbers.size, markdown: lines.join("\n") };
 }
 export function countStructuralQuestions(markdown?: string | null) {
-  return markdown ? indexQuestions(markdown).count : 0;
+  if (!markdown) return 0;
+  // Count-only screens do not need to rewrite question headings or rebuild Markdown.
+  const numbers = new Set<number>();
+  let sections = 0;
+  for (const line of markdown.split("\n")) {
+    if (end.test(line.trim())) break;
+    const match = line.match(numbered);
+    if (match) numbers.add(Number(match[2]));
+    else if (exercise.test(line)) sections++;
+  }
+  return numbers.size + sections;
 }
 export function normalizeQuestionHeadings(markdown: string) {
   return indexQuestions(markdown).markdown;
