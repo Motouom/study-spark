@@ -1,3 +1,4 @@
+import { pendingRead } from "@/lib/pending-read";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { useSupabaseUser } from "@/hooks/use-supabase-user";
@@ -39,6 +40,7 @@ type FreezeCache = { userId: string; rows: StreakFreezeRow[] };
 
 let freezeCache: FreezeCache | null = null;
 
+const readFreezes = pendingRead<{ data: unknown; error: unknown }>();
 export function useStreakFreezeDays() {
   const { user, loaded: userLoaded } = useSupabaseUser();
   const [freezeDays, setFreezeDays] = useState<Set<string>>(new Set());
@@ -60,7 +62,7 @@ export function useStreakFreezeDays() {
 
     let cancelled = false;
     setLoading(true);
-    supabase.rpc("list_my_streak_freezes").then(({ data, error }) => {
+    readFreezes(user.id, () => supabase!.rpc("list_my_streak_freezes")).then(({ data, error }) => {
       if (cancelled) return;
       if (!error) {
         freezeCache = { userId: user.id, rows: (data ?? []) as StreakFreezeRow[] };

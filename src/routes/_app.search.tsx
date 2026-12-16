@@ -25,23 +25,26 @@ function AdvancedSearchPage() {
   const { documents, loading, error } = staff ? admin : learner;
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(20);
+  const normalize = (v: string) =>
+    v
+      .normalize("NFD")
+      .replace(/\p{Diacritic}/gu, "")
+      .toLowerCase();
+  const indexed = useMemo(
+    () =>
+      documents.map((d) =>
+        normalize(
+          [d.title, d.subject, d.language, ...d.classLevels, ...d.series, d.markdownContent].join(
+            " ",
+          ),
+        ),
+      ),
+    [documents],
+  );
   const results = useMemo(() => {
-    const normalize = (v: string) =>
-      v
-        .normalize("NFD")
-        .replace(/\p{Diacritic}/gu, "")
-        .toLowerCase();
     const term = normalize(query.trim());
-    return !term
-      ? documents
-      : documents.filter((d) =>
-          normalize(
-            [d.title, d.subject, d.language, ...d.classLevels, ...d.series, d.markdownContent].join(
-              " ",
-            ),
-          ).includes(term),
-        );
-  }, [documents, query]);
+    return term ? documents.filter((_, i) => indexed[i].includes(term)) : documents;
+  }, [documents, indexed, query]);
   const Controls = (
     <>
       {admin.enabled && (

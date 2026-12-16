@@ -23,7 +23,7 @@ function AuthCallback() {
       const authErrorDescription = url.searchParams.get("error_description");
 
       if (authErrorDescription) {
-        setError(decodeURIComponent(authErrorDescription.replace(/\+/g, " ")));
+        setError(authErrorDescription);
         return;
       }
 

@@ -324,7 +324,9 @@ async function rpc<T>(name: string, args?: Record<string, unknown>) {
   return data as T;
 }
 
-export function useAdminData() {
+// Pages with their own actions must not bootstrap unrelated staff-only datasets.
+type AdminView = "overview" | "documents" | "learners" | "logs" | "actions";
+export function useAdminData(view: AdminView) {
   const [state, setState] = useState<AdminDataState>(emptyState);
 
   const load = useCallback(async () => {
@@ -335,19 +337,27 @@ export function useAdminData() {
 
     setState((current) => ({ ...current, loading: true, error: null }));
     try {
-      const [topics, documents, learners, logs, issueReports] = await Promise.all([
-        rpc<Record<string, unknown>[]>("admin_list_topics"),
-        adminDocuments(),
-        rpc<Record<string, unknown>[]>("admin_list_learners"),
-        rpc<Record<string, unknown>[]>("admin_list_audit_logs", { limit_count: 100 }),
-        rpc<Record<string, unknown>[]>("admin_list_content_issue_reports"),
+      const [topics, documents, learners, logs, issueReports, protectedEvents] = await Promise.all([
+        view === "documents" ? rpc<Record<string, unknown>[]>("admin_list_topics") : [],
+        view === "documents" || view === "overview" ? adminDocuments() : [],
+        view === "learners" || view === "overview"
+          ? rpc<Record<string, unknown>[]>("admin_list_learners")
+          : [],
+        view === "logs" || view === "overview"
+          ? rpc<Record<string, unknown>[]>("admin_list_audit_logs", { limit_count: 100 })
+          : [],
+        view === "documents"
+          ? rpc<Record<string, unknown>[]>("admin_list_content_issue_reports")
+          : [],
+        view === "logs"
+          ? supabase
+              .from("protected_content_events")
+              .select("id,user_id,document_id,event_type,details,created_at")
+              .order("created_at", { ascending: false })
+              .limit(200)
+          : { error: null, data: [] },
       ]);
-      const protectedEvents = await supabase
-        .from("protected_content_events")
-        .select("id,user_id,document_id,event_type,details,created_at")
-        .order("created_at", { ascending: false })
-        .limit(200);
-
+      if (protectedEvents.error) throw new Error(protectedEvents.error.message);
       setState({
         topics: topics.map(mapTopic),
         documents: documents.map(mapCourseDocument),
@@ -367,11 +377,11 @@ export function useAdminData() {
         error: err instanceof Error ? err.message : "Admin data could not be loaded.",
       }));
     }
-  }, []);
+  }, [view]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (view !== "actions") void load();
+  }, [load, view]);
 
   const saveTopic = useCallback(
     async (topic: TopicDraft) => {

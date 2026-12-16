@@ -13,7 +13,7 @@ import {
   signInWithGoogle,
   signUpWithEmailPassword,
 } from "@/lib/auth";
-import { useStudyProfile } from "@/hooks/use-study-profile";
+import { useProfileSource } from "@/hooks/use-study-profile";
 import { useI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { track } from "@/lib/analytics";
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/signin")({
 function SignIn() {
   const { t, locale } = useI18n();
   const navigate = useNavigate();
-  const { user, profile, loaded } = useStudyProfile();
+  const { user, profile, loaded, profileError } = useProfileSource();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordMode, setPasswordMode] = useState<"signin" | "signup">("signin");
@@ -54,8 +54,8 @@ function SignIn() {
 
   useEffect(() => {
     if (!loaded || !user) return;
-    void navigate({ to: profile ? "/dashboard" : "/onboarding", replace: true });
-  }, [loaded, navigate, profile, user]);
+    void navigate({ to: profile || profileError ? "/dashboard" : "/onboarding", replace: true });
+  }, [loaded, navigate, profile, profileError, user]);
 
   if (loaded && user) {
     return (

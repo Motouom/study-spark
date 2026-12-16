@@ -118,7 +118,7 @@ function AiHealthPanel() {
 }
 
 function Integrations() {
-  const { documents, learners, logs, loading, reload } = useAdminData();
+  const { documents, learners, logs, loading, reload } = useAdminData("overview");
 
   return (
     <div className="p-6 md:p-8">

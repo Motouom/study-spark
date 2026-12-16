@@ -22,7 +22,7 @@ const ROLE_OPTIONS: Role[] = [
 ];
 
 function RolesAdmin() {
-  const { listRoles, listUserRoles, assignRole, removeRole } = useAdminData();
+  const { listRoles, listUserRoles, assignRole, removeRole } = useAdminData("actions");
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [resolved, setResolved] = useState("");
   const [busy, setBusy] = useState(false);

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/control-panel-9k3x/data-export")({
 });
 
 function DataExportAdmin() {
-  const { listDataExportRequests } = useAdminData();
+  const { listDataExportRequests } = useAdminData("actions");
   const [requests, setRequests] = useState<DataExportRequest[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { pendingRead } from "@/lib/pending-read";
+import { createContext, useContext, useCallback, useEffect, useMemo, useState } from "react";
 import type { StudentProfile } from "@/lib/study-reference-data";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { getSupabaseDisplayName, useSupabaseUser } from "@/hooks/use-supabase-user";
@@ -15,26 +16,57 @@ type ProfileChangedDetail = {
 };
 
 export function clearStudySparkLocalData() {
-  for (const key of Object.keys(localStorage)) {
-    if (
-      key.startsWith("studyspark.content.") ||
-      key.startsWith(profileKey("")) ||
-      key === SUBSCRIPTION_REFRESH_KEY
-    ) {
-      localStorage.removeItem(key);
+  try {
+    for (const key of Object.keys(sessionStorage))
+      if (key === SUBSCRIPTION_REFRESH_KEY || key.startsWith(SUBSCRIPTION_REFRESH_KEY + "."))
+        sessionStorage.removeItem(key);
+  } catch {
+    /* Optional storage. */
+  }
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (
+        key.startsWith("studyspark.content.") ||
+        key.startsWith(profileKey("")) ||
+        key === SUBSCRIPTION_REFRESH_KEY
+      ) {
+        localStorage.removeItem(key);
+      }
     }
+  } catch {
+    /* Storage restrictions must not prevent sign-out. */
   }
 }
 
-export function shouldRefreshSubscription() {
-  const lastRefresh = Number(sessionStorage.getItem(SUBSCRIPTION_REFRESH_KEY) ?? "0");
-  return !lastRefresh || Date.now() - lastRefresh > SUBSCRIPTION_REFRESH_INTERVAL_MS;
+const refresh = pendingRead<void>();
+export function refreshSubscription(userId: string) {
+  return refresh(userId, async () => {
+    const key = SUBSCRIPTION_REFRESH_KEY + "." + userId;
+    try {
+      const last = Number(sessionStorage.getItem(key));
+      if (last && Date.now() - last < SUBSCRIPTION_REFRESH_INTERVAL_MS) return;
+    } catch {
+      /* Storage is optional. */
+    }
+    if (!supabase) return;
+    const { error } = await supabase.rpc("refresh_my_subscription_status");
+    if (error) {
+      console.warn("Subscription refresh failed", error.code);
+      return;
+    }
+    try {
+      sessionStorage.setItem(key, String(Date.now()));
+    } catch {
+      /* Retry on the next mount. */
+    }
+  });
 }
-
-export function markSubscriptionRefreshed() {
-  sessionStorage.setItem(SUBSCRIPTION_REFRESH_KEY, String(Date.now()));
+export const StudyProfileContext = createContext<ReturnType<typeof useProfileSource> | null>(null);
+export function useStudyProfile() {
+  const value = useContext(StudyProfileContext);
+  if (!value) throw new Error("StudyProfileContext missing");
+  return value;
 }
-
 function readLocalProfile(userId: string) {
   const saved = localStorage.getItem(profileKey(userId));
   if (!saved) return null;
@@ -57,14 +89,25 @@ function withTimeout<T>(promise: Promise<T>, message: string): Promise<T> {
   });
 }
 
-export function useStudyProfile() {
+export function useProfileSource() {
   const { user, loaded: userLoaded } = useSupabaseUser();
+  const [owner, setOwner] = useState<string | null>(null);
   const [profile, setProfileState] = useState<StudentProfile | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!userLoaded) return;
+    setOwner(user?.id ?? null);
+    setError(null);
+    setProfileState(null);
+    // Remove caches written by older builds, including previously unlocked Markdown.
+    try {
+      for (const key of Object.keys(localStorage))
+        if (key.startsWith("studyspark.content.")) localStorage.removeItem(key);
+    } catch {
+      /* Storage may be unavailable. */
+    }
 
     if (!user) {
       setProfileState(null);
@@ -79,15 +122,8 @@ export function useStudyProfile() {
       let active = true;
 
       void (async () => {
-        if (shouldRefreshSubscription()) {
-          try {
-            await client.rpc("refresh_my_subscription_status");
-            markSubscriptionRefreshed();
-          } catch (rpcError) {
-            console.warn("Could not refresh subscription status", rpcError);
-          }
-        }
-
+        await refreshSubscription(user.id);
+        if (!active) return;
         const { data, error: fetchError } = await client
           .from("student_profiles")
           .select(
@@ -111,16 +147,24 @@ export function useStudyProfile() {
 
         const remoteProfile = data ? profileFromRow(data as unknown as ProfileRow) : null;
 
-        if (remoteProfile) {
-          localStorage.setItem(profileKey(user.id), JSON.stringify(remoteProfile));
-        } else {
-          localStorage.removeItem(profileKey(user.id));
+        try {
+          if (remoteProfile) {
+            localStorage.setItem(profileKey(user.id), JSON.stringify(remoteProfile));
+          } else {
+            localStorage.removeItem(profileKey(user.id));
+          }
+        } catch {
+          /* Keep the remote profile usable even if storage is full. */
         }
-
         setProfileState(remoteProfile);
         setError(null);
         setLoaded(true);
-      })();
+      })().catch(() => {
+        if (active) {
+          setError("Could not load your profile.");
+          setLoaded(true);
+        }
+      });
       return () => {
         active = false;
       };
@@ -182,7 +226,11 @@ export function useStudyProfile() {
         }
       }
 
-      localStorage.setItem(profileKey(user.id), JSON.stringify(nextProfile));
+      try {
+        localStorage.setItem(profileKey(user.id), JSON.stringify(nextProfile));
+      } catch {
+        if (!supabaseConfigured()) throw new Error("Local storage unavailable");
+      }
       setProfileState(nextProfile);
       window.dispatchEvent(
         new CustomEvent<ProfileChangedDetail>(PROFILE_CHANGED_EVENT, {
@@ -198,12 +246,13 @@ export function useStudyProfile() {
     [profile, user],
   );
 
+  const current = owner === (user?.id ?? null);
   return {
     user,
-    loaded: userLoaded && loaded,
-    profile,
-    profileError: error,
+    loaded: current && userLoaded && loaded,
+    profile: current ? profile : null,
+    profileError: current ? error : null,
     saveProfile,
-    displayName,
+    displayName: current ? displayName : null,
   };
 }
