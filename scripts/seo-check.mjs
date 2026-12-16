@@ -63,6 +63,28 @@ if (!live) {
     ]);
   };
 }
+// The fallback ICO embeds the same 192px PNG as the homepage and PWA.
+const iconPath = "/icons/icon-192.png";
+const png = readFileSync("public" + iconPath);
+const ico = readFileSync("public/favicon.ico");
+assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+assert.equal(png.readUInt32BE(16), 192);
+assert.equal(png.readUInt32BE(20), 192);
+assert.equal(ico.subarray(0, 8).toString("hex"), "000001000100c0c0");
+assert.equal(ico.readUInt32LE(14), png.length);
+assert.deepEqual(ico.subarray(ico.readUInt32LE(18)), png);
+if (live) {
+  for (const [path, bytes, mime] of [
+    [iconPath, png, /^image\/png/i],
+    ["/favicon.ico", ico, /^image\/(vnd\.microsoft\.icon|x-icon)/i],
+  ]) {
+    const res = await fetch(canonicalUrl(path), { redirect: "manual" });
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-type") ?? "", mime);
+    assert.doesNotMatch(res.headers.get("x-robots-tag") ?? "", /noindex|noimageindex/i);
+    assert.deepEqual(Buffer.from(await res.arrayBuffer()), bytes);
+  }
+}
 const app = live
   ? null
   : (await import("../.vercel/output/functions/__server.func/index.mjs")).default;
@@ -116,6 +138,11 @@ async function worker() {
       const attr = (s, k) => s?.match(new RegExp(" " + k + '="([^"]*)"', "i"))?.[1];
       const values = (k, v, field) =>
         tags.filter((t) => attr(t, k) === v).map((t) => attr(t, field));
+      if (path === "/" || path === "/fr") {
+        assert.deepEqual(values("rel", "icon", "href"), [iconPath]);
+        assert.deepEqual(values("rel", "icon", "sizes"), ["192x192"]);
+        assert.deepEqual(values("rel", "icon", "type"), ["image/png"]);
+      }
       const robots = values("name", "robots", "content");
       console.log(path, response.status, robots, values("rel", "canonical", "href"));
       if (path.includes("missing")) {
