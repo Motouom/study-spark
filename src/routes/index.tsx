@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/RevisionGuide";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Logo } from "@/components/Logo";
@@ -26,13 +27,14 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       {
-        title: "StudySpark - Cameroon GCE, BEPC, Probatoire, and Baccalaureat revision",
+        title: "Cameroon GCE O Level & A Level Revision | StudySpark",
       },
       {
         name: "description",
         content:
-          "Prepare for Cameroon GCE O Level, A Level, BEPC, Probatoire, and Baccalaureat with protected structural papers, topic courses, cheatsheets, and progress tracking.",
+          "Practise Cameroon GCE O Level and A Level questions by subject. Try free worked examples, revise by topic and track progress from Form 3 to Upper Sixth.",
       },
       {
         property: "og:title",
@@ -42,11 +44,6 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content:
           "Protected GCE, BEPC, Probatoire, and Baccalaureat papers, topic revision, cheatsheets, AI-guided learning paths, and progress tracking for Cameroonian students.",
-      },
-      {
-        name: "keywords",
-        content:
-          "Cameroon GCE, BEPC, Probatoire, Baccalaureat, O-Level, A-Level, Serie C, Serie D, Serie A, Terminale, Premiere, revision Cameroun, sujets Cameroun, examen Cameroun",
       },
       { property: "og:url", content: canonicalUrl("/") },
       { property: "og:image", content: OG_IMAGE_URL },
@@ -150,7 +147,9 @@ function Hero() {
               <span className="h-2.5 w-2.5 rounded-full bg-destructive/40" />
               <span className="h-2.5 w-2.5 rounded-full bg-warning/60" />
               <span className="h-2.5 w-2.5 rounded-full bg-success/60" />
-              <span className="ml-3 text-xs text-muted-foreground">studyspark.cm/dashboard</span>
+              <span className="ml-3 text-xs text-muted-foreground">
+                studysparkedu.com/dashboard
+              </span>
             </div>
             <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
               <PreviewStat icon={<Flame className="h-4 w-4" />} label="Day streak" value="0" />
@@ -495,6 +494,7 @@ function Landing() {
         <Hero />
         <Features />
         <HowItWorks />
+        <GuideLinks fr={false} />
         <Pricing />
         <CTA />
       </main>

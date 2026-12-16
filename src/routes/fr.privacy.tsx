@@ -7,6 +7,7 @@ import { useEffect } from "react";
 export const Route = createFileRoute("/fr/privacy")({
   head: () => ({
     meta: [
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { title: "StudySpark Politique de confidentialité - Cameroun" },
       {
         name: "description",
@@ -21,13 +22,13 @@ export const Route = createFileRoute("/fr/privacy")({
       { property: "og:url", content: canonicalUrl("/fr/privacy") },
       { property: "og:locale", content: "fr_CM" },
       { property: "og:locale:alternate", content: "en_CM" },
-      { property: "og:image", content: "/og-image.png" },
+      { property: "og:image", content: canonicalUrl("/og-image.png") },
       { name: "twitter:title", content: "StudySpark Politique de confidentialité" },
       {
         name: "twitter:description",
         content: "Politique de confidentialité StudySpark pour les élèves du Cameroun.",
       },
-      { name: "twitter:image", content: "/og-image.png" },
+      { name: "twitter:image", content: canonicalUrl("/og-image.png") },
     ],
     links: [
       { rel: "canonical", href: canonicalUrl("/fr/privacy") },

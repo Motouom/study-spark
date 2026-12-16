@@ -44,11 +44,11 @@ that starts the provider flow.
 For production, configure one of these before launch:
 
 1. Preferred: set a Supabase custom domain for the project, such as
-   `https://auth.study-spark.cm` or another verified StudySpark-owned domain, then update the Google
+   `https://auth.studysparkedu.com` or another verified StudySpark-owned domain, then update the Google
    OAuth authorized redirect URI to:
 
    ```text
-   https://auth.study-spark.cm/auth/v1/callback
+   https://auth.studysparkedu.com/auth/v1/callback
    ```
 
    Also update `VITE_SUPABASE_URL` in Vercel to the custom Supabase domain if it is configured as
@@ -56,7 +56,7 @@ For production, configure one of these before launch:
 
 2. If no custom domain is available yet, finish Google OAuth consent branding and verification:
    app name `StudySpark`, app logo, support email, developer contact email, application home page
-   `https://studyspark.cm`, privacy policy URL, and terms URL. Google may still show
+   `https://studysparkedu.com`, privacy policy URL, and terms URL. Google may still show
    the Supabase callback domain until the OAuth app/domain is verified.
 
 Do not try to hide this with client code. The account chooser is served by Google and must be fixed
@@ -68,14 +68,14 @@ In Supabase Dashboard > Authentication > URL Configuration:
 
 - Set the local site URL to `http://127.0.0.1:8082` while developing on the current Vite server.
 - Add `http://127.0.0.1:8082/auth/callback` to redirect URLs.
-- Set the production site URL to `https://studyspark.cm`.
-- Add `https://studyspark.cm/auth/callback` to redirect URLs.
+- Set the production site URL to `https://studysparkedu.com`.
+- Add `https://studysparkedu.com/auth/callback` to redirect URLs, retaining the existing `https://study-spark-237.vercel.app/auth/callback` entry during migration.
 
 Supabase should receive the app callback URL:
 
 ```text
 http://127.0.0.1:8082/auth/callback
-https://studyspark.cm/auth/callback
+https://studysparkedu.com/auth/callback
 ```
 
 ## Important note

@@ -6,6 +6,7 @@ import { alternateLinks, canonicalUrl } from "@/lib/seo";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { title: "StudySpark Privacy Policy - Cameroon GCE and Francophone revision" },
       {
         name: "description",
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/privacy")({
           "StudySpark Privacy Policy for Cameroon students using GCE, BEPC, Probatoire, and Baccalaureat revision platform.",
       },
       { property: "og:url", content: canonicalUrl("/privacy") },
-      { property: "og:image", content: "/og-image.png" },
+      { property: "og:image", content: canonicalUrl("/og-image.png") },
       { property: "og:image:alt", content: "StudySpark Privacy Policy" },
       { name: "twitter:title", content: "StudySpark Privacy Policy" },
       {
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/privacy")({
         content:
           "StudySpark Privacy Policy for Cameroon students using GCE, BEPC, Probatoire, and Baccalaureat revision platform.",
       },
-      { name: "twitter:image", content: "/og-image.png" },
+      { name: "twitter:image", content: canonicalUrl("/og-image.png") },
     ],
     links: [
       { rel: "canonical", href: canonicalUrl("/privacy") },

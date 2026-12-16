@@ -6,6 +6,7 @@ import { alternateLinks, canonicalUrl } from "@/lib/seo";
 export const Route = createFileRoute("/refund")({
   head: () => ({
     meta: [
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { title: "StudySpark Refund & Cancellation Policy - Cameroon GCE and Francophone revision" },
       {
         name: "description",
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/refund")({
           "StudySpark Refund & Cancellation Policy for Premium payments via Fapshi for Cameroon students.",
       },
       { property: "og:url", content: canonicalUrl("/refund") },
-      { property: "og:image", content: "/og-image.png" },
+      { property: "og:image", content: canonicalUrl("/og-image.png") },
       { property: "og:image:alt", content: "StudySpark Refund Policy" },
       { name: "twitter:title", content: "StudySpark Refund & Cancellation Policy" },
       {
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/refund")({
         content:
           "StudySpark Refund & Cancellation Policy for Premium payments via Fapshi for Cameroon students.",
       },
-      { name: "twitter:image", content: "/og-image.png" },
+      { name: "twitter:image", content: canonicalUrl("/og-image.png") },
     ],
     links: [
       { rel: "canonical", href: canonicalUrl("/refund") },

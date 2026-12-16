@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/RevisionGuide";
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import {
@@ -25,32 +26,31 @@ import {
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/fr")({
-  head: () => ({
-    meta: [
-      { title: FRENCH_SEO_TITLE },
-      { name: "description", content: FRENCH_SEO_DESCRIPTION },
-      {
-        name: "keywords",
-        content:
-          "révision Cameroun, sujets BEPC, sujets Probatoire, sujets Baccalauréat, Terminale C, Terminale D, Premiere, mathématiques Cameroun, physique chimie, SVT, philosophie, corrigés Cameroun, préparation examen Cameroun",
-      },
-      { property: "og:title", content: FRENCH_SEO_TITLE },
-      { property: "og:description", content: FRENCH_SEO_DESCRIPTION },
-      { property: "og:url", content: canonicalUrl("/fr") },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: "fr_CM" },
-      { property: "og:locale:alternate", content: "en_CM" },
-      { property: "og:image", content: OG_IMAGE_URL },
-      {
-        property: "og:image:alt",
-        content: "StudySpark pour la révision des examens au Cameroun",
-      },
-      { name: "twitter:title", content: FRENCH_SEO_TITLE },
-      { name: "twitter:description", content: FRENCH_SEO_DESCRIPTION },
-      { name: "twitter:image", content: OG_IMAGE_URL },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/fr") }, ...alternateLinks("/", "/fr")],
-  }),
+  head: ({ matches }) =>
+    matches.at(-1)?.routeId !== "/fr"
+      ? {}
+      : {
+          meta: [
+            { name: "robots", content: "index, follow, max-image-preview:large" },
+            { title: FRENCH_SEO_TITLE },
+            { name: "description", content: FRENCH_SEO_DESCRIPTION },
+            { property: "og:title", content: FRENCH_SEO_TITLE },
+            { property: "og:description", content: FRENCH_SEO_DESCRIPTION },
+            { property: "og:url", content: canonicalUrl("/fr") },
+            { property: "og:type", content: "website" },
+            { property: "og:locale", content: "fr_CM" },
+            { property: "og:locale:alternate", content: "en_CM" },
+            { property: "og:image", content: OG_IMAGE_URL },
+            {
+              property: "og:image:alt",
+              content: "StudySpark pour la révision des examens au Cameroun",
+            },
+            { name: "twitter:title", content: FRENCH_SEO_TITLE },
+            { name: "twitter:description", content: FRENCH_SEO_DESCRIPTION },
+            { name: "twitter:image", content: OG_IMAGE_URL },
+          ],
+          links: [{ rel: "canonical", href: canonicalUrl("/fr") }, ...alternateLinks("/", "/fr")],
+        },
   component: FrenchLanding,
 });
 
@@ -65,12 +65,12 @@ function FrenchLanding() {
   }, [setLocale]);
 
   useEffect(() => {
-    if (pathname !== "/fr") return;
+    if (pathname.replace(/\/$/, "") !== "/fr") return;
     if (!loaded || !user) return;
     void navigate({ to: profile ? "/dashboard" : "/onboarding", replace: true });
   }, [loaded, navigate, pathname, profile, user]);
 
-  if (pathname !== "/fr") {
+  if (pathname.replace(/\/$/, "") !== "/fr") {
     return <Outlet />;
   }
 
@@ -245,6 +245,7 @@ function FrenchLanding() {
           </div>
         </section>
 
+        <GuideLinks fr={true} />
         <section className="border-t border-border bg-surface">
           <div className="mx-auto max-w-4xl px-6 py-24 text-center">
             <h2 className="font-display text-4xl text-foreground md:text-6xl">

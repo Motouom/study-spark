@@ -1,5 +1,15 @@
 {
+  "installCommand": "pnpm install --frozen-lockfile",
   "headers": [
+    {
+      "source": "/:path(api/.*|auth/.*|control-panel-9k3x.*|offline.html|signin|dashboard|library|progress|learning-path|courses|cheatsheets|course/.*|achievements|leaderboard|settings|notifications|onboarding|quiz.*|search|streak|support|chat)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [

@@ -32,6 +32,7 @@ function shouldFire(eventName: string): boolean {
 
 export type AnalyticsEvent =
   // Acquisition funnel
+  | { name: "guide_start"; props: { exam: string } }
   | { name: "landing_view"; props?: { locale?: string } }
   | { name: "signup_start"; props?: { method: "google" | "email" | "password" } }
   | { name: "signup_complete"; props?: { method: "google" | "email" | "password" } }

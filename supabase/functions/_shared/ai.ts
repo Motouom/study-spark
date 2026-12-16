@@ -173,7 +173,7 @@ export async function generateAiText(input: {
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
-      "HTTP-Referer": Deno.env.get("APP_PUBLIC_URL") ?? "https://studyspark.cm",
+      "HTTP-Referer": Deno.env.get("APP_PUBLIC_URL") ?? "https://studysparkedu.com",
       "X-Title": "StudySpark",
     },
     body: JSON.stringify({
