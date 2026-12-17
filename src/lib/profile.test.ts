@@ -28,23 +28,23 @@ describe("normalizeProfile", () => {
     expect(profile.series).toBe("tronc_commun");
   });
 
-  it("preserves provided values", () => {
+  it("preserves subjects and plan", () => {
     const profile = normalizeProfile({
       name: "Amina",
       language: "english",
-      classLevel: "form_4",
+      classLevel: "form_5",
       series: "arts",
       subjects: ["English Language", "History"],
       plan: "premium",
     });
     expect(profile.name).toBe("Amina");
-    expect(profile.classLevel).toBe("form_4");
+    expect(profile.classLevel).toBe("form_5");
     expect(profile.series).toBe("arts");
     expect(profile.subjects).toEqual(["English Language", "History"]);
     expect(profile.plan).toBe("premium");
   });
 
-  it("maps a premium row plan to premium", () => {
+  it("maps a retired O-Level class to Form 5 and preserves premium", () => {
     const profile = profileFromRow({
       name: "Amina",
       language: "english",
@@ -56,13 +56,14 @@ describe("normalizeProfile", () => {
       location_longitude: null,
       location_verified_at: null,
       level: "ordinary",
-      class_level: "form_5",
+      class_level: "form_4",
       series: "science",
       subjects: ["mathematics"],
       plan: "premium",
       premium_until: "2027-01-01T00:00:00Z",
     });
     expect(profile.plan).toBe("premium");
+    expect(profile.classLevel).toBe("form_5");
     expect(profile.premiumUntil).toBe("2027-01-01T00:00:00Z");
   });
 

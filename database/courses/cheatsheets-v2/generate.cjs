@@ -87,7 +87,7 @@ function main() {
   const ordinarySql = buildInserts(
     ordinary,
     "ordinary",
-    ["form_3", "form_4", "form_5"],
+    ["form_5"],
     ["general", "science", "arts", "commercial", "technical"],
   );
   const advancedSql = buildInserts(

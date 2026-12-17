@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Practise Cameroon GCE O Level and A Level questions by subject. Try free worked examples, revise by topic and track progress from Form 3 to Upper Sixth.",
+          "Practise Cameroon GCE O Level and A Level questions by subject. Try free worked examples, revise by topic and track progress from Form 5 to Upper Sixth.",
       },
       {
         property: "og:title",
@@ -120,7 +120,7 @@ function Hero() {
             <span className="italic text-muted-foreground">want to come back.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-            Study O Level and A Level structural papers, Form 3 to Upper Sixth topics, exam
+            Study O Level and A Level structural papers, Form 5 to Upper Sixth topics, exam
             cheatsheets, and guided progress built for Cameroonian learners.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -213,7 +213,7 @@ function Features() {
     {
       icon: <BookOpen className="h-5 w-5" />,
       title: "Class-based access",
-      desc: "Form 3, Form 4, Form 5, Lower Sixth, and Upper Sixth students see subjects and topics that match their class, series, and language.",
+      desc: "Form 5, Lower Sixth, and Upper Sixth students see subjects and topics that match their class, series, and language.",
     },
     {
       icon: <Sparkles className="h-5 w-5" />,

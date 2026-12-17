@@ -460,8 +460,8 @@ export const en = {
   "onboarding.englishInterface": "English interface",
   "onboarding.frenchInterface": "French interface",
   "onboarding.curriculumPath": "Curriculum path",
-  "onboarding.gceHint": "Forms, O-Level, Lower Sixth, Upper Sixth",
-  "onboarding.frHint": "Sixième to Terminale, BEPC, Probatoire, Bac",
+  "onboarding.gceHint": "Form 5, Lower Sixth, Upper Sixth",
+  "onboarding.frHint": "BEPC, Probatoire, BAC",
   "onboarding.locationTitle": "Add your location",
   "onboarding.locationDescription":
     "This places you in the right country, regional, and local leaderboard.",
@@ -970,8 +970,8 @@ export const fr: Partial<Record<TranslationKey, string>> = {
   "onboarding.englishInterface": "Interface en anglais",
   "onboarding.frenchInterface": "Interface en français",
   "onboarding.curriculumPath": "Parcours scolaire",
-  "onboarding.gceHint": "Forms, O-Level, Lower Sixth, Upper Sixth",
-  "onboarding.frHint": "Sixième à Terminale, BEPC, Probatoire, Bac",
+  "onboarding.gceHint": "Form 5, Lower Sixth, Upper Sixth",
+  "onboarding.frHint": "BEPC, Probatoire, BAC",
   "onboarding.locationTitle": "Ajoute ta localisation",
   "onboarding.locationDescription":
     "Cela te place dans le bon classement national, régional et local.",

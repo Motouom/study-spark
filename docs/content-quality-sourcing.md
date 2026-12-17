@@ -173,7 +173,7 @@ Version rules:
 
 English path examples:
 
-- GCE Ordinary Level: Form 3, Form 4, Form 5 preparation; O Level papers.
+- GCE Ordinary Level: Form 5 preparation; O Level papers.
 - GCE Advanced Level: Lower Sixth and Upper Sixth preparation; A Level papers.
 - Series/track labels should match StudySpark profile keys where possible.
 

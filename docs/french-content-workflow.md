@@ -9,7 +9,7 @@ Every French paper, course, textbook chapter, or cheatsheet needs:
 - `language`: `french`
 - `subject`: one of the francophone subject names, for example `Mathématiques`, `Physique-Chimie`, `Français`, or `Histoire-Géographie`
 - `level`: `ordinary` for Collège or `advanced` for Lycée
-- `class_levels`: `sixieme`, `cinquieme`, `quatrieme`, `troisieme`, `seconde`, `premiere`, or `terminale`
+- `class_levels`: `troisieme`, `premiere`, or `terminale`
 - `series`: `tronc_commun` for Collège, or the Lycée filières such as `a4`, `c`, `d`, `e`, `ti`, `acc`, `cg`, `fig`, or `ses`
 - `content_kind`: `paper`, `course`, `textbook`, or `cheatsheet`
 - `status`: `draft`, `review`, `published`, or `archived`

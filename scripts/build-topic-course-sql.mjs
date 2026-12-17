@@ -6,7 +6,7 @@ const subjects = {
   mathematics: {
     subject: "Mathematics",
     level: "ordinary",
-    classLevels: ["form_4", "form_5"],
+    classLevels: ["form_5"],
     series: ["general", "science", "commercial", "technical"],
     archiveTopicId: "course-math-ordinary",
     migrationFile: "066_form5_math_topic_courses.sql",
@@ -67,7 +67,7 @@ const subjects = {
   physics: {
     subject: "Physics",
     level: "ordinary",
-    classLevels: ["form_4", "form_5"],
+    classLevels: ["form_5"],
     series: ["science", "technical"],
     archiveTopicId: "course-phys-ordinary",
     migrationFile: "068_form5_physics_topic_courses.sql",
@@ -122,7 +122,7 @@ const subjects = {
   "english-language": {
     subject: "English Language",
     level: "ordinary",
-    classLevels: ["form_4", "form_5"],
+    classLevels: ["form_5"],
     series: ["general", "science", "arts", "commercial", "technical"],
     archiveTopicId: "course-eng-ordinary",
     migrationFile: "067_form5_english_language_topic_courses.sql",
@@ -185,7 +185,7 @@ const subjects = {
   chemistry: {
     subject: "Chemistry",
     level: "ordinary",
-    classLevels: ["form_4", "form_5"],
+    classLevels: ["form_5"],
     series: ["science", "technical"],
     archiveTopicId: "course-chem-ordinary",
     migrationFile: "069_form5_chemistry_topic_courses.sql",

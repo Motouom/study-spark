@@ -2,7 +2,7 @@
 
 ## How to use this course
 
-This course covers the GCE O-Level English Language syllabus (subject code 0530): comprehension, summary, grammar and usage, and composition. English is a compulsory core subject — every candidate sits it, whether you are in Form 3, Form 4, or Form 5. The GCE examination is built on two papers:
+This course covers the GCE O-Level English Language syllabus (subject code 0530): comprehension, summary, grammar and usage, and composition. English is a compulsory core subject — every candidate sits it. The GCE examination is built on two papers:
 
 - **Paper 1: Objective (MCQ)** — 40 to 50 multiple-choice questions testing grammar, vocabulary, punctuation, and reading comprehension. Each question carries one mark. You have about 1 hour 15 minutes.
 - **Paper 2: Essay and Summary** — structured questions: a comprehension passage with questions, a summary question, a grammar/rewrite section, and two composition questions (you choose one). You have about 2 hours 30 minutes.

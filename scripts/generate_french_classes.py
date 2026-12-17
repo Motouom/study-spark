@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate French content for the missing class levels:
-- Collège: Sixième, Cinquième, Quatrième (ordinary)
-- Lycée: Seconde, Première (advanced)
+- Lycée: Première (advanced)
 Core subjects get 3 MCQ + 4 structural sets at each level.
 """
 
@@ -12,22 +11,14 @@ BASE = Path("/home/victoire-ws/Documents/ChatGPT/productivity - goals/study-spar
 
 # (dir, subject, level_label, class, series, exam, level)
 CLASSES = [
-    # Lycée (advanced) — Seconde & Première (Probatoire)
-    ("mathematiques-seconde", "Mathématiques", "Advanced Level (Lycée)", "Seconde", "C, D, E, TI", "Probatoire", "advanced"),
+    # Lycée (advanced) — Première (Probatoire)
     ("mathematiques-premiere", "Mathématiques", "Advanced Level (Lycée)", "Première", "C, D, E, TI", "Probatoire", "advanced"),
-    ("francais-seconde", "Français", "Advanced Level (Lycée)", "Seconde", "A1, A2, A4, ABI, C, D", "Probatoire", "advanced"),
     ("francais-premiere", "Français", "Advanced Level (Lycée)", "Première", "A1, A2, A4, ABI, C, D", "Probatoire", "advanced"),
-    ("physique-seconde", "Physique", "Advanced Level (Lycée)", "Seconde", "C, D, E, TI", "Probatoire", "advanced"),
     ("physique-premiere", "Physique", "Advanced Level (Lycée)", "Première", "C, D, E, TI", "Probatoire", "advanced"),
-    ("chimie-seconde", "Chimie", "Advanced Level (Lycée)", "Seconde", "C, D, E, TI", "Probatoire", "advanced"),
     ("chimie-premiere", "Chimie", "Advanced Level (Lycée)", "Première", "C, D, E, TI", "Probatoire", "advanced"),
-    ("svt-seconde", "Sciences de la Vie et de la Terre", "Advanced Level (Lycée)", "Seconde", "C, D, TI", "Probatoire", "advanced"),
     ("svt-premiere", "Sciences de la Vie et de la Terre", "Advanced Level (Lycée)", "Première", "C, D, TI", "Probatoire", "advanced"),
-    ("histoire-geographie-seconde", "Histoire-Géographie", "Advanced Level (Lycée)", "Seconde", "A1, A2, A4, ABI, C, D", "Probatoire", "advanced"),
     ("histoire-geographie-premiere", "Histoire-Géographie", "Advanced Level (Lycée)", "Première", "A1, A2, A4, ABI, C, D", "Probatoire", "advanced"),
-    ("informatique-seconde", "Informatique", "Advanced Level (Lycée)", "Seconde", "TI, C, D, E", "Probatoire", "advanced"),
     ("informatique-premiere", "Informatique", "Advanced Level (Lycée)", "Première", "TI, C, D, E", "Probatoire", "advanced"),
-    ("philosophie-seconde", "Philosophie", "Advanced Level (Lycée)", "Seconde", "A1, A2, A4, ABI", "Probatoire", "advanced"),
     ("philosophie-premiere", "Philosophie", "Advanced Level (Lycée)", "Première", "A1, A2, A4, ABI", "Probatoire", "advanced"),
 ]
 
