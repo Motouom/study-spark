@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { Navigate, useHydrated } from "@tanstack/react-router";
+import { hasSavedSession, sessionHintScript } from "@/lib/session-hint";
 import { useSupabaseUser } from "@/hooks/use-supabase-user";
 import { track } from "@/lib/analytics";
 import { PublicFooter, PublicHeader, urls } from "./PublicShell";
@@ -10,11 +12,39 @@ import { contact } from "@/lib/contact";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export function Welcome({ fr }: { fr: boolean }) {
-  const { user } = useSupabaseUser();
-  const { price, help } = urls(fr);
+  const { user, loaded } = useSupabaseUser();
+  const hydrated = useHydrated();
   useEffect(() => {
-    track({ name: "landing_view", props: { locale: fr ? "fr" : "en" } });
-  }, [fr]);
+    if (loaded && !user) track({ name: "landing_view", props: { locale: fr ? "fr" : "en" } });
+  }, [loaded, user, fr]);
+
+  // The protected dashboard handles profile loading and first-time onboarding.
+  // Only Supabase can decide to redirect. A saved key merely prevents a flash
+  // during server hydration, client navigation or a slow token refresh.
+  const opening = Boolean(user) || (!loaded && hydrated && hasSavedSession());
+  return (
+    <>
+      {user && <Navigate to="/dashboard" replace />}
+      {!loaded && <script dangerouslySetInnerHTML={{ __html: sessionHintScript }} />}
+      {(opening || !loaded) && (
+        <div
+          role="status"
+          className={`min-h-dvh place-content-center text-center text-sm text-muted-foreground ${opening ? "grid" : "hidden [.session-hint_&]:grid"}`}
+        >
+          {fr ? "Vérification de la session…" : "Checking your session…"}
+        </div>
+      )}
+      {!opening && (
+        <div className={loaded ? undefined : "[.session-hint_&]:hidden"}>
+          <GuestHome fr={fr} />
+        </div>
+      )}
+    </>
+  );
+}
+
+function GuestHome({ fr }: { fr: boolean }) {
+  const { price, help } = urls(fr);
   return (
     <>
       <script
@@ -51,15 +81,9 @@ export function Welcome({ fr }: { fr: boolean }) {
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <a
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900"
-                href={user ? "/dashboard" : "#practice"}
+                href="#practice"
               >
-                {user
-                  ? fr
-                    ? "Mon tableau de bord"
-                    : "My dashboard"
-                  : fr
-                    ? "Essayer gratuitement"
-                    : "Try free practice"}
+                {fr ? "Essayer gratuitement" : "Try free practice"}
                 <ArrowDown size={16} />
               </a>
               <a href="#subjects" className="underline underline-offset-4">
