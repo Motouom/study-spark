@@ -1,3 +1,4 @@
+import { startWait } from "@/lib/wait-time";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +14,7 @@ import {
   CheckCircle2,
   Bookmark,
 } from "lucide-react";
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense, useMemo, useEffect, useState, useRef } from "react";
 import { useStudyProfile } from "@/hooks/use-study-profile";
 import { useStudyContent } from "@/hooks/use-study-content";
 import { countStructuralQuestions, useStructuralProgress } from "@/hooks/use-structural-progress";
@@ -24,6 +25,32 @@ import { usePaperStudyOverview } from "@/hooks/use-paper-study-progress";
 import { useUnifiedStreak } from "@/hooks/use-unified-streak";
 import { useI18n } from "@/lib/i18n";
 
+function VisibleCharts({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!ref.current || !("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (items) => {
+        if (items.some((i) => i.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="min-h-64">
+      {visible && children}
+    </div>
+  );
+}
 const PremiumDashboardCharts = lazy(() => import("@/components/PremiumDashboardCharts"));
 
 function sameLocalDay(a: Date, b: Date) {
@@ -131,16 +158,19 @@ function Dashboard() {
   const { currentStreak } = useUnifiedStreak();
   const useRemoteOnly = supabaseConfigured();
   const effectiveProfile = savedProfile;
-  const content = useStudyContent(savedProfile);
+  const content = useStudyContent(savedProfile, { summary: true });
   const availablePapers = content.documents;
   const { questionTotals, topicTotals } = useMemo(() => {
     const questionTotals = new Map<string, number>(),
       topicTotals = new Map<string, number>();
     for (const doc of availablePapers) {
       if (doc.contentKind === "paper")
-        questionTotals.set(doc.id, countStructuralQuestions(doc.markdownContent));
+        questionTotals.set(
+          doc.id,
+          doc.questionCount ?? countStructuralQuestions(doc.markdownContent),
+        );
       else if (doc.contentKind === "course" || doc.contentKind === "cheatsheet")
-        topicTotals.set(doc.id, countTrackableTopics(doc.markdownContent));
+        topicTotals.set(doc.id, doc.topicCount ?? countTrackableTopics(doc.markdownContent));
     }
     return { questionTotals, topicTotals };
   }, [availablePapers]);
@@ -362,6 +392,10 @@ function Dashboard() {
   const premium = isPremiumActive(effectiveProfile);
   const pageLoading = useRemoteOnly && (!profileLoaded || !content.loaded || content.loading);
 
+  const [finishWait] = useState(() => startWait("dashboard"));
+  useEffect(() => {
+    if (!pageLoading && !content.error) finishWait();
+  }, [pageLoading, finishWait, content.error]);
   if (pageLoading) {
     return <DashboardSkeleton />;
   }
@@ -477,21 +511,23 @@ function Dashboard() {
       )}
 
       {premium && (
-        <Suspense
-          fallback={
-            <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
-              Loading analytics...
-            </div>
-          }
-        >
-          <PremiumDashboardCharts
-            progressData={progressData}
-            subjectBreakdown={
-              subjectBreakdown.length > 0 ? subjectBreakdown : legacySubjectBreakdown
+        <VisibleCharts>
+          <Suspense
+            fallback={
+              <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
+                Loading analytics...
+              </div>
             }
-            totalStarted={progressData.reduce((n, d) => n + d.sessions, 0)}
-          />
-        </Suspense>
+          >
+            <PremiumDashboardCharts
+              progressData={progressData}
+              subjectBreakdown={
+                subjectBreakdown.length > 0 ? subjectBreakdown : legacySubjectBreakdown
+              }
+              totalStarted={progressData.reduce((n, d) => n + d.sessions, 0)}
+            />
+          </Suspense>
+        </VisibleCharts>
       )}
 
       {premium && (

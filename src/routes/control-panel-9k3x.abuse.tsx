@@ -52,7 +52,11 @@ function AbuseAdmin() {
   const handleStatus = async (reportId: string, status: string) => {
     setError(null);
     try {
-      await updateAbuseReport(reportId, status, notes[reportId] ?? "");
+      await updateAbuseReport(
+        reportId,
+        status,
+        notes[reportId] ?? reports.find((r) => r.id === reportId)?.moderatorNotes ?? "",
+      );
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not update report.");
@@ -95,7 +99,7 @@ function AbuseAdmin() {
 
       {loading ? (
         <p className="text-sm text-muted-foreground">Loading reports...</p>
-      ) : reports.length === 0 ? (
+      ) : error ? null : reports.length === 0 ? (
         <div className="rounded-xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
           No {filter} reports.
         </div>

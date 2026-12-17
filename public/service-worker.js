@@ -1,7 +1,8 @@
-const CACHE_VERSION = "studyspark-pwa-v3";
+const CACHE_VERSION = "studyspark-pwa-v4";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE_URLS = [
   OFFLINE_URL,
+  "/offline-guides.js",
   "/site.webmanifest",
   "/favicon.ico",
   "/icons/icon-192.png",
@@ -24,7 +25,11 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))),
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith("studyspark-pwa-") && key !== CACHE_VERSION)
+            .map((key) => caches.delete(key)),
+        ),
       )
       .then(() => self.clients.claim()),
   );
@@ -36,23 +41,9 @@ self.addEventListener("fetch", (event) => {
 
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // App shell (HTML navigations): network-first so the shell always matches the
-  // latest deploy. Serving a stale cached shell caused "refresh twice" after
-  // deployments: the cached HTML referenced old chunks that 404'd, triggering
-  // the stale-asset reload loop. Falls back to the cached shell (or the offline
-  // page) only when the network is unavailable.
+  // Never cache account pages, signed URLs, or authentication callbacks.
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match(OFFLINE_URL))),
-    );
+    event.respondWith(fetch(request).catch(() => caches.match(OFFLINE_URL)));
     return;
   }
 

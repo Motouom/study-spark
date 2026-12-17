@@ -1,3 +1,4 @@
+import { readProvider } from "./ai-stream";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getServiceSupabase } from "@/lib/server-supabase";
 import { AiProviderError, type AiFailureKind } from "@/lib/ai";
@@ -185,6 +186,8 @@ function isRetryableError(status: number): boolean {
 /* ────────────────────────────────────────────────────────────────────────── */
 
 interface AiCallInput {
+  signal?: AbortSignal;
+  onDelta?: (s: string) => void;
   deadline?: number;
   system: string;
   prompt: string;
@@ -215,10 +218,12 @@ async function callGemini(
 
   try {
     const response = await fetch(
-      `${config.baseUrl}/models/${config.model}:generateContent?key=${apiKey}`,
+      `${config.baseUrl}/models/${config.model}:${input.onDelta ? "streamGenerateContent?alt=sse&" : "generateContent?"}key=${apiKey}`,
       {
         method: "POST",
-        signal: controller.signal,
+        signal: input.signal
+          ? AbortSignal.any([input.signal, controller.signal])
+          : controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           contents: [
@@ -235,6 +240,12 @@ async function callGemini(
       },
     );
 
+    if (
+      response.ok &&
+      input.onDelta &&
+      response.headers.get("content-type")?.includes("text/event-stream")
+    )
+      return { content: await readProvider(response, input.onDelta), provider: config.name };
     const payload = (await response.json().catch(() => null)) as unknown;
 
     if (!response.ok) {
@@ -297,7 +308,7 @@ async function callOpenAiCompatible(
   try {
     const response = await fetch(`${config.baseUrl.replace(/\/$/, "")}/chat/completions`, {
       method: "POST",
-      signal: controller.signal,
+      signal: input.signal ? AbortSignal.any([input.signal, controller.signal]) : controller.signal,
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
@@ -307,6 +318,7 @@ async function callOpenAiCompatible(
         ...(config.name === "openrouter" ? { "X-Title": "StudySpark" } : {}),
       },
       body: JSON.stringify({
+        stream: input.onDelta ? true : undefined,
         model: config.model,
         messages: [
           { role: "system", content: input.system },
@@ -318,6 +330,12 @@ async function callOpenAiCompatible(
       }),
     });
 
+    if (
+      response.ok &&
+      input.onDelta &&
+      response.headers.get("content-type")?.includes("text/event-stream")
+    )
+      return { content: await readProvider(response, input.onDelta), provider: config.name };
     const payload = (await response.json().catch(() => null)) as unknown;
 
     if (!response.ok) {
@@ -384,7 +402,13 @@ async function tryProvider(providerName: string, input: AiCallInput): Promise<Ai
     } catch (error) {
       const isRetryable =
         error instanceof AiProviderError && (error.retryable || error.status === 429);
-      if (!input.brief && attempt === 1 && isRetryable) {
+      if (
+        !input.onDelta &&
+        !input.signal?.aborted &&
+        !input.brief &&
+        attempt === 1 &&
+        isRetryable
+      ) {
         // Exponential backoff: 1.5s then 3s
         await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
         continue;
@@ -402,6 +426,8 @@ async function tryProvider(providerName: string, input: AiCallInput): Promise<Ai
 /* ────────────────────────────────────────────────────────────────────────── */
 
 export async function askAI(input: {
+  signal?: AbortSignal;
+  onDelta?: (s: string) => void;
   deadline?: number;
   system: string;
   prompt: string;
@@ -413,8 +439,19 @@ export async function askAI(input: {
 
   console.log("[AI] askAI called. Checking providers in order:", PROVIDER_ORDER);
 
+  let partial = false;
+  const emit = input.onDelta;
+  if (emit)
+    input = {
+      ...input,
+      onDelta: (s) => {
+        partial = true;
+        emit(s);
+      },
+    };
   const deadline = input.deadline ?? (input.brief ? Date.now() + 12000 : undefined);
   for (const providerName of PROVIDER_ORDER) {
+    input.signal?.throwIfAborted();
     if (deadline && Date.now() >= deadline) break;
     const config = getProviderConfig(providerName);
     const hasKey = Boolean(config?.apiKey);
@@ -458,6 +495,7 @@ export async function askAI(input: {
       );
       return result;
     } catch (error) {
+      if (partial || input.signal?.aborted) throw error;
       const aiError =
         error instanceof AiProviderError
           ? error

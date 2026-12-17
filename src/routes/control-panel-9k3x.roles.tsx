@@ -22,7 +22,18 @@ const ROLE_OPTIONS: Role[] = [
 ];
 
 function RolesAdmin() {
-  const { listRoles, listUserRoles, assignRole, removeRole } = useAdminData("actions");
+  const { linkGuardian, listGuardianLinks, listRoles, listUserRoles, assignRole, removeRole } =
+    useAdminData("actions");
+  const [links, setLinks] = useState<Record<string, unknown>[]>([]);
+  const [linkNotice, setLinkNotice] = useState("");
+  async function refreshLinks() {
+    try {
+      setLinks(await listGuardianLinks());
+      setLinkNotice("Links loaded");
+    } catch {
+      setLinkNotice("Could not load links.");
+    }
+  }
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [resolved, setResolved] = useState("");
   const [busy, setBusy] = useState(false);
@@ -130,12 +141,64 @@ function RolesAdmin() {
 
   return (
     <div className="p-6 md:p-8">
+      <details className="mb-5 rounded-lg border p-4">
+        <summary>Guardian links</summary>
+        <form
+          className="grid gap-3 py-4"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const form = e.currentTarget;
+            const data = new FormData(form);
+            setLinkNotice("Saving…");
+            try {
+              await linkGuardian(
+                String(data.get("guardian")),
+                String(data.get("student")),
+                String(data.get("relationship")),
+              );
+              form.reset();
+              await refreshLinks();
+            } catch {
+              setLinkNotice("Link failed. Verify both accounts.");
+            }
+          }}
+        >
+          {["guardian", "student"].map((key) => (
+            <label key={key}>
+              {key} UUID{" "}
+              <input
+                className="w-full bg-background"
+                name={key}
+                required
+                pattern="[0-9a-fA-F-]{36}"
+              />
+            </label>
+          ))}
+          <label>
+            Relationship{" "}
+            <input
+              className="bg-background"
+              name="relationship"
+              required
+              maxLength={60}
+              defaultValue="parent"
+            />
+          </label>
+          <Button disabled={linkNotice === "Saving…"}>Link accounts</Button>
+        </form>
+        <Button onClick={refreshLinks}>Load links</Button>
+        <p role="status">{linkNotice}</p>
+        {links.map((row) => (
+          <p key={String(row.id)} className="break-all">
+            {String(row.guardian_id)} → {String(row.student_id)} ({String(row.relationship)})
+          </p>
+        ))}
+      </details>
       <div className="mb-6 flex items-end justify-between">
         <div>
           <h1 className="font-display text-3xl">Roles &amp; permissions</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Assign and revoke roles. Role changes take effect immediately (DB-backed, migration
-            070).
+            Assign or revoke roles. Refresh other sessions to update their menus.
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={() => void loadRoles()}>

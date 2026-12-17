@@ -30,7 +30,7 @@ function normalizeTitle(value: string) {
 function LearningPathPage() {
   const fr = useI18n().locale === "fr";
   const { profile } = useStudyProfile();
-  const content = useStudyContent(profile);
+  const content = useStudyContent(profile, { summary: true });
   const progress = usePaperStudyOverview();
   const ai = useAiActions();
   const [aiPath, setAiPath] = useState<{
@@ -378,7 +378,8 @@ function LearningPathPage() {
                         <Badge variant="secondary">Step {index + 1}</Badge>
                         <div className="mt-2 text-sm font-medium">{paper.title}</div>
                         <p className="mt-1 text-xs text-muted-foreground">
-                          {paper.subject} · {countStructuralQuestions(paper.markdownContent)}{" "}
+                          {paper.subject} ·{" "}
+                          {paper.questionCount ?? countStructuralQuestions(paper.markdownContent)}{" "}
                           questions
                         </p>
                       </div>

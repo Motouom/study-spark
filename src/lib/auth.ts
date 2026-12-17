@@ -74,8 +74,11 @@ export async function signUpWithEmailPassword(email: string, password: string) {
 }
 
 export async function signOut() {
+  if (supabase) {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+  }
   clearStudySparkLocalData();
-  if (supabase) await supabase.auth.signOut();
 }
 
 export async function deleteCurrentAccount() {

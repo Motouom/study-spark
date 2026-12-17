@@ -7,8 +7,8 @@ export const Route = createFileRoute("/api/ai/health")({
     handlers: {
       GET: async ({ request }) => {
         try {
-          const user = await getAuthenticatedUser(request);
-          const authorized = await userHasAnyRole(user, [
+          await getAuthenticatedUser(request);
+          const authorized = await userHasAnyRole(request, [
             "content_admin",
             "moderator",
             "platform_admin",

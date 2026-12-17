@@ -26,6 +26,7 @@ export function clearStudySparkLocalData() {
   try {
     for (const key of Object.keys(localStorage)) {
       if (
+        key.startsWith("studyspark.study-chat.history.") ||
         key.startsWith("studyspark.content.") ||
         key.startsWith(profileKey("")) ||
         key === SUBSCRIPTION_REFRESH_KEY
@@ -104,7 +105,11 @@ export function useProfileSource() {
     // Remove caches written by older builds, including previously unlocked Markdown.
     try {
       for (const key of Object.keys(localStorage))
-        if (key.startsWith("studyspark.content.")) localStorage.removeItem(key);
+        if (
+          key.startsWith("studyspark.study-chat.history.") ||
+          key.startsWith("studyspark.content.")
+        )
+          localStorage.removeItem(key);
     } catch {
       /* Storage may be unavailable. */
     }

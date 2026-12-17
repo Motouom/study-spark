@@ -34,7 +34,7 @@ export const Route = createFileRoute("/api/ai/format-paper")({
           const user = await getAuthenticatedUser(request);
           const limiter = await rateLimit(`ai:format-paper:${user.id}`, 20, 60 * 60 * 1000);
           if (!limiter.allowed) return rateLimitResponse(limiter.retryAfterSeconds);
-          const authorized = await userHasAnyRole(user, [
+          const authorized = await userHasAnyRole(request, [
             "content_admin",
             "moderator",
             "platform_admin",

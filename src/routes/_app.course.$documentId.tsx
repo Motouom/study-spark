@@ -1,3 +1,4 @@
+import { startWait } from "@/lib/wait-time";
 import { useAdminPapers } from "@/hooks/use-admin-papers";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
@@ -35,7 +36,7 @@ import {
   type TopicUnderstandingStatus,
 } from "@/hooks/use-topic-understanding-progress";
 import { getScrollPercent, onContainerScroll, scrollToPercent } from "@/lib/scroll-progress";
-import { slugifyHeading } from "@/components/ProtectedMarkdown";
+import { slugifyHeading } from "@/lib/heading";
 import { useI18n } from "@/lib/i18n";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 
@@ -63,7 +64,7 @@ function CourseDocumentPage() {
 
   useEffect(() => {
     if (document) window.document.title = document.title + " — StudySpark";
-  }, [document?.title]);
+  }, [document]);
   // Track once when the document is identified — not on every render
   useEffect(() => {
     if (!document) return;
@@ -77,7 +78,7 @@ function CourseDocumentPage() {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [document?.id]);
-  const studyProgress = usePaperStudyProgress(document?.id);
+  const studyProgress = usePaperStudyProgress(document?.isLocked ? undefined : document?.id);
   const questionProgress = useStructuralProgress(document?.id);
   const topicProgress = useTopicUnderstandingProgress(document?.id);
   const pageLoading =
@@ -167,6 +168,10 @@ function CourseDocumentPage() {
 
   useContentProtection(Boolean(document && !document.isLocked), document?.id);
 
+  const [finishWait] = useState(() => startWait("reader"));
+  useEffect(() => {
+    if (!pageLoading && document && !document.isLocked) finishWait();
+  }, [pageLoading, finishWait, document]);
   if (pageLoading) {
     return <CourseDocumentSkeleton />;
   }

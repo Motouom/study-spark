@@ -299,14 +299,6 @@ export const Route = createFileRoute("/api/ai/learning-path")({
           const questionRows = questionProgress ?? [];
           const startedDocumentIds = new Set(sessionRows.map((item) => item.document_id));
 
-          console.log(
-            `[AI LearningPath] user=${user.id} Data: sessions=${sessionRows.length}, checkpoints=${checkpointRows.length}, reflections=${reflectionRows.length}, questions=${questionRows.length}, docs=${matchingDocuments.length}`,
-          );
-          console.log(`[AI LearningPath] user=${user.id} Profile subjects:`, [...profileSubjects]);
-          console.log(`[AI LearningPath] user=${user.id} Doc subjects:`, [
-            ...new Set(matchingDocuments.map((d) => d.subject)),
-          ]);
-
           // If subject filter yields nothing, fall back to all documents so the path still works
           const docsForRanking =
             matchingDocuments.length > 0 ? matchingDocuments : (documents ?? []);
@@ -318,18 +310,6 @@ export const Route = createFileRoute("/api/ai/learning-path")({
             checkpointRows,
             reflectionRows,
           );
-
-          console.log(
-            `[AI LearningPath] user=${user.id} difficultyRanking length: ${difficultyRanking.length}`,
-          );
-          if (difficultyRanking.length > 0) {
-            console.log(
-              `[AI LearningPath] user=${user.id} Top papers:`,
-              difficultyRanking
-                .slice(0, 3)
-                .map((e) => ({ title: e.title, score: e.difficultyScore, depth: e.bestDepth })),
-            );
-          }
 
           const unfinishedPapers = difficultyRanking
             .filter((entry) => entry.bestDepth < 85)
@@ -391,13 +371,6 @@ export const Route = createFileRoute("/api/ai/learning-path")({
               .filter((t): t is string => Boolean(t));
             const sessionPapers = [...new Set(sessionPaperTitles)]; // dedupe while preserving order
             let sessionIdx = 0;
-
-            console.log(
-              `[AI LearningPath] buildDeterministicDays: ranked=${ranked.length}, fresh=${fresh.length}, sessionPapers=${sessionPapers.length}`,
-            );
-            if (sessionPapers.length > 0) {
-              console.log(`[AI LearningPath] sessionPapers:`, sessionPapers.slice(0, 5));
-            }
 
             const getPaper = (): string => {
               if (rankIdx < ranked.length) return ranked[rankIdx++].title;
@@ -545,9 +518,6 @@ export const Route = createFileRoute("/api/ai/learning-path")({
 
             for (let attempt = 1; attempt <= 1; attempt++) {
               try {
-                console.log(
-                  `[AI LearningPath] user=${user.id} — invoking generateAiText for enrichment attempt ${attempt}...`,
-                );
                 const planText = await generateAiText({
                   system: [
                     "You are StudySpark's Cameroon exam revision planner.",
@@ -589,14 +559,8 @@ export const Route = createFileRoute("/api/ai/learning-path")({
                   maxTokens: 1400,
                   deadline: Date.now() + 12000,
                 });
-                console.log(`[AI LearningPath] user=${user.id} — generateAiText succeeded.`);
                 days = parseAiLearningPath(planText).map((day, index) => {
                   const expectedPaper = deterministicDays[index]?.paper ?? day.paper;
-                  if (day.paper !== expectedPaper) {
-                    console.log(
-                      `[AI LearningPath] Forced paper back from "${day.paper}" to "${expectedPaper}" before validation`,
-                    );
-                  }
                   return {
                     ...day,
                     day: deterministicDays[index]?.day ?? day.day,
@@ -620,7 +584,6 @@ export const Route = createFileRoute("/api/ai/learning-path")({
 
             return Response.json({ days, source: "ai" });
           } catch (aiError) {
-            console.error(`[AI LearningPath] user=${user.id} — generateAiText FAILED:`, aiError);
             logAiFailure("ai.learning_path.provider_failed", aiError, { userId: user.id });
             // Always return the deterministic plan (never the old generic fallback)
             return Response.json({

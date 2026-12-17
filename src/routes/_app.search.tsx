@@ -1,3 +1,4 @@
+import { startWait } from "@/lib/wait-time";
 import { useAdminPapers } from "@/hooks/use-admin-papers";
 import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -8,7 +9,7 @@ import { PremiumGate } from "@/components/PremiumGate";
 import { useStudyContent } from "@/hooks/use-study-content";
 import { useStudyProfile } from "@/hooks/use-study-profile";
 import { FileText, Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useMemo, useState } from "react";
 
 export const Route = createFileRoute("/_app/search")({
   head: () => ({ meta: [{ title: "Advanced search — StudySpark" }] }),
@@ -45,6 +46,10 @@ function AdvancedSearchPage() {
     const term = normalize(query.trim());
     return term ? documents.filter((_, i) => indexed[i].includes(term)) : documents;
   }, [documents, indexed, query]);
+  const finishWait = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (!loading) finishWait.current?.();
+  }, [query, loading]);
   const Controls = (
     <>
       {admin.enabled && (
@@ -68,6 +73,7 @@ function AdvancedSearchPage() {
         <Input
           value={query}
           onChange={(event) => {
+            finishWait.current = startWait("search");
             setQuery(event.target.value);
             setLimit(20);
           }}

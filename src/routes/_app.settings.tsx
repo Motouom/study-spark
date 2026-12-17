@@ -38,7 +38,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { getSupabaseDisplayName } from "@/hooks/use-supabase-user";
 import { useStudyProfile } from "@/hooks/use-study-profile";
 import { deleteCurrentAccount, signOut } from "@/lib/auth";
-import { supabaseConfigured } from "@/lib/supabase";
+import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { useBrowserLocation } from "@/hooks/use-browser-location";
 import { useSubscription } from "@/hooks/use-subscription";
 import { usePaymentHistory, type PaymentRecord } from "@/hooks/use-payment-history";
@@ -127,6 +127,7 @@ function SettingsPage() {
   const { subscription } = useSubscription();
   const {
     transactions: paymentHistory,
+    more,
     loaded: historyLoaded,
     error: historyError,
     refresh: refreshHistory,
@@ -360,20 +361,48 @@ function SettingsPage() {
     }
   }
 
+  const [exportState, setExportState] = useState("idle");
+  async function downloadData() {
+    setExportState("pending");
+    try {
+      const session = (await supabase?.auth.getSession())?.data.session;
+      if (!session) throw Error();
+      const res = await fetch("/api/account/data-export", {
+        headers: { Authorization: "Bearer " + session.access_token },
+        signal: AbortSignal.timeout(30000),
+      });
+      if (!res.ok) throw Error();
+      const { data } = await res.json();
+      if (
+        data?.user_id !== session.user.id ||
+        session.user.id !== (await supabase?.auth.getSession())?.data.session?.user.id
+      )
+        throw Error();
+      const url = URL.createObjectURL(
+        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "StudySpark.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      setExportState("done");
+    } catch {
+      setExportState("error");
+    }
+  }
   async function deleteAccount() {
     setDeleting(true);
     setDeleteError(null);
     try {
       await deleteCurrentAccount();
       window.location.assign("/");
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : typeof err === "object" && err !== null && "message" in err
-            ? String(err.message)
-            : "The account could not be deleted.";
-      setDeleteError(`${message} Make sure database/supabase/003_delete_current_user.sql has run.`);
+    } catch {
+      setDeleteError(
+        locale === "fr"
+          ? "Échec de la suppression. Réessayez."
+          : "Account deletion failed. Please retry.",
+      );
       setDeleting(false);
     }
   }
@@ -811,6 +840,11 @@ function SettingsPage() {
                   ))}
                 </div>
               )}
+              {more && (
+                <Button onClick={more}>
+                  {locale === "fr" ? "Afficher plus" : "Load older payments"}
+                </Button>
+              )}
             </Section>
 
             <Section
@@ -867,6 +901,29 @@ function SettingsPage() {
               </div>
             </Section>
 
+            <Section
+              title={locale === "fr" ? "Mes données" : "My data"}
+              description={
+                locale === "fr"
+                  ? "Profil, progression et paiements (JSON)."
+                  : "Profile, progress and payment records (JSON)."
+              }
+            >
+              <Button disabled={exportState === "pending"} onClick={downloadData}>
+                {exportState === "pending"
+                  ? "…"
+                  : locale === "fr"
+                    ? "Télécharger mes données"
+                    : "Download my data"}
+              </Button>
+              {exportState === "error" && (
+                <p role="alert">
+                  {locale === "fr"
+                    ? "Échec du téléchargement. Réessayez."
+                    : "Download failed. Please retry."}
+                </p>
+              )}
+            </Section>
             <Section
               title="Delete account"
               description="Permanently remove your StudySpark account."
