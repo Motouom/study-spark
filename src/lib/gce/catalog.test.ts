@@ -5,6 +5,7 @@ import { parseSearch } from "./search";
 describe("public GCE catalogue", () => {
   it("paginates every distinct publisher PDF without sending the catalogue to the client", () => {
     const result = searchCatalog({});
+    const mirrors = new Set<string>();
     const ids = new Set(),
       urls = new Set();
     expect(result.count).toBe(4547);
@@ -14,6 +15,10 @@ describe("public GCE catalogue", () => {
       for (const r of searchCatalog({ page }).items) {
         ids.add(r.id);
         urls.add(r.url);
+        if (r.backup) {
+          mirrors.add(r.backup);
+          expect(new URL(r.backup).protocol).toEqual("https:");
+        }
         if (
           !r.url.startsWith("https://") ||
           new URL(r.url).username ||
@@ -25,6 +30,8 @@ describe("public GCE catalogue", () => {
           throw new Error("Invalid metadata " + r.id);
       }
     }
+    expect(mirrors.size).toBe(184);
+    for (const url of mirrors) expect(urls.has(url)).toBe(false);
     expect(ids.size).toBe(result.count);
     expect(urls.size).toBe(result.count);
     expect(JSON.stringify(result)).not.toContain(getRecord(result.items[0].id)!.sha);

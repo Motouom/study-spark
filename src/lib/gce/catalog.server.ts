@@ -1,3 +1,4 @@
+import backups from "./backups.json";
 import data from "./catalog.ndjson?raw";
 import { levels, pageSize, type GceQuery } from "./search";
 
@@ -19,6 +20,7 @@ const levelNames = [
   "A Level",
   "Grades 10 11 12",
 ];
+const backupUrls: Record<string, string | undefined> = backups;
 const catalog = data
   .trim()
   .split("\n")
@@ -33,7 +35,19 @@ const catalog = data
     return {
       sha,
       label,
-      item: { id, title, level, subject, kind, year, pages, bytes, source, url },
+      item: {
+        id,
+        title,
+        level,
+        subject,
+        kind,
+        year,
+        pages,
+        bytes,
+        source,
+        url,
+        backup: backupUrls[id],
+      },
     };
   });
 const byId = new Map(catalog.map((r) => [r.item.id, r]));

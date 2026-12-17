@@ -10,6 +10,7 @@ const record = {
   label: "example",
   item: {
     url,
+    backup: undefined,
     title: "Exam 1",
     id: "test",
     bytes: body.length,
