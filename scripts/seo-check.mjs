@@ -107,6 +107,15 @@ if (live) {
   const robots = await fetch(canonicalUrl("/robots.txt"));
   assert.equal(await robots.text(), readFileSync("public/robots.txt", "utf8"));
 }
+// Previously exposed IDs, backup URLs and arbitrary input must stay retired.
+for (const id of ["43f7925ed4", "bd03c52fc8", "unknown"]) {
+  const request = new Request(canonicalUrl("/api/gce/" + id), { redirect: "manual" });
+  const res = live ? await fetch(request) : await app.fetch(request, { waitUntil() {} });
+  assert.equal(res.status, 410);
+  assert.equal(res.headers.get("location"), null);
+  assert.equal(res.headers.get("content-disposition"), null);
+  assert.doesNotMatch(await res.text(), /%PDF|https?:/i);
+}
 const titles = new Set(),
   descriptions = new Set();
 let failed = 0;
@@ -180,8 +189,8 @@ async function worker() {
         assert.ok(html.includes('href="' + (path === "/" ? "/gce" : "/fr/gce") + '"'));
       }
       if (path.endsWith("/gce")) {
-        assert.ok(html.includes('href="/api/gce/'));
-        assert.ok(html.length < 180000, "Do not serialize the entire catalogue");
+        assert.ok(html.includes('href="' + (path === "/gce" ? "/percentages.pdf" : "/pourcentages.pdf") + '"'));
+        assert.doesNotMatch(html, /\/api\/gce\/|https?:[^"<> ]+\.(pdf|docx?)\b/i);
       }
       assert.deepEqual(robots, ["index, follow, max-image-preview:large"]);
       assert.deepEqual(values("rel", "canonical", "href"), [canonicalUrl(path)]);
