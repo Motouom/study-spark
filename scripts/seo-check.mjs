@@ -114,6 +114,7 @@ const queue = [
   ...paths,
   "/dashboard",
   "/library",
+  "/gce-library",
   "/courses",
   "/course/example",
   "/quiz",
