@@ -3,6 +3,13 @@
   "redirects": [{ "source": "/login", "destination": "/signin", "permanent": true }],
   "headers": [
     {
+      "source": "/gce-downloads/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
       "source": "/:path(api/.*|auth/.*|control-panel-9k3x.*|offline.html|dashboard|library|gce-library|progress|learning-path|courses|cheatsheets|course/.*|achievements|leaderboard|settings|notifications|onboarding|quiz.*|search|streak|support|chat)",
       "headers": [
         {
