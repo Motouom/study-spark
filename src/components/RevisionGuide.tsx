@@ -205,7 +205,15 @@ export function RevisionGuide({ guide: g }: { guide: Awaited<ReturnType<typeof f
         dangerouslySetInnerHTML={{ __html: jsonLdScript(schema) }}
       />
       <SaveGuide title={g.title} fr={Boolean(g.fr)} />
-      <article className="px-6 py-12 leading-7 [overflow-wrap:anywhere]">
+      <div className="flex justify-end px-6 pt-6">
+        <a
+          href={g.fr ? "/fr/gce" : "/gce"}
+          className="text-sm font-semibold underline underline-offset-4"
+        >
+          {g.fr ? "GCE · PDF gratuits" : "GCE · Free PDFs"}
+        </a>
+      </div>
+      <article className="px-6 py-6 leading-7 [overflow-wrap:anywhere]">
         <nav aria-label={g.fr ? "Fil d’Ariane" : "Breadcrumb"} className="mb-10 text-sm">
           <a className="underline" href={home}>
             StudySpark
@@ -286,7 +294,7 @@ export function RevisionGuide({ guide: g }: { guide: Awaited<ReturnType<typeof f
         )}
         <a
           className="inline-block rounded-md bg-primary px-5 py-3 text-primary-foreground"
-          href={g.fr ? "/signin?lang=fr" : "/signin?lang=en"}
+          href={g.fr ? "/signin?lang=fr" : "/signin"}
           onClick={() => track({ name: "guide_start", props: { exam: g.slug } })}
         >
           {g.fr ? "Choisir ma classe et mes matières" : "Choose my class and subjects"}

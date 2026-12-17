@@ -337,7 +337,7 @@ export const en = {
   "signin.setupProfile": "Set up your profile",
   "signin.subtitle":
     "Sign in to keep your streak, topic practice, and progress synced across all your devices.",
-  "signin.title": "Welcome back.",
+  "signin.title": "Sign in to StudySpark",
   "signin.or": "or",
   "onboarding.welcomeTitle": "Welcome to StudySpark",
   "onboarding.welcomeDescription": "Let's set up your study space. Takes 30 seconds.",
@@ -735,7 +735,7 @@ export const fr: Partial<Record<TranslationKey, string>> = {
   "signin.setupProfile": "Configurer ton profil",
   "signin.subtitle":
     "Connecte-toi pour synchroniser ta série, tes exercices par thème et ta progression sur tous tes appareils.",
-  "signin.title": "Bon retour.",
+  "signin.title": "Connexion à StudySpark",
   "signin.or": "ou",
   "onboarding.welcomeTitle": "Bienvenue sur StudySpark",
   "onboarding.welcomeDescription": "Configurons ton espace d'étude. Cela prend 30 secondes.",

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { email, whatsapp, phone, contact } from "@/lib/contact";
 export const urls = (fr: boolean) => ({
+  gce: fr ? "/fr/gce" : "/gce",
   home: fr ? "/fr" : "/",
   price: fr ? "/fr/tarifs" : "/pricing",
   help: fr ? "/fr/aide" : "/help",
@@ -24,11 +25,17 @@ export function PublicHeader({ fr, other }: { fr: boolean; other: string }) {
     <header className="border-b">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-sm">
         <Logo to={home} />
-        <nav className="order-last flex w-full justify-between gap-3 sm:order-none sm:w-auto sm:gap-6">
+        <nav className="order-last flex w-full flex-wrap items-center justify-between gap-x-2 gap-y-3 md:order-none md:w-auto md:gap-6">
           <a href={home + "#practice"}>{fr ? "Exercices" : "Practice"}</a>
           <a href={price}>{fr ? "Tarifs" : "Pricing"}</a>
           <a href={about}>{fr ? "À propos" : "About"}</a>
           <a href={help}>{fr ? "Aide" : "Help"}</a>
+          <a
+            className="font-bold text-emerald-800 underline decoration-2 underline-offset-4 dark:text-emerald-300"
+            href={urls(fr).gce}
+          >
+            GCE
+          </a>
         </nav>
         <div className="flex items-center gap-3">
           <a
@@ -45,7 +52,7 @@ export function PublicHeader({ fr, other }: { fr: boolean; other: string }) {
           <a
             className="rounded-full bg-primary px-3 py-2 text-primary-foreground"
             onClick={() => setLocale(fr ? "fr" : "en")}
-            href={fr ? "/signin?lang=fr" : "/signin?lang=en"}
+            href={fr ? "/signin?lang=fr" : "/signin"}
           >
             {fr ? "Connexion" : "Sign in"}
           </a>
@@ -72,6 +79,11 @@ export function PublicFooter({ fr }: { fr: boolean }) {
         <Contacts fr={fr} />
         <nav className="flex flex-wrap gap-5 text-sm">
           {[
+            [urls(fr).gce, fr ? "PDF du GCE gratuits" : "Free GCE PDFs"],
+            [
+              fr ? "/signin?lang=fr" : "/signin",
+              fr ? "Connexion à StudySpark" : "StudySpark login",
+            ],
             [about, fr ? "À propos" : "About"],
             [help, fr ? "Aide" : "Help"],
             [price, fr ? "Tarifs" : "Pricing"],

@@ -140,7 +140,7 @@ export function Welcome({ fr }: { fr: boolean }) {
               </details>
             ))}
           <a
-            href={fr ? "/signin?lang=fr" : "/signin?lang=en"}
+            href={fr ? "/signin?lang=fr" : "/signin"}
             className="mt-6 inline-flex items-center gap-2 font-semibold underline"
           >
             {fr ? "Créer mon profil pour suivre mes résultats" : "Sign in to save my progress"}

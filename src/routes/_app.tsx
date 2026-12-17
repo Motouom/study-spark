@@ -43,6 +43,18 @@ export const Route = createFileRoute("/_app")({
   component: AppLayout,
 });
 
+function GceLink() {
+  const { locale } = useI18n();
+  return (
+    <a
+      href={locale === "fr" ? "/fr/gce" : "/gce"}
+      className="inline-flex h-9 shrink-0 items-center rounded-lg bg-emerald-800 px-2.5 text-sm font-bold text-white hover:bg-emerald-900 dark:bg-emerald-300 dark:text-emerald-950"
+    >
+      GCE
+    </a>
+  );
+}
+
 const CommandMenu = lazy(() => import("@/components/CommandMenu"));
 
 function NavItem({
@@ -313,7 +325,7 @@ function LearnerShell() {
       </aside>
 
       {/* Mobile top bar */}
-      <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-background/90 px-2 sm:px-4 backdrop-blur md:hidden">
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" aria-label={t("app.openMenu")}>
@@ -353,6 +365,7 @@ function LearnerShell() {
               <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent" />
             )}
           </Link>
+          <GceLink />
         </div>
       </div>
 
@@ -361,7 +374,7 @@ function LearnerShell() {
         style={{ paddingBottom: "calc(4rem + env(safe-area-inset-bottom))" } as React.CSSProperties}
       >
         {/* Desktop top utility bar */}
-        <div className="hidden h-12 items-center justify-end gap-2 border-b border-border px-6 md:flex md:px-10">
+        <div className="hidden h-12 items-center justify-end gap-2 border-b border-border px-3 md:flex lg:px-10">
           {showAdminLink && (
             <Button asChild variant="outline" size="sm" className="gap-1.5">
               <Link to="/control-panel-9k3x">
@@ -371,12 +384,13 @@ function LearnerShell() {
             </Button>
           )}
           <button
+            aria-label={t("app.searchAria")}
             onClick={() => setCmdOpen(true)}
             className="flex h-9 items-center gap-2 rounded-md border border-border bg-card px-3 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
             <Search className="h-3.5 w-3.5" />
-            {t("app.searchPlaceholder")}
-            <kbd className="ml-3 rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px]">
+            <span className="hidden lg:inline">{t("app.searchPlaceholder")}</span>
+            <kbd className="ml-3 hidden rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] lg:inline">
               {typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform)
                 ? "⌘K"
                 : "Ctrl K"}
@@ -452,6 +466,7 @@ function LearnerShell() {
               </Link>
             </DropdownMenuContent>
           </DropdownMenu>
+          <GceLink />
         </div>
 
         {showExpiryBanner && (

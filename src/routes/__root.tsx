@@ -186,7 +186,7 @@ function RootComponent() {
   const initial = lang === "en" || lang === "fr" ? lang : undefined;
   const fixed = /^\/fr(?:\/|$)/.test(path)
     ? "fr"
-    : /^\/(?:terms|privacy|refund|pricing|help|about|revision\/[^/]+)?\/?$/.test(path)
+    : /^\/(?:terms|privacy|refund|pricing|help|about|gce|revision\/[^/]+)?\/?$/.test(path)
       ? "en"
       : undefined;
   return (
