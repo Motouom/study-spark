@@ -26,7 +26,7 @@ export function PremiumGate({
   description: string;
   children: ReactNode;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { profile, loaded } = useStudyProfile();
   if (!loaded) return <PremiumGateSkeleton />;
   if (isPremiumActive(profile)) return <>{children}</>;
@@ -42,7 +42,7 @@ export function PremiumGate({
       <h2 className="mt-4 font-display text-2xl">{title}</h2>
       <p className="mt-2 text-sm text-muted-foreground">{description}</p>
       <Button asChild className="mt-5">
-        <Link to="/pricing">
+        <Link to={locale === "fr" ? "/fr/tarifs" : "/pricing"}>
           <Sparkles className="mr-1.5 h-4 w-4" />
           {t("common.viewPremium")}
         </Link>

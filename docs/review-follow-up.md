@@ -1,0 +1,39 @@
+# StudySpark review follow-up
+
+17 December 2026 · Product, content and release checks
+
+## What a learner or parent can check
+
+| Review area | How to check the change | Limits |
+| --- | --- | --- |
+| Positioning and proof | Open the English or French homepage in a private tab. Answer a question, read the working, finish eight and repeat only the missed questions. Download the two-page worksheet. | Independent practice. No exam-board affiliation or pass-rate promise. Only the two marked PDFs and saved public guide text are offered offline. |
+| Trust | Open About and Help from either language, including before signing in. Test the email, phone and WhatsApp destinations. Use the school enquiry link with learner count and target exams. | No registered operator identity, school partners, testimonials, teacher endorsements, mailbox delivery or verified Business status are implied. |
+| Catalogue | Compare subject counts with the last query in scripts/review-metrics.sql. The dated inventory counts approved publications across series. Repeat after approvals or withdrawals and update the date and src/lib/catalog-counts.json together. | A learner sees the subset matching the profile. Approval metadata alone does not prove independent academic review. |
+| Lesson quality | Compare the example, worked question, likely mistake and solution on subject pages. O Level Maths and BEPC maths include four further problems and the percentages drill. See the marking guidance and error report in an unlocked paper. | These are practice marks. No fabricated years, examiner grades, official marking schemes or unaudited imports. Paper references connect the preview to the library. |
+| Pricing | Compare both languages, monthly and annual. Follow sign-in and onboarding, then confirm that the selected interval still needs an explicit checkout click. Test a provider return in the same language. | 1,500 FCFA a month or 12,000 FCFA for one year prepaid. Renew manually. Seven days to request a review, with the original usage exclusions and provider decision. No season pass or bulk price introduced. |
+| Retention | Enter the date printed on the learner's official timetable. Review the seven-day practice plan and preview the count of recent self-marked questions before choosing WhatsApp. | The learner selects the recipient. No automated messages, guardian lookup or collection of parent phone numbers. A self-mark is not a school grade. |
+| Privacy | Verify that sign-in requires a declaration for all methods. Try manual region entry with GPS denied, then allow a suggestion. Check that another learner appears under an alias. | Account minimum 13 with guardian permission under 18. Self-declaration does not verify age or consent. Existing sessions are not forcibly signed out. Review notices, operator identity, retention and international processing with Cameroonian counsel. |
+| SEO | Run the production build and node scripts/seo-check.mjs. After deployment add --live. Check robots, sitemap, language alternates, canonicals, errors, social metadata and the favicon. | A successful crawl test cannot establish indexing or rank. Track clicks and impressions for non-brand queries by exam and language in Search Console. |
+| Security | Check authorization on document metadata and full content, payment verification, callback retries, disabled storage and AI quota outages. | Global AI_MONTHLY_REQUEST_CAP defaults to 10,000 attempted upstream calls per calendar month, including retries. This is a volume limit. Configure provider-side currency caps and alerts against actual spend before adding a paid model. |
+
+## Editorial workflow
+
+1. Start with small subject inventories and answer-error reports. Record the programme, learning objective, paper type and source permissions. Keep pending material out of public recommendations. Only publish licensed official papers with evidence for the exact session and permitted distribution.
+2. Have a second person solve the whole paper blind. Check every option, unit, diagram, language, mark total and answer. Compare stems and worked solutions against existing material. Quarantine disputed items for correction and re-test. Use the editor's paper reference for traceability.
+3. Record reviewer identity privately, qualification, scope, date, content version and permission to display a name. Display a verification credit only for that exact version. Remove the credit after any change until rechecked. Invite consented adult feedback separately. Avoid publishing identifiable pupil data.
+4. Recheck the [GCE Board](https://camgceb.org/), [Buea](https://www.ubuea.cm/index.php/faculties-schools/apply-to-university-of-buea/) and [Bamenda](https://uniba.cm/admissions) before updating admissions or exam information. Publish weightings only with a programme, intake, valid notice, date and checked example. Never infer a 2027 timetable from a past year.
+
+## Operations and measurement
+
+- Each week compare topic starts with finishes, guide shares, checkout starts, payment results, content reports and parent-summary clicks. A share click is not proof of delivery. Use the aggregate SQL for registered accounts, early marking, week-two participation, paid accounts and reports per thousand sessions. Report the denominators. The first 30 minutes, last saved marks and sessions approximate real activity. Keep public visitors and registered cohorts separate. Reconcile actual refunds against successful collections in the provider ledger. If there are no sales, report the refund rate as unavailable.
+- For each plan, subtract collection fees, refunds, AI charges, hosting, content review and support from cash received. Divide annual net receipts over twelve months for monthly comparisons. Compute cost per approved paper from author and reviewer hours times their actual rates plus direct fees. Compare a six-month purchase pattern (9,000 FCFA before fees) with real renewal records before proposing a seasonal product. Do not change prices without approval.
+- Trial a weekly bilingual worked example with a teacher or school and record the source, reach and learner feedback. Invite voluntary sharing of public worksheets. Get permission before outreach, publishing testimonials or opening branded channels. A store wrapper, licensed archives, study groups, concours and video lessons need separate evaluation for rights, costs, moderation and demand.
+- On a shared phone, test logout, private storage, private tab and expired Premium. Test a restore on a separate backup environment before making recovery promises. Check provider mail throttling and spending rules. Phone OTP needs a provisioned SMS provider, consent, abuse controls and a recovery path. Avoid hard session limits until shared-device usage and legitimate account recovery have been studied.
+- Test on a real mid-range Android with mobile data as well as emulation. Monitor field LCP, INP and CLS at the 75th percentile by device. Separate cached and first-time visits. Investigate slow reader, dashboard and payment timings with aggregate wait events. Never send personal data, raw chat or answers to analytics.
+
+### Support replies to use after checking the case
+
+- Payment · “Please share the payment reference, date and amount. Do not pay again while we check. We will never ask for your PIN or a login code.”
+- Paiement · « Envoie la référence, la date et le montant du paiement. Ne paie pas de nouveau pendant la vérification. Ne communique jamais ton code PIN ni ton code de connexion. »
+- Correction · “Which paper reference and question number should we check? Describe the step that seems wrong. Please leave out personal details.”
+- Correction · « Indique la référence du sujet et le numéro de la question. Explique l’étape qui te paraît incorrecte, sans données personnelles. »

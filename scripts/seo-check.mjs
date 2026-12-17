@@ -5,6 +5,7 @@ import { guides, topics, guidePath } from "../src/lib/guides.ts";
 import { canonicalUrl, alternateLinks } from "../src/lib/seo.ts";
 import { entries } from "../src/lib/revision-directory.ts";
 const pairs = [
+  ["/about","/fr/a-propos"],["/help","/fr/aide"],
   ["/", "/fr"],
   ["/pricing", "/fr/tarifs"],
   ...["terms", "privacy", "refund"].map((x) => ["/" + x, "/fr/" + x]),

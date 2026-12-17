@@ -1,16 +1,7 @@
 import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
-import {
-  BadgeCheck,
-  BookOpen,
-  CheckCircle2,
-  Flame,
-  Medal,
-  RefreshCw,
-  Star,
-  Trophy,
-} from "lucide-react";
+import { BookOpen, CheckCircle2, Flame, Medal, RefreshCw, Star, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useStudyProfile } from "@/hooks/use-study-profile";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
@@ -36,10 +27,7 @@ export const Route = createFileRoute("/_app/leaderboard")({
 type LeaderboardRow = {
   user_id: string;
   name: string;
-  country: string;
-  region: string;
-  city: string;
-  location_verified: boolean;
+
   education_system: EducationSystem;
   level: Level;
   class_level: ClassLevel;
@@ -72,22 +60,6 @@ function educationSystemFromClassLevel(classLevel: ClassLevel): EducationSystem 
 function levelLabel(level: Level, classLevel?: ClassLevel) {
   const system = classLevel ? educationSystemFromClassLevel(classLevel) : "gce";
   return levelLabelForSystem(level, system);
-}
-
-function locationLabel(row: LeaderboardRow) {
-  return [row.city, row.region].filter(Boolean).join(", ") || row.country;
-}
-
-function VerifiedBadge() {
-  return (
-    <span
-      className="inline-flex items-center gap-0.5 text-xs text-muted-foreground"
-      title="Verified location"
-    >
-      <BadgeCheck className="h-3.5 w-3.5 text-accent" />
-      Verified
-    </span>
-  );
 }
 
 function ScoreBreakdown({ row }: { row: LeaderboardRow }) {
@@ -144,7 +116,14 @@ function LeaderboardPage() {
         setRows([]);
         setError(error.message);
       } else {
-        setRows((data ?? []) as LeaderboardRow[]);
+        setRows(
+          ((data ?? []) as LeaderboardRow[]).map((row, i) => ({
+            ...row,
+            name: /^Learner [A-F0-9]{6}$/.test(row.name) ? row.name : "Learner " + (i + 1),
+            topics_understood: row.topics_understood ?? 0,
+            topics_review: row.topics_review ?? 0,
+          })),
+        );
       }
       setLoading(false);
     });
@@ -209,15 +188,21 @@ function LeaderboardPage() {
         title={fr ? "Classement" : "Leaderboard"}
         description={
           profile
-            ? `Top 50 ${levelLabel(profile.level, profile.classLevel)} learners ranked by question outcomes and topic understanding.`
+            ? fr
+              ? "Classement par niveau et par activité, sous pseudonyme. Ton nom et ta ville restent privés."
+              : "Ranked by level and practice activity using aliases. Your name and town stay private."
             : "Complete your profile to join the right study cohort."
         }
       />
 
       <div className="space-y-5 px-4 py-6 md:px-10 md:py-8">
         <PremiumGate
-          title="Premium leaderboard"
-          description="Upgrade to see the platform Top 50 and your own rank from questions passed and topics understood."
+          title={fr ? "Classement Premium" : "Premium leaderboard"}
+          description={
+            fr
+              ? "Consulte ton rang et les 50 premiers de ton niveau."
+              : "See the top 50 in your level and your own rank."
+          }
         >
           {error && (
             <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
@@ -303,7 +288,7 @@ function LeaderboardPage() {
                   <span>Rank</span>
                   <span>Learner</span>
                   <span>Level</span>
-                  <span>Location</span>
+                  <span>{fr ? "Jours actifs" : "Study days"}</span>
                   <span className="text-right">Score</span>
                   <span className="text-right">Passed</span>
                   <span className="text-right">Understood</span>
@@ -325,16 +310,15 @@ function LeaderboardPage() {
                         </span>
                         <span className="min-w-0">
                           <span className="flex items-center gap-1.5 truncate font-medium">
-                            {row.name}
+                            {fr ? row.name.replace(/^Learner /, "Élève ") : row.name}
                             {me && (
                               <span className="shrink-0 rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold text-accent">
-                                You
+                                {fr ? "Toi" : "You"}
                               </span>
                             )}
                           </span>
                           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                             {seriesLabel(row.series)}
-                            {row.location_verified && <VerifiedBadge />}
                           </span>
                         </span>
                         <span className="min-w-0 text-muted-foreground">
@@ -343,7 +327,7 @@ function LeaderboardPage() {
                           </span>
                         </span>
                         <span className="min-w-0 truncate text-xs text-muted-foreground">
-                          {locationLabel(row)}
+                          {row.study_days}
                         </span>
                         <span className="text-right font-medium">{row.score}</span>
                         <span className="text-right">{row.papers_completed}</span>
@@ -372,21 +356,15 @@ function LeaderboardPage() {
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className="flex items-center gap-1.5 truncate text-sm font-medium">
-                            {row.name}
+                            {fr ? row.name.replace(/^Learner /, "Élève ") : row.name}
                             {me && (
                               <span className="shrink-0 rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold text-accent">
-                                You
+                                {fr ? "Toi" : "You"}
                               </span>
                             )}
                           </p>
                           <p className="truncate text-xs text-muted-foreground">
-                            {seriesLabel(row.series)} · {locationLabel(row)}
-                            {row.location_verified && (
-                              <>
-                                {" · "}
-                                <VerifiedBadge />
-                              </>
-                            )}
+                            {seriesLabel(row.series)}
                           </p>
                         </div>
                         <div className="shrink-0 text-right">

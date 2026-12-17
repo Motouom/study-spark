@@ -11,8 +11,8 @@ export type ProfileRow = {
   region: string;
   city: string;
   location_verified: boolean;
-  location_latitude: number | null;
-  location_longitude: number | null;
+  location_latitude?: number | null;
+  location_longitude?: number | null;
   location_verified_at: string | null;
   level: string;
   class_level: string;
@@ -39,8 +39,8 @@ export function normalizeProfile(profile: Partial<StudentProfile>): StudentProfi
     region: profile.region ?? "Not set",
     city: profile.city ?? "",
     locationVerified: profile.locationVerified ?? false,
-    locationLatitude: profile.locationLatitude ?? null,
-    locationLongitude: profile.locationLongitude ?? null,
+    locationLatitude: null,
+    locationLongitude: null,
     locationVerifiedAt: profile.locationVerifiedAt ?? null,
     level: profile.level ?? "ordinary",
     classLevel:
@@ -66,8 +66,8 @@ export function profileFromRow(row: ProfileRow): StudentProfile {
     region: row.region,
     city: row.city,
     locationVerified: row.location_verified,
-    locationLatitude: row.location_latitude,
-    locationLongitude: row.location_longitude,
+    locationLatitude: null,
+    locationLongitude: null,
     locationVerifiedAt: row.location_verified_at,
     level: row.level as StudentProfile["level"],
     classLevel: row.class_level as StudentProfile["classLevel"],

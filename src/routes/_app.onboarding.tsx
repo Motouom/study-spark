@@ -1,3 +1,4 @@
+import { afterSignIn } from "@/lib/return-to";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -113,7 +114,7 @@ function Onboarding() {
         name: "onboarding_complete",
         props: { level: String(level), language: String(language) },
       });
-      await navigate({ to: "/dashboard" });
+      await navigate({ to: afterSignIn() });
     } catch (err) {
       const message =
         err instanceof Error
@@ -122,7 +123,7 @@ function Onboarding() {
             ? String(err.message)
             : "The profile could not be saved.";
       setError(
-        `${message} Please make sure the Supabase database setup SQL has been run, then try again.`,
+        `${message} ${language === "french" ? "Réessaie ou contacte le support." : "Try again or contact support."}`,
       );
     } finally {
       setSaving(false);
@@ -135,7 +136,7 @@ function Onboarding() {
   }, [name, user]);
 
   useEffect(() => {
-    if (profile) void navigate({ to: "/dashboard" });
+    if (profile) void navigate({ to: afterSignIn() });
   }, [navigate, profile]);
 
   const stepValid =

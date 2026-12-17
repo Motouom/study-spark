@@ -1,0 +1,65 @@
+{
+  "advanced": {
+    "Agricultural Science": 3,
+    "Biology": 4,
+    "Chemistry": 4,
+    "Computer Science": 3,
+    "English Language": 3,
+    "Food Science and Nutrition": 3,
+    "Further Mathematics": 5,
+    "Geology": 3,
+    "ICT": 3,
+    "Physics": 4,
+    "Pure Mathematics with Mechanics": 7,
+    "Pure Mathematics with Statistics": 5,
+    "Mathematics": 14,
+    "Accounting": 11,
+    "Business Studies": 10,
+    "Economics": 2
+  },
+  "ordinary": {
+    "Additional Mathematics": 2,
+    "Biology": 8,
+    "Chemistry": 2,
+    "Mathematics": 6,
+    "Physics": 14,
+    "Accounting": 12,
+    "Business Studies": 6
+  },
+  "Baccalauréat": {
+    "Chimie": 8,
+    "Comptabilité": 1,
+    "Économie d'Entreprise": 1,
+    "Français": 7,
+    "Informatique": 8,
+    "Mathématiques": 9,
+    "Mathématiques Appliquées": 10,
+    "Philosophie": 11,
+    "Physique": 8,
+    "Sciences de la Vie et de la Terre": 8,
+    "Sciences Économiques et Sociales": 10
+  },
+  "Probatoire": {
+    "Chimie": 1,
+    "Comptabilité": 10,
+    "Économie": 7,
+    "Économie d'Entreprise": 3,
+    "Français": 5,
+    "Histoire-Géographie": 1,
+    "Informatique": 3,
+    "Mathématiques": 4,
+    "Philosophie": 2,
+    "Physique": 3,
+    "Sciences de la Vie et de la Terre": 3
+  },
+  "BEPC": {
+    "Anglais": 11,
+    "Éducation à la Citoyenneté et à la Morale": 11,
+    "Français": 11,
+    "Histoire-Géographie": 11,
+    "Informatique": 10,
+    "Mathématiques": 7,
+    "Physique-Chimie": 11,
+    "Sciences de la Vie et de la Terre": 10
+  }
+}

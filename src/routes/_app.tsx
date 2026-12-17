@@ -175,7 +175,7 @@ function SidebarContent({
             <div className="truncate text-sm font-medium">{shownName}</div>
           </div>
           <Link
-            to="/pricing"
+            to={locale === "fr" ? "/fr/tarifs" : "/pricing"}
             onClick={onNavigate}
             className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-1 text-[10px] font-medium"
           >
@@ -223,7 +223,9 @@ function LearnerShell() {
 
   useEffect(() => {
     if (supabaseConfigured() && loaded && !user) {
-      void navigate({ to: "/signin" });
+      void navigate({
+        to: location.pathname === "/support" ? (locale === "fr" ? "/fr/aide" : "/help") : "/signin",
+      });
       return;
     }
 
@@ -237,7 +239,7 @@ function LearnerShell() {
     ) {
       void navigate({ to: "/onboarding" });
     }
-  }, [loaded, location.pathname, navigate, profileError, savedProfile, user]);
+  }, [loaded, locale, location.pathname, navigate, profileError, savedProfile, user]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -418,7 +420,9 @@ function LearnerShell() {
                                 ? "/dashboard"
                                 : item.kind === "streak"
                                   ? "/streak"
-                                  : "/pricing",
+                                  : locale === "fr"
+                                    ? "/fr/tarifs"
+                                    : "/pricing",
                         });
                       }}
                       className={`block w-full border-b border-border px-4 py-3 text-left text-sm transition-colors hover:bg-secondary/70 ${
@@ -461,7 +465,7 @@ function LearnerShell() {
                   )}
             </span>
             <Button asChild size="sm" variant="outline" className="shrink-0">
-              <Link to="/pricing">{t("app.renewPremium")}</Link>
+              <Link to={locale === "fr" ? "/fr/tarifs" : "/pricing"}>{t("app.renewPremium")}</Link>
             </Button>
           </div>
         )}

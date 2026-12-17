@@ -418,7 +418,7 @@ function TopicResults({
 }
 
 function TopicCard({ topic }: { topic: CourseTopic }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   if (topic.course.isLocked) {
     return (
       <article className="rounded-xl border border-border bg-card p-4 opacity-90">
@@ -434,7 +434,7 @@ function TopicCard({ topic }: { topic: CourseTopic }) {
           {topic.course.language === "french" ? "Français" : "English"}
         </p>
         <Button asChild size="sm" className="mt-4">
-          <Link to="/pricing">
+          <Link to={locale === "fr" ? "/fr/tarifs" : "/pricing"}>
             <Sparkles className="mr-1.5 h-4 w-4" />
             {t("common.viewPremium")}
           </Link>

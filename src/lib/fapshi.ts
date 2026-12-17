@@ -69,7 +69,7 @@ async function provider(path: string, body?: object) {
   if (!payload || !validReference(payload.transId)) throw new Error("Missing payment reference");
   return payload;
 }
-export async function initiateFapshiPayment(tx: Transaction, email?: string) {
+export async function initiateFapshiPayment(tx: Transaction, email?: string, fr = false) {
   const origin =
     paymentEnvironment() === "live"
       ? "https://studysparkedu.com"
@@ -79,8 +79,14 @@ export async function initiateFapshiPayment(tx: Transaction, email?: string) {
     email,
     externalId: tx.external_id,
     userId: tx.user_id,
-    redirectUrl: origin + "/pricing?payment_return=1&order=" + encodeURIComponent(tx.external_id),
-    message: "StudySpark Premium " + tx.billing_interval + " subscription",
+    redirectUrl:
+      origin +
+      (fr ? "/fr/tarifs" : "/pricing") +
+      "?payment_return=1&order=" +
+      encodeURIComponent(tx.external_id),
+    message:
+      "StudySpark Premium · " +
+      (tx.billing_interval === "monthly" ? (fr ? "1 mois" : "1 month") : fr ? "1 an" : "1 year"),
   });
   return { transId: payment.transId as string, link: checkoutLink(payment.link) };
 }

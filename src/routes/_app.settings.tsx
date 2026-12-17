@@ -210,7 +210,7 @@ function SettingsPage() {
         );
         return;
       }
-      const code = await openCheckout(user.id, record.billing_interval);
+      const code = await openCheckout(user.id, record.billing_interval, locale);
       if (code !== "redirect") setRetryError(checkoutNotice(code, locale === "fr"));
     } catch {
       setRetryError(t("pricing.paymentCheckFailed"));
@@ -476,7 +476,7 @@ function SettingsPage() {
                   </SelectContent>
                 </Select>
               </Row>
-              <Row label="Country" hint="Used for national rankings">
+              <Row label="Country" hint="Private to your profile">
                 <Select value={country} onValueChange={setCountry}>
                   <SelectTrigger className="max-w-md">
                     <SelectValue />
@@ -490,7 +490,7 @@ function SettingsPage() {
                   </SelectContent>
                 </Select>
               </Row>
-              <Row label={t("onboarding.region")} hint="Used for regional rankings">
+              <Row label={t("onboarding.region")} hint="Private to your profile">
                 <Select
                   disabled={browserLocation.verifying}
                   value={region}
@@ -508,7 +508,7 @@ function SettingsPage() {
                   </SelectContent>
                 </Select>
               </Row>
-              <Row label="Town or city" hint="Used for local rankings when available">
+              <Row label="Town or city" hint="Optional and private">
                 <Input
                   value={city}
                   onChange={(event) => setCity(event.target.value)}
@@ -518,7 +518,7 @@ function SettingsPage() {
               </Row>
               <Row
                 label="Location verification"
-                hint="Uses browser permission to verify this device's location"
+                hint="The device suggests a region without sending coordinates"
               >
                 <div className="flex flex-col gap-2">
                   <Button
@@ -714,18 +714,22 @@ function SettingsPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-medium">
-                      {premiumActive ? "Premium plan" : "Free preview plan"}
+                      {premiumActive ? "Premium" : locale === "fr" ? "Gratuit" : "Free"}
                     </span>
-                    <Badge variant="secondary">Current</Badge>
+                    <Badge variant="secondary">{locale === "fr" ? "Actuel" : "Current"}</Badge>
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {premiumActive
-                      ? "Your account can access all matching protected papers and premium learner tools."
-                      : "Free accounts can open only the preview papers. Upgrade for full access."}
+                      ? locale === "fr"
+                        ? "Tu peux ouvrir tous les sujets de ton profil."
+                        : "You can open all papers matching your study profile."
+                      : locale === "fr"
+                        ? "Tu peux ouvrir le premier sujet de chaque type disponible par matière."
+                        : "You can open the first paper of each available type per subject."}
                   </p>
                   <div className="mt-3 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
                     <span>
-                      Expires:{" "}
+                      {locale === "fr" ? "Expiration" : "Expires"} ·{" "}
                       {subscription?.premiumUntil
                         ? new Date(subscription.premiumUntil).toLocaleDateString()
                         : premiumActive
@@ -733,31 +737,36 @@ function SettingsPage() {
                           : "Not active"}
                     </span>
                     <span>
-                      Billing:{" "}
+                      {locale === "fr" ? "Facturation" : "Billing"} ·{" "}
                       {subscription?.billingInterval
                         ? `${subscription.billingInterval} · ${subscription.subscriptionStatus ?? "pending"}`
                         : "None"}
                     </span>
                     <span>
-                      Last payment:{" "}
+                      {locale === "fr" ? "Dernier paiement" : "Last payment"} ·{" "}
                       {subscription?.lastPaymentStatus
                         ? `${subscription.lastPaymentStatus}${subscription.lastPaymentAmountXaf ? ` · FCFA ${subscription.lastPaymentAmountXaf.toLocaleString()}` : ""}`
                         : "None"}
                     </span>
-                    <span>Renewal: {subscription?.autoRenew ? "Automatic" : "Manual"}</span>
+                    <span>{locale === "fr" ? "Renouvellement manuel" : "Manual renewal"}</span>
                   </div>
                 </div>
                 <Button asChild>
-                  <Link to="/pricing">
-                    <Sparkles className="mr-1.5 h-4 w-4" /> Upgrade
+                  <Link to={locale === "fr" ? "/fr/tarifs" : "/pricing"}>
+                    <Sparkles className="mr-1.5 h-4 w-4" />{" "}
+                    {locale === "fr" ? "Voir les tarifs" : "View pricing"}
                   </Link>
                 </Button>
               </div>
             </Section>
 
             <Section
-              title="Payment history"
-              description="Your recent Premium payments. Failed or expired payments can be retried."
+              title={locale === "fr" ? "Historique des paiements" : "Payment history"}
+              description={
+                locale === "fr"
+                  ? "Paiements Premium récents. En cas d’échec ou d’expiration, vérifie tout débit avant de réessayer."
+                  : "Recent Premium payments. Check for any debit before retrying a failed or expired payment."
+              }
             >
               {historyError && (
                 <p className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
@@ -771,9 +780,13 @@ function SettingsPage() {
               )}
               {paymentNotice && <p role="status">{paymentNotice}</p>}
               {!historyLoaded ? (
-                <p className="text-sm text-muted-foreground">Loading payment history...</p>
+                <p className="text-sm text-muted-foreground">
+                  {locale === "fr" ? "Chargement des paiements…" : "Loading payment history..."}
+                </p>
               ) : paymentHistory.length === 0 ? (
-                <p className="text-sm text-muted-foreground">No payments yet.</p>
+                <p className="text-sm text-muted-foreground">
+                  {locale === "fr" ? "Aucun paiement." : "No payments yet."}
+                </p>
               ) : (
                 <div className="space-y-2">
                   {paymentHistory.map((record) => (
@@ -853,23 +866,33 @@ function SettingsPage() {
             >
               <div className="flex flex-wrap gap-3 text-sm">
                 <Button asChild variant="outline" size="sm">
-                  <Link to="/terms">Terms of Service</Link>
+                  <Link to={locale === "fr" ? "/fr/terms" : "/terms"}>
+                    {locale === "fr" ? "Conditions" : "Terms of Service"}
+                  </Link>
                 </Button>
                 <Button asChild variant="outline" size="sm">
-                  <Link to="/privacy">Privacy Policy</Link>
+                  <Link to={locale === "fr" ? "/fr/privacy" : "/privacy"}>
+                    {locale === "fr" ? "Confidentialité" : "Privacy Policy"}
+                  </Link>
                 </Button>
                 <Button asChild variant="outline" size="sm">
-                  <Link to="/refund">Refund & Cancellation</Link>
+                  <Link to={locale === "fr" ? "/fr/refund" : "/refund"}>
+                    {locale === "fr" ? "Remboursements" : "Refund & Cancellation"}
+                  </Link>
                 </Button>
                 <Button asChild variant="outline" size="sm">
-                  <Link to="/pricing">Pricing</Link>
+                  <Link to={locale === "fr" ? "/fr/tarifs" : "/pricing"}>
+                    {locale === "fr" ? "Tarifs" : "Pricing"}
+                  </Link>
                 </Button>
                 <Button asChild variant="outline" size="sm">
                   <Link to="/support">Support</Link>
                 </Button>
               </div>
               <p className="text-xs leading-relaxed text-muted-foreground">
-                Premium payments are processed only via{" "}
+                {locale === "fr"
+                  ? "Les paiements passent par"
+                  : "Premium payments are processed only via"}{" "}
                 <a
                   href="https://www.fapshi.com"
                   target="_blank"
@@ -878,8 +901,12 @@ function SettingsPage() {
                 >
                   Fapshi
                 </a>{" "}
-                in FCFA (MTN Mobile Money, Orange Money, and other Fapshi channels where available).
-                See refund terms before paying. For help, contact support@studyspark.cm.
+                {locale === "fr"
+                  ? "en FCFA (MTN Mobile Money ou Orange Money selon la disponibilité)."
+                  : "in FCFA (MTN Mobile Money, Orange Money, and other Fapshi channels where available)."}
+                {locale === "fr"
+                  ? "Consulte les conditions de remboursement avant de payer. Aide · motouomvictoire@gmail.com"
+                  : "See refund terms before paying. For help, contact motouomvictoire@gmail.com."}
               </p>
             </Section>
 
@@ -891,7 +918,9 @@ function SettingsPage() {
                 <div>
                   <div className="font-medium">Signed in account</div>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Sign out after changing your Supabase admin role so the new role is loaded.
+                    {locale === "fr"
+                      ? "Déconnecte-toi sur un appareil partagé."
+                      : "Sign out when using a shared device."}
                   </p>
                 </div>
                 <Button variant="outline" onClick={() => void handleSignOut()}>
@@ -934,8 +963,8 @@ function SettingsPage() {
                   <div>
                     <h3 className="text-sm font-medium text-destructive">This cannot be undone.</h3>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      This deletes your Supabase auth user. Your study profile and progress are
-                      removed by database cascade rules.
+                      This deletes your sign-in account. Your study profile and progress are removed
+                      along with your account.
                     </p>
                   </div>
                 </div>

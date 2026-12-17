@@ -36,7 +36,7 @@ export default function CommandMenu({
   isAdmin: boolean;
 }) {
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { profile } = useStudyProfile();
   const content = useStudyContent(open ? profile : null, { includeContent: false });
   const searchTopics = content.documents.filter((d) => !d.isLocked);
@@ -60,7 +60,7 @@ export default function CommandMenu({
           <CommandItem onSelect={() => go("/settings")}>
             <Settings className="mr-2 h-4 w-4" /> {t("common.settings")}
           </CommandItem>
-          <CommandItem onSelect={() => go("/pricing")}>
+          <CommandItem onSelect={() => go(locale === "fr" ? "/fr/tarifs" : "/pricing")}>
             <Sparkles className="mr-2 h-4 w-4" /> {t("app.upgradeToPremium")}
           </CommandItem>
 

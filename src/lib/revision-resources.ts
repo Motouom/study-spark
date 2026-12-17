@@ -1,6 +1,6 @@
 import catalog from "./revision-catalog.json";
 import articles from "./revision-strategies.json" with { type: "json" };
-import { bySlug, type Entry } from "./revision-directory";
+import { childrenOf, bySlug, type Entry } from "./revision-directory";
 export type Paper = { id: string; title: string; count: number };
 type Subject = {
   subject: string;
@@ -44,6 +44,8 @@ export function resourceFor(entry: Entry, previews: Paper[] | null = []) {
     return { ...entry, resource: "strategy" as const, ...article };
   }
   if ("subject" in item) {
+    const related = childrenOf(slug).find((e) => e.kind === "practice");
+    const task = related ? (catalog as Record<string, Subject | Practice>)[related.slug] : null;
     const description = fr
       ? `${title} · ${item.unit}. Exemple expliqué, méthode de résolution et erreur à éviter.`
       : `${title} practice on ${item.unit.toLowerCase()}. Study a worked example and learn how to avoid a common mistake.`;
@@ -51,6 +53,7 @@ export function resourceFor(entry: Entry, previews: Paper[] | null = []) {
       ...entry,
       ...item,
       resource: "subject" as const,
+      exercise: task && "answer" in task ? task : null,
       description,
       papers,
       unavailable: previews === null,

@@ -1,3 +1,5 @@
+import { useI18n } from "@/lib/i18n";
+import { afterSignIn } from "@/lib/return-to";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -9,13 +11,14 @@ export const Route = createFileRoute("/auth/callback")({
 });
 
 function AuthCallback() {
+  const fr = useI18n().locale === "fr";
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function finishSignIn() {
       if (!supabase) {
-        setError("Supabase is not configured in this environment.");
+        setError(fr ? "Connexion indisponible." : "Sign-in is unavailable.");
         return;
       }
 
@@ -36,30 +39,41 @@ function AuthCallback() {
         const { data } = await supabase.auth.getSession();
         if (data.session) {
           window.history.replaceState(null, "", window.location.pathname);
-          await navigate({ to: "/dashboard" });
+          await navigate({ to: afterSignIn() });
           return;
         }
         await new Promise((resolve) => window.setTimeout(resolve, 300));
       }
 
-      setError("Sign-in took too long. Please try signing in again.");
+      setError(
+        fr ? "La connexion a expiré. Réessaie." : "Sign-in took too long. Please try again.",
+      );
     }
 
     void finishSignIn();
-  }, [navigate]);
+  }, [fr, navigate]);
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background px-6">
       <div className="w-full max-w-sm rounded-xl border border-border bg-card p-6 text-center">
         <h1 className="font-display text-2xl text-foreground">
-          {error ? "Sign-in could not finish" : "Finishing sign-in..."}
+          {fr
+            ? error
+              ? "Échec de la connexion"
+              : "Connexion en cours…"
+            : error
+              ? "Sign-in could not finish"
+              : "Finishing sign-in…"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          {error ?? "Please wait while StudySpark saves your session."}
+          {error ??
+            (fr
+              ? "Patiente pendant l’enregistrement de ta session."
+              : "Please wait while StudySpark saves your session.")}
         </p>
         {error && (
           <Button asChild className="mt-5 w-full">
-            <Link to="/signin">Back to sign in</Link>
+            <Link to="/signin">{fr ? "Retour à la connexion" : "Back to sign in"}</Link>
           </Button>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { ExamPlan } from "@/components/ExamPlan";
 import { startWait } from "@/lib/wait-time";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
@@ -151,7 +152,7 @@ function Stat({
 
 function Dashboard() {
   const { t, locale } = useI18n();
-  const { profile: savedProfile, loaded: profileLoaded } = useStudyProfile();
+  const { user, profile: savedProfile, loaded: profileLoaded } = useStudyProfile();
   const readingProgress = usePaperStudyOverview();
   const structuralProgress = useStructuralProgress();
   const topicProgress = useTopicUnderstandingOverview();
@@ -456,6 +457,14 @@ function Dashboard() {
           </div>
         </div>
       </section>
+      {user && (
+        <ExamPlan
+          key={user.id}
+          userId={user.id}
+          fr={locale === "fr"}
+          items={structuralProgress.progress}
+        />
+      )}
 
       {premium ? (
         <section className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
@@ -501,7 +510,7 @@ function Dashboard() {
               </div>
             </div>
             <Button asChild>
-              <Link to="/pricing">
+              <Link to={locale === "fr" ? "/fr/tarifs" : "/pricing"}>
                 <Sparkles className="mr-1.5 h-4 w-4" />
                 {t("common.viewPremium")}
               </Link>

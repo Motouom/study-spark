@@ -379,7 +379,7 @@ function SearchResults({
 }
 
 function PaperCard({ document, bestPercent }: { document: CourseDocument; bestPercent: number }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const series = document.series.map((id) => seriesLabel(id as Series)).join(", ");
   const classes = document.classLevels.map((id) => classLabel(id)).join(", ");
   const exams = Array.from(
@@ -398,10 +398,10 @@ function PaperCard({ document, bestPercent }: { document: CourseDocument; bestPe
         </div>
         <h3 className="mt-4 line-clamp-2 text-sm font-medium leading-snug">{document.title}</h3>
         <p className="mt-2 line-clamp-3 break-words text-xs text-muted-foreground">
-          {metadata} · {t("library.premiumBlurb")}
+          {metadata} · {document.id.slice(0, 8)} · {t("library.premiumBlurb")}
         </p>
         <Button asChild size="sm" className="mt-4">
-          <Link to="/pricing">
+          <Link to={locale === "fr" ? "/fr/tarifs" : "/pricing"}>
             <Sparkles className="mr-1.5 h-4 w-4" />
             {t("library.unlock")}
           </Link>
@@ -438,7 +438,7 @@ function PaperCard({ document, bestPercent }: { document: CourseDocument; bestPe
         {document.title}
       </h3>
       <p className="mt-2 line-clamp-3 break-words text-xs text-muted-foreground">
-        {metadata} · {t("library.protectedPaper")}
+        {metadata} · {document.id.slice(0, 8)} · {t("library.protectedPaper")}
       </p>
       {bestPercent > 0 && (
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-secondary">

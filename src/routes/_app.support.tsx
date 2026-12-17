@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_app/support")({
   component: SupportPage,
 });
 
-const SUPPORT_EMAIL = "motouomvictor@gmail.com";
+import { email as SUPPORT_EMAIL, whatsapp } from "@/lib/contact";
 
 type IssueCategory =
   | "login"
@@ -94,6 +94,9 @@ function SupportPage() {
   return (
     <>
       <PageHeader title={t("support.title")} description={t("support.description")} />
+      <a className="underline" href={whatsapp}>
+        WhatsApp · +237 683 443 802
+      </a>
       <details className="my-4 rounded-xl border p-4">
         <summary>{fr ? "Signaler un abus" : "Report abuse"}</summary>
         <form
@@ -295,7 +298,7 @@ function SupportPage() {
           <h2 className="text-base font-medium">{t("support.quickLinksTitle")}</h2>
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             <Link
-              to="/pricing"
+              to={locale === "fr" ? "/fr/tarifs" : "/pricing"}
               className="flex items-center gap-2 rounded-lg border border-border bg-background p-3 text-sm hover:bg-secondary/40"
             >
               <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground" />

@@ -86,7 +86,7 @@ export function initiateCheckout(request: Request) {
         tx.billing_interval !== interval
       )
         throw new Error("Invalid reservation");
-      const payment = await initiateFapshiPayment(tx, user.email);
+      const payment = await initiateFapshiPayment(tx, user.email, body.locale === "fr");
       // A webhook can win the race. Never overwrite a settled transaction or expose an untracked checkout.
       const saved = await db
         .from("payment_transactions")

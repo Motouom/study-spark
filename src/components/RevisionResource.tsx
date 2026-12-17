@@ -1,3 +1,4 @@
+import { FreeTopic } from "./FreeTopic";
 import { useState } from "react";
 import { guidePath, topics } from "@/lib/guides";
 import { bySlug, childrenOf } from "@/lib/revision-directory";
@@ -53,6 +54,29 @@ function Points() {
   return (
     <section className={card}>
       <h2 className="font-display text-2xl">A Level points calculator</h2>
+      <p className="mt-3">
+        Check your entry route first. These university pages were checked on 17 December 2026.
+        Neither supplies a single grade conversion for every programme.
+      </p>
+      <ul className="my-4 list-disc space-y-3 pl-5">
+        <li>
+          <a
+            className={link}
+            href="https://www.ubuea.cm/index.php/faculties-schools/apply-to-university-of-buea/"
+          >
+            University of Buea
+          </a>{" "}
+          · Find the current call for your faculty and check compulsory subjects before adding any
+          points.
+        </li>
+        <li>
+          <a className={link} href="https://uniba.cm/admissions">
+            University of Bamenda
+          </a>{" "}
+          · Faculties consider academic qualifications. Professional schools may require a
+          competitive entrance exam with its own deadlines.
+        </li>
+      </ul>
       <p className="my-3">
         Enter only the points your programme assigns to each eligible subject. Leave unused subjects
         blank.
@@ -84,23 +108,32 @@ function Points() {
     </section>
   );
 }
-function Preview({ paper, fr }: { paper: Paper; fr: boolean }) {
+function Preview({ paper, fr, index }: { paper: Paper; fr: boolean; index: number }) {
   const [minutes, set] = useState("30");
   const review = Math.ceil(Number(minutes) / 5);
-  const seconds = Math.floor(((Number(minutes) - review) * 60) / Math.max(1, paper.count));
+  const read = Math.ceil(Number(minutes) / 10);
+  const work = Number(minutes) - review - read;
+  const part = paper.title.match(/\bP(?:aper\s*)?([12])\b/i)?.[1];
   const id = "paper-" + paper.id;
   return (
     <article className={card + " scroll-mt-6 target:ring-2 target:ring-primary"} id={id}>
       <h3 className="font-semibold">
         <a className={link} href={"#" + id}>
-          {paper.title}
+          {part
+            ? (fr ? "Épreuve " : "Paper ") +
+              part +
+              " · " +
+              (fr ? "Entraînement " : "Practice ") +
+              index
+            : paper.title}
         </a>
       </h3>
       {paper.count > 0 && (
         <>
           {" "}
           <p className="mt-2 text-sm">
-            {paper.count} {fr ? "blocs de questions" : "question blocks"}
+            {fr ? "Exercices originaux · Référence " : "Original practice · Reference "}
+            {paper.id.slice(0, 8)}
           </p>
           <details className="my-4">
             <summary className="cursor-pointer font-semibold">
@@ -120,8 +153,8 @@ function Preview({ paper, fr }: { paper: Paper; fr: boolean }) {
             <output>
               {+minutes >= 5 && +minutes <= 180 && Number.isInteger(+minutes)
                 ? fr
-                  ? `Prévois environ ${seconds} s par bloc et garde ${review} min pour la relecture. Adapte ce rythme au barème.`
-                  : `Allow about ${seconds} seconds per block and save ${review} minutes for review. Adjust for the marks available.`
+                  ? `Lis les consignes pendant ${read} min. Consacre ${work} min à un exercice ou à quelques QCM selon le barème. Garde ${review} min pour corriger une erreur et la refaire sans aide.`
+                  : `Read the instructions for ${read} min. Spend ${work} min on one problem or a few MCQs, guided by the marks. Use ${review} min to check your work and retry a mistake without notes.`
                 : fr
                   ? "Entre un nombre entier de 5 à 180."
                   : "Enter a whole number from 5 to 180."}
@@ -201,6 +234,23 @@ export function RevisionResource({ g }: { g: Resource }) {
           </section>
           <h2 className={heading}>{fr ? "Erreur à éviter" : "Common mistake"}</h2>
           <p>{g.trap}</p>
+          {g.exercise && (
+            <section className={card}>
+              <h2 className="mb-3 font-display text-2xl">
+                {fr ? "Vérifie ta méthode" : "Check your method"}
+              </h2>
+              <p>{g.exercise.question}</p>
+              <details className="mt-3">
+                <summary className="cursor-pointer font-semibold">
+                  {fr ? "Comparer ma réponse" : "Compare my answer"}
+                </summary>
+                <p className="mt-2">{g.exercise.answer}</p>
+              </details>
+            </section>
+          )}
+          {["gce-o-level-mathematics", "bepc-mathematiques"].includes(g.slug) && (
+            <MathsPractice fr={fr} />
+          )}
           <ResourceLinks parent={g.slug} fr={fr} />
         </>
       ) : (
@@ -237,9 +287,105 @@ export function RevisionResource({ g }: { g: Resource }) {
             : "The free examples are separate from the papers. Sign in for full access, which depends on your class and plan."}
         </p>
       )}
-      {papers.map((p) => (
-        <Preview key={p.id} paper={p} fr={fr} />
+      {papers.map((p, i) => (
+        <Preview
+          index={
+            1 +
+            papers
+              .slice(0, i)
+              .filter(
+                (other) =>
+                  other.title.match(/\bP(?:aper\s*)?([12])\b/i)?.[1] ===
+                  p.title.match(/\bP(?:aper\s*)?([12])\b/i)?.[1],
+              ).length
+          }
+          key={p.id}
+          paper={p}
+          fr={fr}
+        />
       ))}
+    </>
+  );
+}
+
+function MathsPractice({ fr }: { fr: boolean }) {
+  const questions = fr
+    ? [
+        [
+          "Algèbre",
+          "Résous 3(2x − 1) = 21. Vérifie la solution.",
+          "Divise les deux membres par 3 pour obtenir 2x − 1 = 7. Donc 2x = 8 et x = 4. Vérifie en remplaçant x par 4 dans le premier membre. On trouve 3 × 7 = 21.",
+          "Si tu développes, multiplie aussi −1 par 3.",
+        ],
+        [
+          "Géométrie",
+          "Un terrain rectangulaire mesure 12 m sur 5 m. Calcule la longueur de la diagonale.",
+          "Le triangle formé est rectangle. D’après Pythagore, d² = 12² + 5² = 169 m². La longueur est positive, donc d = 13 m.",
+          "169 est le carré de la longueur. Vérifie aussi que la diagonale dépasse le plus grand côté.",
+        ],
+        [
+          "Probabilités",
+          "Un sac contient 3 boules rouges et 2 bleues indiscernables au toucher. On en tire deux au hasard sans remise. Quelle est la probabilité de tirer deux rouges ?",
+          "Au premier tirage, P(rouge) = 3/5. Après une rouge, il reste 2 rouges sur 4 boules. Multiplie les probabilités pour obtenir 3/5 × 2/4 = 3/10.",
+          "Sans remise, le nombre total de boules diminue aussi.",
+        ],
+        [
+          "Échelle",
+          "Sur une carte à l’échelle 1/50 000, deux villes sont distantes de 6 cm. Trouve la distance réelle en kilomètres.",
+          "6 × 50 000 = 300 000 cm. Comme 1 km = 100 000 cm, on trouve 3 km.",
+          "Exprime les deux distances dans la même unité avant de convertir.",
+        ],
+      ]
+    : [
+        [
+          "Algebra",
+          "Solve 3(2x − 1) = 21. Check your solution.",
+          "Divide both sides by 3 to get 2x − 1 = 7. Add 1 to get 2x = 8, so x = 4. Substitute 4 into the original expression to check that 3 × 7 = 21.",
+          "If you expand first, multiply the −1 by 3 too.",
+        ],
+        [
+          "Geometry",
+          "A rectangular field is 12 m long and 5 m wide. Find its diagonal.",
+          "The sides meet at a right angle. By Pythagoras, d² = 12² + 5² = 169 m². A length is positive, so d = 13 m.",
+          "169 is the square of the length. Check that the diagonal exceeds the longest side.",
+        ],
+        [
+          "Probability",
+          "A bag contains 3 red balls and 2 blue balls. Pick two at random without replacement. Find the probability that both are red.",
+          "The first ball is red with probability 3/5. After drawing a red ball, 2 of the remaining 4 are red. Multiply along this path to get 3/5 × 2/4 = 3/10.",
+          "Without replacement the total also decreases. A second denominator of 5 changes the experiment.",
+        ],
+        [
+          "Scale",
+          "On a map with scale 1 to 50,000, two towns are 6 cm apart. Find the real distance in kilometres.",
+          "Multiply 6 by 50,000 to get 300,000 cm. A kilometre contains 100,000 cm. Divide to obtain 3 km.",
+          "Use the same units on both sides of the scale before converting the answer.",
+        ],
+      ];
+  return (
+    <>
+      <h2 className={heading}>
+        {fr ? "Quatre exercices à faire sur papier" : "Four problems to work through on paper"}
+      </h2>
+      <p>
+        {fr
+          ? "Barème d’entraînement par exercice · 1 point pour la méthode, 1 pour le résultat avec l’unité éventuelle. Reprends sans aide les questions où tu as perdu un point."
+          : "Give yourself one practice mark for the method and one for the result with units where needed. Retry any problem where you lost a mark without looking at the answer."}
+      </p>
+      {questions.map(([title, q, a, trap]) => (
+        <section key={title} className={card}>
+          <h3 className="mb-2 font-semibold">{title}</h3>
+          <p>{q}</p>
+          <details className="mt-3">
+            <summary className="cursor-pointer font-semibold">
+              {fr ? "Correction et piège" : "Solution and common mistake"}
+            </summary>
+            <p className="my-3">{a}</p>
+            <p>{trap}</p>
+          </details>
+        </section>
+      ))}
+      <FreeTopic fr={fr} />
     </>
   );
 }
