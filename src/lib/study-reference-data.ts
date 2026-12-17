@@ -1,25 +1,19 @@
 export type EducationSystem = "gce" | "francophone";
 export type Language = "english" | "french";
 
-// GCE Level: ordinary = Form 3-5, advanced = Lower/Upper Sixth
-// Francophone Level: ordinary = Collège (6e-3e), advanced = Lycée (2nde-Tle)
+// GCE Level: ordinary = Form 5, advanced = Lower/Upper Sixth
+// Francophone Level: ordinary = Collège (3e), advanced = Lycée (1ère-Tle)
 export type Level = "ordinary" | "advanced";
 
 export type Exam = "school" | "gce_ol" | "gce_al" | "bepc" | "probatoire" | "baccalaureat";
 
 export type ClassLevel =
   // GCE Anglophone
-  | "form_3"
-  | "form_4"
   | "form_5"
   | "lower_sixth"
   | "upper_sixth"
   // Francophone
-  | "sixieme"
-  | "cinquieme"
-  | "quatrieme"
   | "troisieme"
-  | "seconde"
   | "premiere"
   | "terminale";
 
@@ -178,24 +172,18 @@ export const CAMEROON_REGIONS = [
 // GCE Class Levels
 // ─────────────────────────────────────────────────────────────────────────────
 export const GCE_CLASS_LEVELS: { id: ClassLevel; label: string; level: Level }[] = [
-  { id: "form_3", label: "Form 3", level: "ordinary" },
-  { id: "form_4", label: "Form 4", level: "ordinary" },
   { id: "form_5", label: "Form 5", level: "ordinary" },
   { id: "lower_sixth", label: "Lower Sixth", level: "advanced" },
   { id: "upper_sixth", label: "Upper Sixth", level: "advanced" },
 ];
 
 // Francophone Class Levels
-// Collège (1er cycle): 6e → 3e (BEPC at end of 3e)
-// Lycée (2nd cycle): 2nde → 1ère (Probatoire) → Tle (Baccalauréat)
+// Collège (1er cycle): 3e (BEPC at end of 3e)
+// Lycée (2nd cycle): 1ère (Probatoire) → Tle (Baccalauréat)
 export const FR_CLASS_LEVELS: { id: ClassLevel; label: string; level: Level }[] = [
-  { id: "sixieme", label: "Sixième", level: "ordinary" },
-  { id: "cinquieme", label: "Cinquième", level: "ordinary" },
-  { id: "quatrieme", label: "Quatrième", level: "ordinary" },
-  { id: "troisieme", label: "Troisième", level: "ordinary" },
-  { id: "seconde", label: "Seconde", level: "advanced" },
-  { id: "premiere", label: "Première", level: "advanced" },
-  { id: "terminale", label: "Terminale", level: "advanced" },
+  { id: "troisieme", label: "Troisième (BEPC)", level: "ordinary" },
+  { id: "premiere", label: "Première (Probatoire)", level: "advanced" },
+  { id: "terminale", label: "Terminale (BAC)", level: "advanced" },
 ];
 
 export const CLASS_LEVELS: { id: ClassLevel; label: string; level: Level }[] = [
@@ -701,10 +689,10 @@ export function examLabelForClassLevel(classLevel: ClassLevel) {
 }
 
 export function classCycleLabel(classLevel: ClassLevel) {
-  if (["sixieme", "cinquieme", "quatrieme", "troisieme"].includes(classLevel)) {
+  if (["troisieme"].includes(classLevel)) {
     return "Collège";
   }
-  if (["seconde", "premiere", "terminale"].includes(classLevel)) {
+  if (["premiere", "terminale"].includes(classLevel)) {
     return "Lycée";
   }
   if (["lower_sixth", "upper_sixth"].includes(classLevel)) {
@@ -761,7 +749,7 @@ export const TOPICS: Topic[] = [
     title: "Quadratic equations",
     description: "Factorization, completing the square, and graph interpretation.",
     level: "ordinary",
-    classLevels: ["form_4", "form_5"],
+    classLevels: ["form_5"],
     series: ["general", "science", "technical"],
     questionCount: 42,
     mastery: 72,
@@ -773,7 +761,7 @@ export const TOPICS: Topic[] = [
     title: "Motion and forces",
     description: "Speed, acceleration, Newton's laws, and simple calculations.",
     level: "ordinary",
-    classLevels: ["form_4", "form_5"],
+    classLevels: ["form_5"],
     series: ["science", "technical"],
     questionCount: 38,
     mastery: 61,
@@ -797,7 +785,7 @@ export const TOPICS: Topic[] = [
     title: "Cell biology",
     description: "Cell organelles, osmosis, diffusion, and microscopy.",
     level: "ordinary",
-    classLevels: ["form_3", "form_4", "form_5"],
+    classLevels: ["form_5"],
     series: ["general", "science"],
     questionCount: 44,
     mastery: 84,
@@ -809,7 +797,7 @@ export const TOPICS: Topic[] = [
     title: "Summary writing",
     description: "Identifying main ideas and writing concise answers.",
     level: "ordinary",
-    classLevels: ["form_3", "form_4", "form_5"],
+    classLevels: ["form_5"],
     series: ["general", "science", "arts", "commercial", "technical"],
     questionCount: 27,
     mastery: 77,
@@ -821,7 +809,7 @@ export const TOPICS: Topic[] = [
     title: "Grammaire essentielle",
     description: "Accords, conjugaison, pronoms et construction de phrases.",
     level: "ordinary",
-    classLevels: ["form_3", "form_4", "form_5"],
+    classLevels: ["form_5"],
     series: ["general", "science", "arts", "commercial", "technical"],
     questionCount: 36,
     mastery: 59,
@@ -858,7 +846,7 @@ export const TOPICS: Topic[] = [
     title: "Algèbre et équations",
     description: "Équations du premier et second degré, systèmes d'équations.",
     level: "ordinary",
-    classLevels: ["sixieme", "cinquieme", "quatrieme", "troisieme"],
+    classLevels: ["troisieme"],
     series: ["tronc_commun"],
     questionCount: 38,
     mastery: 65,
@@ -870,7 +858,7 @@ export const TOPICS: Topic[] = [
     title: "Mouvement et forces",
     description: "Vitesse, accélération, lois de Newton et calculs simples.",
     level: "ordinary",
-    classLevels: ["quatrieme", "troisieme"],
+    classLevels: ["troisieme"],
     series: ["tronc_commun"],
     questionCount: 32,
     mastery: 58,
@@ -882,7 +870,7 @@ export const TOPICS: Topic[] = [
     title: "La cellule",
     description: "Organites cellulaires, osmose, diffusion et microscopie.",
     level: "ordinary",
-    classLevels: ["sixieme", "cinquieme", "quatrieme", "troisieme"],
+    classLevels: ["troisieme"],
     series: ["tronc_commun"],
     questionCount: 40,
     mastery: 80,
@@ -894,7 +882,7 @@ export const TOPICS: Topic[] = [
     title: "Étude de texte",
     description: "Analyse de textes littéraires, figures de style et argumentation.",
     level: "ordinary",
-    classLevels: ["sixieme", "cinquieme", "quatrieme", "troisieme"],
+    classLevels: ["troisieme"],
     series: ["tronc_commun"],
     questionCount: 30,
     mastery: 75,
@@ -990,7 +978,7 @@ export const TOPICS: Topic[] = [
     title: "Algorithmique et programmation",
     description: "Structures de contrôle, tableaux et fonctions de base.",
     level: "advanced",
-    classLevels: ["seconde", "premiere", "terminale"],
+    classLevels: ["premiere", "terminale"],
     series: ["c", "d", "e", "ti", "acc", "cg", "fig", "ses"],
     questionCount: 36,
     mastery: 72,

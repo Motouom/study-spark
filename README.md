@@ -1,6 +1,6 @@
 # StudySpark
 
-StudySpark is a protected Cameroon GCE study platform for students from Form 3 through Upper Sixth. It delivers class-aware structural papers inside the app, tracks study activity, supports premium subscriptions through Fapshi, and uses AI assistance for learner progress insights and learning paths.
+StudySpark is a protected Cameroon GCE study platform for students from Form 5 through Upper Sixth. It delivers class-aware structural papers inside the app, tracks study activity, supports premium subscriptions through Fapshi, and uses AI assistance for learner progress insights and learning paths.
 
 The product is designed for Cameroonian learners who need focused revision without downloadable exam files, noisy ads, or generic international study flows.
 

@@ -14,7 +14,12 @@ describe("study-reference-data", () => {
   it("provides francophone class levels", () => {
     const levels = classLevelsForSystem("francophone");
     const ids = levels.map((level) => level.id);
-    expect(ids).toContain("sixieme");
+    expect(ids).toEqual(["troisieme", "premiere", "terminale"]);
+    expect(classLevelsForSystem("gce").map((c) => c.id)).toEqual([
+      "form_5",
+      "lower_sixth",
+      "upper_sixth",
+    ]);
     expect(ids).toContain("troisieme");
     expect(ids).toContain("premiere");
     expect(ids).toContain("terminale");

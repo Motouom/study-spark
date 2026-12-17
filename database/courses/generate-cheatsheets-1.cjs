@@ -3,7 +3,7 @@ const path = require("path");
 
 const O_SERIES = ["general", "science", "arts", "commercial", "technical"];
 const A_SERIES = ["a_science", "a_arts", "a_commercial"];
-const O_CLASSES = ["form_3", "form_4", "form_5"];
+const O_CLASSES = ["form_5"];
 const A_CLASSES = ["lower_sixth", "upper_sixth"];
 
 const SHEETS = [

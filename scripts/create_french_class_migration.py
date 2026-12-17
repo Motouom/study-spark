@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate an idempotent migration to seed French Seconde/Première content
+Generate an idempotent migration to seed French Première content
 into course_documents, mapped to existing francophone topics.
 """
 
@@ -14,80 +14,40 @@ MIGRATIONS = PROJECT_ROOT / "supabase/migrations"
 
 # dir -> (subject, class_levels, series, exam, topic_id)
 SUBJECT_MAP = {
-    "mathematiques-seconde": {
-        "subject": "Mathématiques", "class_levels": ["seconde"],
-        "series": ["c", "d", "e", "ti"], "exam": "Probatoire",
-        "topic_id": "fr-lycee-maths-analyse-algebre",
-    },
     "mathematiques-premiere": {
         "subject": "Mathématiques", "class_levels": ["premiere"],
         "series": ["c", "d", "e", "ti"], "exam": "Probatoire",
         "topic_id": "fr-premiere-math-probatoire",
-    },
-    "francais-seconde": {
-        "subject": "Français", "class_levels": ["seconde"],
-        "series": ["a1", "a2", "a4", "abi", "c", "d"], "exam": "Probatoire",
-        "topic_id": "fr-lycee-francais-methodes-bac",
     },
     "francais-premiere": {
         "subject": "Français", "class_levels": ["premiere"],
         "series": ["a1", "a2", "a4", "abi", "c", "d"], "exam": "Probatoire",
         "topic_id": "fr-premiere-a4-francais-dissertation",
     },
-    "physique-seconde": {
-        "subject": "Physique", "class_levels": ["seconde"],
-        "series": ["c", "d", "e", "ti"], "exam": "Probatoire",
-        "topic_id": "fr-lycee-physique-meca-elec",
-    },
     "physique-premiere": {
         "subject": "Physique", "class_levels": ["premiere"],
         "series": ["c", "d", "e", "ti"], "exam": "Probatoire",
         "topic_id": "fr-lycee-physique-meca-elec",
-    },
-    "chimie-seconde": {
-        "subject": "Chimie", "class_levels": ["seconde"],
-        "series": ["c", "d", "e", "ti"], "exam": "Probatoire",
-        "topic_id": "fr-lycee-chimie-solutions-organique",
     },
     "chimie-premiere": {
         "subject": "Chimie", "class_levels": ["premiere"],
         "series": ["c", "d", "e", "ti"], "exam": "Probatoire",
         "topic_id": "fr-lycee-chimie-solutions-organique",
     },
-    "svt-seconde": {
-        "subject": "Sciences de la Vie et de la Terre", "class_levels": ["seconde"],
-        "series": ["c", "d", "ti"], "exam": "Probatoire",
-        "topic_id": "fr-lycee-svt-genetique-immunologie",
-    },
     "svt-premiere": {
         "subject": "Sciences de la Vie et de la Terre", "class_levels": ["premiere"],
         "series": ["c", "d", "ti"], "exam": "Probatoire",
         "topic_id": "fr-lycee-svt-genetique-immunologie",
-    },
-    "histoire-geographie-seconde": {
-        "subject": "Histoire-Géographie", "class_levels": ["seconde"],
-        "series": ["a1", "a2", "a4", "abi", "c", "d"], "exam": "Probatoire",
-        "topic_id": "fr-premiere-a4-hg-cameroun",
     },
     "histoire-geographie-premiere": {
         "subject": "Histoire-Géographie", "class_levels": ["premiere"],
         "series": ["a1", "a2", "a4", "abi", "c", "d"], "exam": "Probatoire",
         "topic_id": "fr-premiere-a4-hg-cameroun",
     },
-    "informatique-seconde": {
-        "subject": "Informatique", "class_levels": ["seconde"],
-        "series": ["ti", "c", "d", "e"], "exam": "Probatoire",
-        "topic_id": "fr-lycee-info-algo-systemes",
-    },
     "informatique-premiere": {
         "subject": "Informatique", "class_levels": ["premiere"],
         "series": ["ti", "c", "d", "e"], "exam": "Probatoire",
         "topic_id": "fr-lycee-info-algo-systemes",
-    },
-    "philosophie-seconde": {
-        "subject": "Philosophie", "class_levels": ["seconde"],
-        "series": ["a1", "a2", "a4", "abi"], "exam": "Probatoire",
-        "topic_id": "fr-premiere-a4-philo-methodologie",
     },
     "philosophie-premiere": {
         "subject": "Philosophie", "class_levels": ["premiere"],
@@ -108,7 +68,7 @@ def make_uuid(seed):
 
 def main():
     lines = [
-        "-- Seed French Seconde/Première content for francophone subjects",
+        "-- Seed French Première content for francophone subjects",
         f"-- Generated: {datetime.now().isoformat()}",
         "BEGIN;",
         "",
@@ -203,7 +163,7 @@ ON CONFLICT (id) DO UPDATE SET
     lines.append("NOTIFY pgrst, 'reload schema';")
 
     timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
-    out = MIGRATIONS / f"{timestamp}_french_seconde_premiere.sql"
+    out = MIGRATIONS / f"{timestamp}_french_premiere.sql"
     out.write_text("\n".join(lines))
     print(f"Migration written: {out}")
     print(f"Total documents: {count}")

@@ -62,15 +62,7 @@ type LeaderboardRow = {
 const DISPLAY_LIMIT = 50;
 
 function isFrancophoneClassLevel(classLevel: ClassLevel): boolean {
-  return [
-    "sixieme",
-    "cinquieme",
-    "quatrieme",
-    "troisieme",
-    "seconde",
-    "premiere",
-    "terminale",
-  ].includes(classLevel);
+  return ["troisieme", "premiere", "terminale"].includes(classLevel);
 }
 
 function educationSystemFromClassLevel(classLevel: ClassLevel): EducationSystem {

@@ -10,7 +10,7 @@ const schemaMigrationPaths = [
 ].map((fileName) => join(process.cwd(), "database", "supabase", fileName));
 
 const classLevelsByLevel = {
-  ordinary: ["form_3", "form_4", "form_5"],
+  ordinary: ["form_5"],
   advanced: ["lower_sixth", "upper_sixth"],
 };
 const broadSeries = [

@@ -44,7 +44,7 @@
 ### 6. Supabase class/level/series constraints allow all curriculum paths
 
 - [x] **Code** — `supabase/migrations/20260921150015_expand_student_profile_bilingual_constraints.sql`:
-  - `class_level` allows `form_3, form_4, form_5, lower_sixth, upper_sixth` (English) and `sixieme, cinquieme, quatrieme, troisieme, seconde, premiere, terminale` (French).
+  - `class_level` allows `form_5, lower_sixth, upper_sixth` (English) and `troisieme, premiere, terminale` (French).
   - `series` allows `general, science, arts, commercial, technical, a_science, a_arts, a_commercial` (English) and `tronc_commun, a1, a2, a4, abi, c, d, e, ti, acc, cg, fig, ses` (French).
   - `education_system` allows `gce, francophone`; `level` allows `ordinary, advanced`; `language` allows `english, french`.
 

@@ -8,7 +8,7 @@ shape.
 
 StudySpark currently supports two curriculum paths:
 
-- `gce`: Anglophone GCE path for Form 3, Form 4, Form 5, Lower Sixth, and Upper Sixth.
+- `gce`: Anglophone GCE path for Form 5, Lower Sixth, and Upper Sixth.
 - `francophone`: Francophone path for Collège and Lycée learners.
 
 The selected path is stored on `student_profiles.education_system` and is used with language,
@@ -20,11 +20,7 @@ Francophone classes are represented independently from GCE classes:
 
 | App ID | Display Label | Cycle | Exam Context |
 | --- | --- | --- | --- |
-| `sixieme` | Sixième | Collège | School assessment |
-| `cinquieme` | Cinquième | Collège | School assessment |
-| `quatrieme` | Quatrième | Collège | School assessment |
 | `troisieme` | Troisième | Collège | BEPC |
-| `seconde` | Seconde | Lycée | School assessment |
 | `premiere` | Première | Lycée | Probatoire |
 | `terminale` | Terminale | Lycée | Baccalauréat |
 

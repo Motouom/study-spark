@@ -5,7 +5,7 @@ export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 export const DEFAULT_SEO_TITLE = "StudySpark - Cameroon GCE revision, past questions, and progress";
 
 export const DEFAULT_SEO_DESCRIPTION =
-  "StudySpark helps Cameroonian Form 3, Form 4, Form 5, Lower Sixth, and Upper Sixth students practise GCE O Level and A Level subjects with protected papers, topic courses, cheatsheets, and progress tracking.";
+  "StudySpark helps Cameroonian Form 5, Lower Sixth, and Upper Sixth students practise GCE O Level and A Level subjects with protected papers, topic courses, cheatsheets, and progress tracking.";
 
 export const FRENCH_SEO_TITLE =
   "StudySpark - Révision BEPC, Probatoire et Baccalauréat au Cameroun";
@@ -71,8 +71,6 @@ export function educationalAppSchema() {
       audienceType: "Cameroon secondary school and GCE candidates",
     },
     educationalLevel: [
-      "Form 3",
-      "Form 4",
       "Form 5",
       "Lower Sixth",
       "Upper Sixth",

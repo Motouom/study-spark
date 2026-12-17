@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const O_SERIES = ["general", "science", "arts", "commercial", "technical"];
-const O_CLASSES = ["form_3", "form_4", "form_5"];
+const O_CLASSES = ["form_5"];
 
 const SHEETS = [
   {

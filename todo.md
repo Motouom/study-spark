@@ -59,7 +59,7 @@ This is the working checklist for StudySpark. Keep it honest: mark an item done 
 - [ ] Fix language switching so selecting French reliably changes the interface and persists after reload.
 - [ ] Compare every French route against the English route and list missing copy, missing states, and broken labels.
 - [ ] Add enough real French/francophone content so the French side does not feel empty.
-- [ ] Add francophone papers for Sixieme, Cinquieme, Quatrieme, Troisieme, Seconde, Premiere, Terminale, BEPC, Probatoire, and Baccalaureat where available.
+- [ ] Add francophone papers for Troisieme, Premiere, Terminale, BEPC, Probatoire, and Baccalaureat where available.
 - [ ] Add French courses per topic, grouped inside subject cards.
 - [ ] Add French cheatsheets per topic, grouped inside subject cards.
 - [ ] Confirm French subject names, class labels, series labels, and exam labels are first-class, not forced into English GCE terms.

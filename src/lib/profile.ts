@@ -1,5 +1,5 @@
 import type { EducationSystem, StudentProfile } from "@/lib/study-reference-data";
-import { educationSystemForLanguage } from "@/lib/study-reference-data";
+import { classLevelsForSystem, educationSystemForLanguage } from "@/lib/study-reference-data";
 
 export const PROFILE_PREFIX = "studyspark.profile.";
 
@@ -43,7 +43,13 @@ export function normalizeProfile(profile: Partial<StudentProfile>): StudentProfi
     locationLongitude: profile.locationLongitude ?? null,
     locationVerifiedAt: profile.locationVerifiedAt ?? null,
     level: profile.level ?? "ordinary",
-    classLevel: profile.classLevel ?? defaultClassLevel,
+    classLevel:
+      classLevelsForSystem(educationSystem).find((c) => c.id === profile.classLevel)?.id ??
+      (profile.level === "advanced"
+        ? educationSystem === "gce"
+          ? "lower_sixth"
+          : "premiere"
+        : defaultClassLevel),
     series: profile.series ?? defaultSeries,
     subjects: profile.subjects ?? [],
     plan: profile.plan ?? "free",
