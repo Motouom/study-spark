@@ -1,3 +1,4 @@
+import { PdfViewButton } from "./PdfReader";
 import { useState } from "react";
 import data from "@/lib/free-topic.json";
 import { track } from "@/lib/analytics";
@@ -6,6 +7,7 @@ export const topic = data as [string, string, string[], number, string, string][
 export function FreeTopic({ fr }: { fr: boolean }) {
   const [answers, setAnswers] = useState<number[]>([]);
   const [order, setOrder] = useState(topic.map((_, i) => i));
+  const worksheet = fr ? "/pourcentages.pdf" : "/percentages.pdf";
   const [i, setI] = useState(0);
   const [en, frText, choices, right, why, pourquoi] = topic[order[i]];
   const choice = answers[i],
@@ -127,16 +129,27 @@ export function FreeTopic({ fr }: { fr: boolean }) {
           </p>
         )}
       </div>
-      <a
-        href={fr ? "/pourcentages.pdf" : "/percentages.pdf"}
-        download
-        className="mt-5 flex items-center gap-2 border-t pt-4 text-sm font-medium underline underline-offset-4"
-      >
-        <Download size={16} />
-        {fr
-          ? "Fiche PDF avec corrigé · 8 exercices"
-          : "Offline worksheet and answers · 8 questions (PDF)"}
-      </a>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+        <PdfViewButton
+          fr={fr}
+          title={fr ? "Pourcentages" : "Percentages"}
+          url={worksheet}
+          filename={worksheet.slice(1)}
+          className="min-h-11 rounded-xl border px-4 text-sm font-semibold hover:bg-muted"
+        >
+          {fr ? "Lire la fiche PDF" : "View worksheet PDF"}
+        </PdfViewButton>
+        <a
+          href={worksheet}
+          download
+          className="flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4"
+        >
+          <Download size={16} />
+          {fr
+            ? "Fiche PDF avec corrigé · 8 exercices"
+            : "Offline worksheet and answers · 8 questions (PDF)"}
+        </a>
+      </div>
     </section>
   );
 }
