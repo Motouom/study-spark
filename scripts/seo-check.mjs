@@ -5,12 +5,14 @@ import { guides, topics, guidePath } from "../src/lib/guides.ts";
 import { canonicalUrl, alternateLinks } from "../src/lib/seo.ts";
 import { entries } from "../src/lib/revision-directory.ts";
 const pairs = [
+  ["/gce", "/fr/gce"],
   ["/about","/fr/a-propos"],["/help","/fr/aide"],
   ["/", "/fr"],
   ["/pricing", "/fr/tarifs"],
   ...["terms", "privacy", "refund"].map((x) => ["/" + x, "/fr/" + x]),
 ];
 const paths = [
+  "/signin",
   ...pairs.flat(),
   ...guides.map(guidePath),
   ...topics.map(guidePath),
@@ -44,6 +46,16 @@ assert.equal(
   sitemap,
   "Run node scripts/seo-check.mjs --write",
 );
+const deployment = JSON.parse(readFileSync("vercel.json", "utf8"));
+for (const rule of deployment.headers) {
+  if (rule.headers.some((h) => h.key.toLowerCase() === "x-robots-tag" && /noindex/i.test(h.value))) {
+    const pattern = new RegExp("^" + rule.source.replace("/:path(", "/(") + "$");
+    for (const url of paths) assert.ok(!pattern.test(url), url + " has a noindex header");
+  }
+}
+assert.ok(deployment.redirects.some(
+  (r) => r.source === "/login" && r.destination === "/signin" && r.permanent,
+));
 const live = process.argv.includes("--live");
 // Local SSR checks exercise the real loader without credentials or network access.
 if (!live) {
@@ -100,7 +112,6 @@ const titles = new Set(),
 let failed = 0;
 const queue = [
   ...paths,
-  "/signin",
   "/dashboard",
   "/library",
   "/courses",
@@ -162,6 +173,15 @@ async function worker() {
         html,
         new RegExp('<html[^>]*lang="' + (path.startsWith("/fr") ? "fr" : "en") + '-CM"'),
       );
+      assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", /noindex/i);
+      if (path === "/signin") assert.match(head, /<title>StudySpark Login/);
+      if (["/", "/fr"].includes(path)) {
+        assert.ok(html.includes('href="' + (path === "/" ? "/gce" : "/fr/gce") + '"'));
+      }
+      if (path.endsWith("/gce")) {
+        assert.ok(html.includes('href="/api/gce/'));
+        assert.ok(html.length < 180000, "Do not serialize the entire catalogue");
+      }
       assert.deepEqual(robots, ["index, follow, max-image-preview:large"]);
       assert.deepEqual(values("rel", "canonical", "href"), [canonicalUrl(path)]);
       assert.deepEqual(values("property", "og:url", "content"), [canonicalUrl(path)]);

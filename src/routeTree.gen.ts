@@ -14,6 +14,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ControlPanel9k3xRouteImport } from './routes/control-panel-9k3x'
 import { Route as FrRouteImport } from './routes/fr'
+import { Route as GceRouteImport } from './routes/gce'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -50,6 +51,7 @@ import { Route as ControlPanel9k3xSettingsRouteImport } from './routes/control-p
 import { Route as ControlPanel9k3xUsersRouteImport } from './routes/control-panel-9k3x.users'
 import { Route as FrAProposRouteImport } from './routes/fr.a-propos'
 import { Route as FrAideRouteImport } from './routes/fr.aide'
+import { Route as FrGceRouteImport } from './routes/fr.gce'
 import { Route as FrPrivacyRouteImport } from './routes/fr.privacy'
 import { Route as FrRefundRouteImport } from './routes/fr.refund'
 import { Route as FrTarifsRouteImport } from './routes/fr.tarifs'
@@ -63,6 +65,7 @@ import { Route as ApiAiFormatPaperRouteImport } from './routes/api.ai.format-pap
 import { Route as ApiAiHealthRouteImport } from './routes/api.ai.health'
 import { Route as ApiAiLearningPathRouteImport } from './routes/api.ai.learning-path'
 import { Route as ApiAiProgressInsightRouteImport } from './routes/api.ai.progress-insight'
+import { Route as ApiGceIdRouteImport } from './routes/api.gce.$id'
 import { Route as ApiPaymentsHistoryRouteImport } from './routes/api.payments.history'
 import { Route as FrRevisionExamRouteImport } from './routes/fr.revision.$exam'
 import { Route as ApiPaymentsFapshiInitiateRouteImport } from './routes/api.payments.fapshi.initiate'
@@ -91,6 +94,11 @@ const ControlPanel9k3xRoute = ControlPanel9k3xRouteImport.update({
 const FrRoute = FrRouteImport.update({
   id: '/fr',
   path: '/fr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GceRoute = GceRouteImport.update({
+  id: '/gce',
+  path: '/gce',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HelpRoute = HelpRouteImport.update({
@@ -278,6 +286,11 @@ const FrAideRoute = FrAideRouteImport.update({
   path: '/aide',
   getParentRoute: () => FrRoute,
 } as any)
+const FrGceRoute = FrGceRouteImport.update({
+  id: '/gce',
+  path: '/gce',
+  getParentRoute: () => FrRoute,
+} as any)
 const FrPrivacyRoute = FrPrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -343,6 +356,11 @@ const ApiAiProgressInsightRoute = ApiAiProgressInsightRouteImport.update({
   path: '/api/ai/progress-insight',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGceIdRoute = ApiGceIdRouteImport.update({
+  id: '/api/gce/$id',
+  path: '/api/gce/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPaymentsHistoryRoute = ApiPaymentsHistoryRouteImport.update({
   id: '/api/payments/history',
   path: '/api/payments/history',
@@ -376,6 +394,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/control-panel-9k3x': typeof ControlPanel9k3xRouteWithChildren
   '/fr': typeof FrRouteWithChildren
+  '/gce': typeof GceRoute
   '/help': typeof HelpRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -411,6 +430,7 @@ export interface FileRoutesByFullPath {
   '/control-panel-9k3x/users': typeof ControlPanel9k3xUsersRoute
   '/fr/a-propos': typeof FrAProposRoute
   '/fr/aide': typeof FrAideRoute
+  '/fr/gce': typeof FrGceRoute
   '/fr/privacy': typeof FrPrivacyRoute
   '/fr/refund': typeof FrRefundRoute
   '/fr/tarifs': typeof FrTarifsRoute
@@ -425,6 +445,7 @@ export interface FileRoutesByFullPath {
   '/api/ai/health': typeof ApiAiHealthRoute
   '/api/ai/learning-path': typeof ApiAiLearningPathRoute
   '/api/ai/progress-insight': typeof ApiAiProgressInsightRoute
+  '/api/gce/$id': typeof ApiGceIdRoute
   '/api/payments/history': typeof ApiPaymentsHistoryRoute
   '/fr/revision/$exam': typeof FrRevisionExamRoute
   '/api/payments/fapshi/initiate': typeof ApiPaymentsFapshiInitiateRoute
@@ -435,6 +456,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/fr': typeof FrRouteWithChildren
+  '/gce': typeof GceRoute
   '/help': typeof HelpRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -470,6 +492,7 @@ export interface FileRoutesByTo {
   '/control-panel-9k3x/users': typeof ControlPanel9k3xUsersRoute
   '/fr/a-propos': typeof FrAProposRoute
   '/fr/aide': typeof FrAideRoute
+  '/fr/gce': typeof FrGceRoute
   '/fr/privacy': typeof FrPrivacyRoute
   '/fr/refund': typeof FrRefundRoute
   '/fr/tarifs': typeof FrTarifsRoute
@@ -484,6 +507,7 @@ export interface FileRoutesByTo {
   '/api/ai/health': typeof ApiAiHealthRoute
   '/api/ai/learning-path': typeof ApiAiLearningPathRoute
   '/api/ai/progress-insight': typeof ApiAiProgressInsightRoute
+  '/api/gce/$id': typeof ApiGceIdRoute
   '/api/payments/history': typeof ApiPaymentsHistoryRoute
   '/fr/revision/$exam': typeof FrRevisionExamRoute
   '/api/payments/fapshi/initiate': typeof ApiPaymentsFapshiInitiateRoute
@@ -497,6 +521,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/control-panel-9k3x': typeof ControlPanel9k3xRouteWithChildren
   '/fr': typeof FrRouteWithChildren
+  '/gce': typeof GceRoute
   '/help': typeof HelpRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -532,6 +557,7 @@ export interface FileRoutesById {
   '/control-panel-9k3x/users': typeof ControlPanel9k3xUsersRoute
   '/fr/a-propos': typeof FrAProposRoute
   '/fr/aide': typeof FrAideRoute
+  '/fr/gce': typeof FrGceRoute
   '/fr/privacy': typeof FrPrivacyRoute
   '/fr/refund': typeof FrRefundRoute
   '/fr/tarifs': typeof FrTarifsRoute
@@ -546,6 +572,7 @@ export interface FileRoutesById {
   '/api/ai/health': typeof ApiAiHealthRoute
   '/api/ai/learning-path': typeof ApiAiLearningPathRoute
   '/api/ai/progress-insight': typeof ApiAiProgressInsightRoute
+  '/api/gce/$id': typeof ApiGceIdRoute
   '/api/payments/history': typeof ApiPaymentsHistoryRoute
   '/fr/revision/$exam': typeof FrRevisionExamRoute
   '/api/payments/fapshi/initiate': typeof ApiPaymentsFapshiInitiateRoute
@@ -559,6 +586,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/control-panel-9k3x'
     | '/fr'
+    | '/gce'
     | '/help'
     | '/pricing'
     | '/privacy'
@@ -594,6 +622,7 @@ export interface FileRouteTypes {
     | '/control-panel-9k3x/users'
     | '/fr/a-propos'
     | '/fr/aide'
+    | '/fr/gce'
     | '/fr/privacy'
     | '/fr/refund'
     | '/fr/tarifs'
@@ -608,6 +637,7 @@ export interface FileRouteTypes {
     | '/api/ai/health'
     | '/api/ai/learning-path'
     | '/api/ai/progress-insight'
+    | '/api/gce/$id'
     | '/api/payments/history'
     | '/fr/revision/$exam'
     | '/api/payments/fapshi/initiate'
@@ -618,6 +648,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/fr'
+    | '/gce'
     | '/help'
     | '/pricing'
     | '/privacy'
@@ -653,6 +684,7 @@ export interface FileRouteTypes {
     | '/control-panel-9k3x/users'
     | '/fr/a-propos'
     | '/fr/aide'
+    | '/fr/gce'
     | '/fr/privacy'
     | '/fr/refund'
     | '/fr/tarifs'
@@ -667,6 +699,7 @@ export interface FileRouteTypes {
     | '/api/ai/health'
     | '/api/ai/learning-path'
     | '/api/ai/progress-insight'
+    | '/api/gce/$id'
     | '/api/payments/history'
     | '/fr/revision/$exam'
     | '/api/payments/fapshi/initiate'
@@ -679,6 +712,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/control-panel-9k3x'
     | '/fr'
+    | '/gce'
     | '/help'
     | '/pricing'
     | '/privacy'
@@ -714,6 +748,7 @@ export interface FileRouteTypes {
     | '/control-panel-9k3x/users'
     | '/fr/a-propos'
     | '/fr/aide'
+    | '/fr/gce'
     | '/fr/privacy'
     | '/fr/refund'
     | '/fr/tarifs'
@@ -728,6 +763,7 @@ export interface FileRouteTypes {
     | '/api/ai/health'
     | '/api/ai/learning-path'
     | '/api/ai/progress-insight'
+    | '/api/gce/$id'
     | '/api/payments/history'
     | '/fr/revision/$exam'
     | '/api/payments/fapshi/initiate'
@@ -741,6 +777,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ControlPanel9k3xRoute: typeof ControlPanel9k3xRouteWithChildren
   FrRoute: typeof FrRouteWithChildren
+  GceRoute: typeof GceRoute
   HelpRoute: typeof HelpRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -755,6 +792,7 @@ export interface RootRouteChildren {
   ApiAiHealthRoute: typeof ApiAiHealthRoute
   ApiAiLearningPathRoute: typeof ApiAiLearningPathRoute
   ApiAiProgressInsightRoute: typeof ApiAiProgressInsightRoute
+  ApiGceIdRoute: typeof ApiGceIdRoute
   ApiPaymentsHistoryRoute: typeof ApiPaymentsHistoryRoute
   ApiPaymentsFapshiInitiateRoute: typeof ApiPaymentsFapshiInitiateRoute
   ApiPaymentsFapshiVerifyRoute: typeof ApiPaymentsFapshiVerifyRoute
@@ -796,6 +834,13 @@ declare module '@tanstack/react-router' {
       path: '/fr'
       fullPath: '/fr'
       preLoaderRoute: typeof FrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gce': {
+      id: '/gce'
+      path: '/gce'
+      fullPath: '/gce'
+      preLoaderRoute: typeof GceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/help': {
@@ -1050,6 +1095,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrAideRouteImport
       parentRoute: typeof FrRoute
     }
+    '/fr/gce': {
+      id: '/fr/gce'
+      path: '/gce'
+      fullPath: '/fr/gce'
+      preLoaderRoute: typeof FrGceRouteImport
+      parentRoute: typeof FrRoute
+    }
     '/fr/privacy': {
       id: '/fr/privacy'
       path: '/privacy'
@@ -1139,6 +1191,13 @@ declare module '@tanstack/react-router' {
       path: '/api/ai/progress-insight'
       fullPath: '/api/ai/progress-insight'
       preLoaderRoute: typeof ApiAiProgressInsightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/gce/$id': {
+      id: '/api/gce/$id'
+      path: '/api/gce/$id'
+      fullPath: '/api/gce/$id'
+      preLoaderRoute: typeof ApiGceIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/payments/history': {
@@ -1266,6 +1325,7 @@ const ControlPanel9k3xRouteWithChildren =
 interface FrRouteChildren {
   FrAProposRoute: typeof FrAProposRoute
   FrAideRoute: typeof FrAideRoute
+  FrGceRoute: typeof FrGceRoute
   FrPrivacyRoute: typeof FrPrivacyRoute
   FrRefundRoute: typeof FrRefundRoute
   FrTarifsRoute: typeof FrTarifsRoute
@@ -1276,6 +1336,7 @@ interface FrRouteChildren {
 const FrRouteChildren: FrRouteChildren = {
   FrAProposRoute: FrAProposRoute,
   FrAideRoute: FrAideRoute,
+  FrGceRoute: FrGceRoute,
   FrPrivacyRoute: FrPrivacyRoute,
   FrRefundRoute: FrRefundRoute,
   FrTarifsRoute: FrTarifsRoute,
@@ -1291,6 +1352,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ControlPanel9k3xRoute: ControlPanel9k3xRouteWithChildren,
   FrRoute: FrRouteWithChildren,
+  GceRoute: GceRoute,
   HelpRoute: HelpRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
@@ -1305,6 +1367,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAiHealthRoute: ApiAiHealthRoute,
   ApiAiLearningPathRoute: ApiAiLearningPathRoute,
   ApiAiProgressInsightRoute: ApiAiProgressInsightRoute,
+  ApiGceIdRoute: ApiGceIdRoute,
   ApiPaymentsHistoryRoute: ApiPaymentsHistoryRoute,
   ApiPaymentsFapshiInitiateRoute: ApiPaymentsFapshiInitiateRoute,
   ApiPaymentsFapshiVerifyRoute: ApiPaymentsFapshiVerifyRoute,

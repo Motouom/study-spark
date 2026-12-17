@@ -19,15 +19,26 @@ import { useI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { track } from "@/lib/analytics";
 
+import { canonicalUrl, OG_IMAGE_URL } from "@/lib/seo";
+
+const title = "StudySpark Login | Sign in to StudySpark Cameroon";
+const description =
+  "Sign in to StudySpark Cameroon with Google or email to resume your GCE revision, track progress and practise exam questions. Browse free GCE PDFs without an account.";
+const url = canonicalUrl("/signin");
 export const Route = createFileRoute("/signin")({
   head: () => ({
     meta: [
-      { title: "Sign in — StudySpark" },
-      {
-        name: "description",
-        content: "Sign in to StudySpark to keep your progress synced across devices.",
-      },
+      { title },
+      { name: "description", content: description },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: url },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
+    links: [{ rel: "canonical", href: url }],
   }),
   component: SignIn,
 });
@@ -136,9 +147,17 @@ function SignIn() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background px-6 py-8">
-      <div className="mx-auto flex w-full max-w-sm items-center justify-between">
+      <div className="mx-auto flex w-full max-w-sm flex-wrap items-center justify-between gap-2">
         <Logo />
-        <LanguageSwitcher className="h-9 w-36" />
+        <div className="flex items-center gap-3">
+          <LanguageSwitcher className="h-9 w-28" />
+          <a
+            href={locale === "fr" ? "/fr/gce" : "/gce"}
+            className="font-semibold underline underline-offset-4"
+          >
+            GCE
+          </a>
+        </div>
       </div>
 
       <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">

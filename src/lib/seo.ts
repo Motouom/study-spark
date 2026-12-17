@@ -34,6 +34,7 @@ export function jsonLdScript(schema: unknown) {
         {
           "@type": "WebSite",
           "@id": SITE_URL + "/#website",
+          alternateName: ["Study Spark", "StudySpark Cameroon"],
           name: SITE_NAME,
           url: canonicalUrl(),
           inLanguage: ["en-CM", "fr-CM"],
