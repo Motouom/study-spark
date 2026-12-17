@@ -3,7 +3,7 @@
   "redirects": [{ "source": "/login", "destination": "/signin", "permanent": true }],
   "headers": [
     {
-      "source": "/:path(api/.*|auth/.*|control-panel-9k3x.*|offline.html|dashboard|library|progress|learning-path|courses|cheatsheets|course/.*|achievements|leaderboard|settings|notifications|onboarding|quiz.*|search|streak|support|chat)",
+      "source": "/:path(api/.*|auth/.*|control-panel-9k3x.*|offline.html|dashboard|library|gce-library|progress|learning-path|courses|cheatsheets|course/.*|achievements|leaderboard|settings|notifications|onboarding|quiz.*|search|streak|support|chat)",
       "headers": [
         {
           "key": "X-Robots-Tag",

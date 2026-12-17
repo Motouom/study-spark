@@ -4,18 +4,13 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import {
   LayoutDashboard,
-  Library,
   Settings,
   Flame,
-  Users,
   Bell,
   Search,
   Menu,
   Sparkles,
   ShieldCheck,
-  Brain,
-  PlayCircle,
-  BookMarked,
   LifeBuoy,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -34,7 +29,7 @@ import { StudyProfileContext, useProfileSource, useStudyProfile } from "@/hooks/
 import { useLearnerNotifications } from "@/hooks/use-learner-notifications";
 import { useAdminSession } from "@/hooks/use-admin-session";
 import { useUnifiedStreak } from "@/hooks/use-unified-streak";
-import { NAV } from "@/lib/app-nav";
+import { MOBILE_NAV, NAV } from "@/lib/app-nav";
 
 import { isPremiumActive } from "@/lib/premium";
 import { useI18n, useSyncLocaleFromProfile } from "@/lib/i18n";
@@ -42,18 +37,6 @@ import { useI18n, useSyncLocaleFromProfile } from "@/lib/i18n";
 export const Route = createFileRoute("/_app")({
   component: AppLayout,
 });
-
-function GceLink() {
-  const { locale } = useI18n();
-  return (
-    <a
-      href={locale === "fr" ? "/fr/gce" : "/gce"}
-      className="inline-flex h-9 shrink-0 items-center rounded-lg bg-emerald-800 px-2.5 text-sm font-bold text-white hover:bg-emerald-900 dark:bg-emerald-300 dark:text-emerald-950"
-    >
-      GCE
-    </a>
-  );
-}
 
 const CommandMenu = lazy(() => import("@/components/CommandMenu"));
 
@@ -73,6 +56,7 @@ function NavItem({
   return (
     <Link
       to={to}
+      aria-current={active ? "page" : undefined}
       onClick={onClick}
       className={`flex min-h-10 items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors ${
         active
@@ -100,7 +84,6 @@ function SidebarContent({
   isAdmin: boolean;
 }) {
   const location = useLocation();
-  const navigate = useNavigate();
   const { t, locale } = useI18n();
   const { currentStreak } = useUnifiedStreak();
 
@@ -235,6 +218,10 @@ function LearnerShell() {
 
   useEffect(() => {
     if (supabaseConfigured() && loaded && !user) {
+      if (location.pathname === "/gce-library") {
+        void navigate({ to: locale === "fr" ? "/fr/gce" : "/gce", search: true, replace: true });
+        return;
+      }
       void navigate({
         to: location.pathname === "/support" ? (locale === "fr" ? "/fr/aide" : "/help") : "/signin",
       });
@@ -309,8 +296,6 @@ function LearnerShell() {
         </Button>
       </main>
     );
-  // Mobile bottom tab bar (compressed to 5 items)
-  const mobileNav = NAV.slice(0, 4);
 
   return (
     <div className="grid h-dvh min-w-0 overflow-hidden bg-background md:grid-cols-[clamp(13.5rem,18vw,16rem)_minmax(0,1fr)]">
@@ -365,7 +350,6 @@ function LearnerShell() {
               <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent" />
             )}
           </Link>
-          <GceLink />
         </div>
       </div>
 
@@ -466,7 +450,6 @@ function LearnerShell() {
               </Link>
             </DropdownMenuContent>
           </DropdownMenu>
-          <GceLink />
         </div>
 
         {showExpiryBanner && (
@@ -496,7 +479,7 @@ function LearnerShell() {
           paddingBottom: "env(safe-area-inset-bottom)",
         }}
       >
-        {mobileNav.map((n) => {
+        {MOBILE_NAV.map((n) => {
           const active = location.pathname.startsWith(n.to);
           return (
             <Link

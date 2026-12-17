@@ -26,6 +26,7 @@ import { Route as AppChatRouteImport } from './routes/_app.chat'
 import { Route as AppCheatsheetsRouteImport } from './routes/_app.cheatsheets'
 import { Route as AppCoursesRouteImport } from './routes/_app.courses'
 import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
+import { Route as AppGceLibraryRouteImport } from './routes/_app.gce-library'
 import { Route as AppLeaderboardRouteImport } from './routes/_app.leaderboard'
 import { Route as AppLearningPathRouteImport } from './routes/_app.learning-path'
 import { Route as AppLibraryRouteImport } from './routes/_app.library'
@@ -154,6 +155,11 @@ const AppCoursesRoute = AppCoursesRouteImport.update({
 const AppDashboardRoute = AppDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGceLibraryRoute = AppGceLibraryRouteImport.update({
+  id: '/gce-library',
+  path: '/gce-library',
   getParentRoute: () => AppRoute,
 } as any)
 const AppLeaderboardRoute = AppLeaderboardRouteImport.update({
@@ -406,6 +412,7 @@ export interface FileRoutesByFullPath {
   '/cheatsheets': typeof AppCheatsheetsRoute
   '/courses': typeof AppCoursesRoute
   '/dashboard': typeof AppDashboardRoute
+  '/gce-library': typeof AppGceLibraryRoute
   '/leaderboard': typeof AppLeaderboardRoute
   '/learning-path': typeof AppLearningPathRoute
   '/library': typeof AppLibraryRoute
@@ -468,6 +475,7 @@ export interface FileRoutesByTo {
   '/cheatsheets': typeof AppCheatsheetsRoute
   '/courses': typeof AppCoursesRoute
   '/dashboard': typeof AppDashboardRoute
+  '/gce-library': typeof AppGceLibraryRoute
   '/leaderboard': typeof AppLeaderboardRoute
   '/learning-path': typeof AppLearningPathRoute
   '/library': typeof AppLibraryRoute
@@ -533,6 +541,7 @@ export interface FileRoutesById {
   '/_app/cheatsheets': typeof AppCheatsheetsRoute
   '/_app/courses': typeof AppCoursesRoute
   '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/gce-library': typeof AppGceLibraryRoute
   '/_app/leaderboard': typeof AppLeaderboardRoute
   '/_app/learning-path': typeof AppLearningPathRoute
   '/_app/library': typeof AppLibraryRoute
@@ -598,6 +607,7 @@ export interface FileRouteTypes {
     | '/cheatsheets'
     | '/courses'
     | '/dashboard'
+    | '/gce-library'
     | '/leaderboard'
     | '/learning-path'
     | '/library'
@@ -660,6 +670,7 @@ export interface FileRouteTypes {
     | '/cheatsheets'
     | '/courses'
     | '/dashboard'
+    | '/gce-library'
     | '/leaderboard'
     | '/learning-path'
     | '/library'
@@ -724,6 +735,7 @@ export interface FileRouteTypes {
     | '/_app/cheatsheets'
     | '/_app/courses'
     | '/_app/dashboard'
+    | '/_app/gce-library'
     | '/_app/leaderboard'
     | '/_app/learning-path'
     | '/_app/library'
@@ -918,6 +930,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/gce-library': {
+      id: '/_app/gce-library'
+      path: '/gce-library'
+      fullPath: '/gce-library'
+      preLoaderRoute: typeof AppGceLibraryRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/leaderboard': {
@@ -1255,6 +1274,7 @@ interface AppRouteChildren {
   AppCheatsheetsRoute: typeof AppCheatsheetsRoute
   AppCoursesRoute: typeof AppCoursesRoute
   AppDashboardRoute: typeof AppDashboardRoute
+  AppGceLibraryRoute: typeof AppGceLibraryRoute
   AppLeaderboardRoute: typeof AppLeaderboardRoute
   AppLearningPathRoute: typeof AppLearningPathRoute
   AppLibraryRoute: typeof AppLibraryRoute
@@ -1275,6 +1295,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCheatsheetsRoute: AppCheatsheetsRoute,
   AppCoursesRoute: AppCoursesRoute,
   AppDashboardRoute: AppDashboardRoute,
+  AppGceLibraryRoute: AppGceLibraryRoute,
   AppLeaderboardRoute: AppLeaderboardRoute,
   AppLearningPathRoute: AppLearningPathRoute,
   AppLibraryRoute: AppLibraryRoute,

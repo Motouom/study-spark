@@ -48,18 +48,30 @@ const input =
 const accent = "text-emerald-800 dark:text-emerald-300";
 const action =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-900 dark:bg-emerald-300 dark:text-emerald-950 dark:hover:bg-emerald-200";
+function DashboardLink({ fr }: { fr: boolean }) {
+  const { user } = useSupabaseUser();
+  return user ? (
+    <a className="inline-flex items-center gap-2 text-sm underline" href="/dashboard">
+      <ArrowLeft className="size-4" />
+      {fr ? "Mon tableau de bord" : "My dashboard"}
+    </a>
+  ) : null;
+}
+
 export function GceLibrary({
+  embedded = false,
   fr,
   query,
   result,
   change,
 }: {
+  embedded?: boolean;
   fr: boolean;
   query: GceQuery;
   result: Awaited<ReturnType<typeof loadGce>>;
   change: (next: GceQuery) => void;
 }) {
-  const { user } = useSupabaseUser();
+  const Content = embedded ? "section" : "main";
   const loading = useRouterState({ select: (s) => s.isLoading });
   const form = useRef<HTMLFormElement>(null);
   const pageTop = useRef<HTMLDivElement>(null);
@@ -67,7 +79,7 @@ export function GceLibrary({
   const lang = fr ? 1 : 0;
   const format = (n: number) => n.toLocaleString(fr ? "fr-CM" : "en-CM");
   const showKind = (key: string) => (fr ? (kinds[key] ?? key) : key);
-  const current = urls(fr).gce;
+  const current = embedded ? "/gce-library" : urls(fr).gce;
   const filtered = !!(query.level || query.subject || query.kind || query.year || query.q);
   const filters = [
     {
@@ -121,8 +133,8 @@ export function GceLibrary({
   }
   return (
     <>
-      <PublicHeader fr={fr} other={urls(!fr).gce} />
-      <main className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
+      {!embedded && <PublicHeader fr={fr} other={urls(!fr).gce} />}
+      <Content className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3 pt-8 sm:pt-12">
           <span
             className={
@@ -132,12 +144,7 @@ export function GceLibrary({
             <BookOpen className="size-4" />
             {fr ? "Cameroun · Accès libre" : "Cameroon · Free access"}
           </span>
-          {user && (
-            <a className="inline-flex items-center gap-2 text-sm underline" href="/dashboard">
-              <ArrowLeft className="size-4" />
-              {fr ? "Mon tableau de bord" : "My dashboard"}
-            </a>
-          )}
+          {!embedded && <DashboardLink fr={fr} />}
         </div>
         <h1 className="my-3 font-display text-[clamp(2.4rem,6vw,4.25rem)] leading-[1.06] tracking-tight">
           {fr ? "Bibliothèque du GCE" : "GCE study library"}
@@ -234,12 +241,13 @@ export function GceLibrary({
                   : "No results"}
           </h2>
           {filtered && (
-            <a
+            <button
+              type="button"
               className={"text-sm font-semibold underline underline-offset-4 " + accent}
-              href={current}
+              onClick={() => change({})}
             >
               {fr ? "Réinitialiser" : "Clear all filters"}
-            </a>
+            </button>
           )}
         </div>
         {!total && (
@@ -389,8 +397,8 @@ export function GceLibrary({
             {fr ? "Signaler un problème" : "Report a broken link or rights issue"}
           </a>
         </p>
-      </main>
-      <PublicFooter fr={fr} />
+      </Content>
+      {!embedded && <PublicFooter fr={fr} />}
     </>
   );
 }
