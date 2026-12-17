@@ -231,6 +231,11 @@ export function RevisionGuide({ guide: g }: { guide: Awaited<ReturnType<typeof f
           / {g.title}
         </nav>
         <h1 className="font-display text-4xl tracking-tight md:text-6xl">{g.title}</h1>
+        <p className="my-5 rounded-lg border-l-4 border-accent bg-muted p-3 text-sm font-medium">
+          {g.fr
+            ? "Exercices originaux de StudySpark. Ces exemples ne sont pas des sujets officiels."
+            : "Original StudySpark practice examples. These are not official exam questions."}
+        </p>
         {"resource" in g ? (
           <RevisionResource key={g.slug} g={g} />
         ) : (
@@ -279,17 +284,15 @@ export function RevisionGuide({ guide: g }: { guide: Awaited<ReturnType<typeof f
             )}
           </>
         )}
-        <p className="my-8 text-sm text-muted-foreground">
-          {g.fr
-            ? "Exercices originaux de StudySpark. Ces exemples ne sont pas des sujets officiels."
-            : "Original StudySpark practice examples. These are not official exam questions."}
-        </p>
         <a
           className="inline-block rounded-md bg-primary px-5 py-3 text-primary-foreground"
-          href="/onboarding"
+          href={g.fr ? "/signin?lang=fr" : "/signin?lang=en"}
           onClick={() => track({ name: "guide_start", props: { exam: g.slug } })}
         >
           {g.fr ? "Choisir ma classe et mes matières" : "Choose my class and subjects"}
+        </a>
+        <a href={g.fr ? "/fr/aide" : "/help"} className="mt-5 block underline">
+          {g.fr ? "Signaler une erreur dans ce guide" : "Report an error in this guide"}
         </a>
       </article>
       <GuideLinks fr={g.fr} current={parent?.slug ?? g.slug} />

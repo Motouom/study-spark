@@ -63,41 +63,29 @@ function getProviderConfig(name: string) {
 //  Quota tracking (persistent, server-side only)
 /* ────────────────────────────────────────────────────────────────────────── */
 
-function getOptionalServiceSupabase(): SupabaseClient | null {
-  try {
-    return getServiceSupabase();
-  } catch (error) {
-    console.warn(
-      "[AI Quota] Quota tracking disabled because the Supabase service client is unavailable:",
-      error instanceof Error ? error.message : error,
-    );
-    return null;
+async function reserveAttempt(supabase: SupabaseClient, provider: string, daily: number) {
+  const monthly = Number(readEnv("AI_MONTHLY_REQUEST_CAP") ?? 10000);
+  if (![daily, monthly].every((n) => Number.isSafeInteger(n) && n >= 0 && n <= 2147483647)) {
+    throw new AiProviderError("invalid_config", "Invalid provider limits.");
   }
-}
-
-async function getUsage(supabase: SupabaseClient | null, provider: string): Promise<number> {
-  if (!supabase) return 0;
-
+  let result;
   try {
-    const { data, error } = await supabase.rpc("get_ai_usage", { provider_name: provider });
-    if (error) {
-      console.warn(`[AI Quota] Failed to read usage for ${provider}:`, error.message);
-      return 0;
-    }
-    return Number(data ?? 0);
+    result = await supabase.rpc("reserve_ai_attempt", {
+      p_provider: provider,
+      p_daily: daily,
+      p_monthly: monthly,
+    });
   } catch {
-    return 0;
+    throw new AiProviderError("quota_exhausted", "Cannot verify AI allowance.");
   }
-}
-
-async function incrementUsage(supabase: SupabaseClient | null, provider: string): Promise<void> {
-  if (!supabase) return;
-
-  try {
-    await supabase.rpc("increment_ai_usage", { provider_name: provider });
-  } catch (error) {
-    console.warn(`[AI Quota] Failed to increment usage for ${provider}:`, error);
+  if (result.error || result.data !== "reserved") {
+    if (!result.error && result.data === "day") return false;
+    throw new AiProviderError(
+      "quota_exhausted",
+      result.data === "month" ? "Monthly AI allowance reached." : "Cannot verify AI allowance.",
+    );
   }
+  return true;
 }
 
 /* ────────────────────────────────────────────────────────────────────────── */
@@ -384,7 +372,11 @@ async function callOpenAiCompatible(
 //  Single-provider call with optional retry
 /* ────────────────────────────────────────────────────────────────────────── */
 
-async function tryProvider(providerName: string, input: AiCallInput): Promise<AiCallResult> {
+async function tryProvider(
+  providerName: string,
+  input: AiCallInput,
+  supabase: SupabaseClient,
+): Promise<AiCallResult | null> {
   const config = getProviderConfig(providerName);
   if (!config) {
     throw new AiProviderError("invalid_config", `Unknown provider: ${providerName}.`, {
@@ -397,6 +389,9 @@ async function tryProvider(providerName: string, input: AiCallInput): Promise<Ai
 
   // Try once, then retry once on retryable errors (rate-limit / transient)
   for (let attempt = 1; attempt <= 2; attempt++) {
+    input.signal?.throwIfAborted();
+    if (!(await reserveAttempt(supabase, providerName, config.dailyCap))) return null;
+    input.signal?.throwIfAborted();
     try {
       return await caller(config, input);
     } catch (error) {
@@ -434,7 +429,12 @@ export async function askAI(input: {
   maxTokens?: number;
   brief?: boolean;
 }): Promise<{ content: string; provider: string }> {
-  const supabase = getOptionalServiceSupabase();
+  let supabase: SupabaseClient;
+  try {
+    supabase = getServiceSupabase();
+  } catch {
+    throw new AiProviderError("quota_exhausted", "Cannot verify AI allowance.");
+  }
   const errors: { provider: string; kind: string; status?: number; message: string }[] = [];
 
   console.log("[AI] askAI called. Checking providers in order:", PROVIDER_ORDER);
@@ -466,36 +466,22 @@ export async function askAI(input: {
       continue;
     }
 
-    // Pre-flight quota check
-    let usage = 0;
     try {
-      usage = await getUsage(supabase, providerName);
-    } catch (e) {
-      console.warn(`[AI] ${providerName}: failed to read usage from DB:`, e);
-    }
-
-    if (usage >= config.dailyCap) {
-      console.log(
-        `[AI] Skipping ${providerName}: daily cap reached (${usage}/${config.dailyCap}).`,
-      );
+      const result = await tryProvider(providerName, { ...input, deadline }, supabase);
+      if (result) return result;
       errors.push({
         provider: providerName,
         kind: "quota_exhausted",
-        message: `Daily cap reached (${usage}/${config.dailyCap}).`,
+        message: "Daily AI allowance reached.",
       });
       continue;
-    }
-
-    try {
-      console.log(`[AI] Trying ${providerName}...`);
-      const result = await tryProvider(providerName, { ...input, deadline });
-      await incrementUsage(supabase, providerName);
-      console.log(
-        `[AI] Request served by ${providerName}. Usage: ${usage + 1}/${config.dailyCap}.`,
-      );
-      return result;
     } catch (error) {
-      if (partial || input.signal?.aborted) throw error;
+      if (
+        partial ||
+        input.signal?.aborted ||
+        (error instanceof AiProviderError && error.kind === "quota_exhausted")
+      )
+        throw error;
       const aiError =
         error instanceof AiProviderError
           ? error
@@ -600,6 +586,6 @@ export function getAiQuotaStatus() {
     mode: hasServiceRoleKey ? "persistent" : "disabled",
     message: hasServiceRoleKey
       ? "AI provider quota tracking is enabled."
-      : "AI provider quota tracking is disabled because SUPABASE_SERVICE_ROLE_KEY is not configured. AI calls still run.",
+      : "Provider calls are paused until the quota service is configured.",
   };
 }

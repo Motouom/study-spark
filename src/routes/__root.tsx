@@ -181,13 +181,16 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const path = useRouterState({ select: (state) => state.location.pathname });
+  const search = useRouterState({ select: (state) => state.location.searchStr });
+  const lang = path === "/signin" ? new URLSearchParams(search).get("lang") : null;
+  const initial = lang === "en" || lang === "fr" ? lang : undefined;
   const fixed = /^\/fr(?:\/|$)/.test(path)
     ? "fr"
-    : /^\/(?:terms|privacy|refund|revision\/[^/]+)?\/?$/.test(path)
+    : /^\/(?:terms|privacy|refund|pricing|help|about|revision\/[^/]+)?\/?$/.test(path)
       ? "en"
       : undefined;
   return (
-    <I18nProvider fixed={fixed}>
+    <I18nProvider fixed={fixed} initial={initial}>
       <Outlet />
     </I18nProvider>
   );

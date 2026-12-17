@@ -231,7 +231,7 @@ function CourseDocumentPage() {
               </p>
               <div className="mt-5 flex justify-center gap-2">
                 <Button asChild>
-                  <Link to="/pricing">
+                  <Link to={locale === "fr" ? "/fr/tarifs" : "/pricing"}>
                     <Sparkles className="mr-1.5 h-4 w-4" />
                     {t("app.upgradeToPremium")}
                   </Link>
@@ -283,6 +283,18 @@ function CourseDocumentPage() {
               )}
               {isCourse && <CourseContents markdown={document.markdownContent} />}
 
+              {document.contentKind === "paper" && (
+                <p className="rounded-lg border p-4 text-sm">
+                  {locale === "fr"
+                    ? "Réponds sans aide, puis compare ta méthode, tes unités et ton résultat avec la correction si elle est disponible. Marque la question comme réussie seulement si tu peux justifier la réponse. En cas de doute, demande à ton enseignant."
+                    : "Work without notes. Compare your method, units and result with the solution where available. Mark a pass only when you can explain the answer. Ask a teacher about uncertain steps."}
+                </p>
+              )}
+              <ReportContentIssue
+                key={document.id}
+                documentId={document.id}
+                isPaper={document.contentKind === "paper"}
+              />
               <Suspense
                 fallback={
                   <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
@@ -325,11 +337,6 @@ function CourseDocumentPage() {
                   }
                 />
               </Suspense>
-              <ReportContentIssue
-                key={document.id}
-                documentId={document.id}
-                isPaper={document.contentKind === "paper"}
-              />
             </div>
           ))}
       </div>
@@ -338,7 +345,7 @@ function CourseDocumentPage() {
 }
 
 function ReportContentIssue({ documentId, isPaper }: { documentId: string; isPaper: boolean }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
   const [issueType, setIssueType] = useState("content_error");
   const [questionNumber, setQuestionNumber] = useState("");
@@ -369,6 +376,7 @@ function ReportContentIssue({ documentId, isPaper }: { documentId: string; isPap
       setQuestionNumber("");
       setTopicTitle("");
       setOpen(false);
+      track({ name: "content_reported", props: { fr: locale === "fr" } });
       setMessage(t("document.reportThanks"));
     } catch (error) {
       setMessage(error instanceof Error ? error.message : t("document.reportSendError"));

@@ -26,7 +26,7 @@ export function readCheckout(user: string, params: URLSearchParams): PaymentRefe
 export async function paymentRequest(
   user: string,
   operation: "verify" | "initiate",
-  body: PaymentReference | { interval: string },
+  body: PaymentReference | { interval: string; locale?: string },
   signal?: AbortSignal,
 ) {
   const session = (await supabase?.auth.getSession())?.data.session;
@@ -48,8 +48,8 @@ export async function paymentRequest(
   finish();
   return { ok: response.ok, http: response.status, payload };
 }
-export async function openCheckout(user: string, interval: string) {
-  const { ok, payload } = await paymentRequest(user, "initiate", { interval });
+export async function openCheckout(user: string, interval: string, locale = "en") {
+  const { ok, payload } = await paymentRequest(user, "initiate", { interval, locale });
   if (!ok || !payload.checkoutUrl || !payload.transactionId) return payload.code ?? "unavailable";
   rememberCheckout(user, { transactionId: payload.transactionId });
   window.location.assign(payload.checkoutUrl);

@@ -88,16 +88,21 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 it.each([
-  ["yearly", 12000],
-  ["monthly", 1500],
-] as const)("prices %s on the server", async (interval, amount) => {
+  ["yearly", 12000, "fr", "/fr/tarifs"],
+  ["monthly", 1500, "fr", "/fr/tarifs"],
+  ["yearly", 12000, "en", "/pricing"],
+  ["monthly", 1500, "en", "/pricing"],
+  ["monthly", 1500, "https://example.invalid", "/pricing"],
+] as const)("prices %s on the server", async (interval, amount, locale, path) => {
   http.mockResolvedValue(Response.json({ transId: "ref", link: tx.checkout_url }));
-  const res = await initiateCheckout(req({ interval, amount: 1 }));
+  const res = await initiateCheckout(req({ interval, amount: 1, locale }));
   expect(res.status).toBe(200);
   expect((await res.json()).transactionId).toBe("ref");
   expect(http.mock.calls[0][0]).toBe("https://sandbox.fapshi.com/initiate-pay");
   const sent = JSON.parse(http.mock.calls[0][1].body);
   expect(sent.amount).toBe(amount);
+  expect(new URL(sent.redirectUrl).pathname).toBe(path);
+  expect(new URL(sent.redirectUrl).origin).toBe("https://app.invalid");
   expect(new URL(sent.redirectUrl).searchParams.get("order")).toBe(sent.externalId);
   expect(save).toHaveBeenCalledOnce();
 });

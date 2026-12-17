@@ -18,8 +18,8 @@ it("returns the matching form value after permission is granted", async () => {
   const { verifyLocation } = useBrowserLocation();
   expect(await verifyLocation()).toMatchObject({
     region: "Southwest",
-    latitude: 4.155,
-    longitude: 9.24,
+    latitude: null,
+    longitude: null,
   });
 });
 it.each([1, 2, 3])("rejects geolocation error %i without returning a region", async (code) => {

@@ -32,6 +32,16 @@ function shouldFire(eventName: string): boolean {
 
 export type AnalyticsEvent =
   | {
+      name:
+        | "topic_start"
+        | "topic_finish"
+        | "content_reported"
+        | "summary_share"
+        | "guide_share"
+        | "support_open";
+      props: { fr: boolean };
+    }
+  | {
       name: `wait_${"dashboard" | "reader" | "search" | "tutor" | "verify" | "initiate"}`;
       props: { ms: number; mobile: boolean; repeat: boolean; network: string };
     }

@@ -18,7 +18,12 @@ type ProfileChangedDetail = {
 export function clearStudySparkLocalData() {
   try {
     for (const key of Object.keys(sessionStorage))
-      if (key === SUBSCRIPTION_REFRESH_KEY || key.startsWith(SUBSCRIPTION_REFRESH_KEY + "."))
+      if (
+        key === SUBSCRIPTION_REFRESH_KEY ||
+        key.startsWith(SUBSCRIPTION_REFRESH_KEY + ".") ||
+        key.startsWith("studyspark.checkout.") ||
+        key === "studyspark.pricing"
+      )
         sessionStorage.removeItem(key);
   } catch {
     /* Optional storage. */
@@ -29,6 +34,7 @@ export function clearStudySparkLocalData() {
         key.startsWith("studyspark.study-chat.history.") ||
         key.startsWith("studyspark.content.") ||
         key.startsWith(profileKey("")) ||
+        key.startsWith("studyspark.exam.") ||
         key === SUBSCRIPTION_REFRESH_KEY
       ) {
         localStorage.removeItem(key);
@@ -104,12 +110,23 @@ export function useProfileSource() {
     setProfileState(null);
     // Remove caches written by older builds, including previously unlocked Markdown.
     try {
-      for (const key of Object.keys(localStorage))
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith(profileKey(""))) {
+          try {
+            const old = JSON.parse(localStorage.getItem(key) ?? "null");
+            if (old?.locationLatitude != null || old?.locationLongitude != null) {
+              localStorage.setItem(key, JSON.stringify(normalizeProfile(old)));
+            }
+          } catch {
+            localStorage.removeItem(key);
+          }
+        }
         if (
           key.startsWith("studyspark.study-chat.history.") ||
           key.startsWith("studyspark.content.")
         )
           localStorage.removeItem(key);
+      }
     } catch {
       /* Storage may be unavailable. */
     }
@@ -132,7 +149,7 @@ export function useProfileSource() {
         const { data, error: fetchError } = await client
           .from("student_profiles")
           .select(
-            "name, language, education_system, country, region, city, location_verified, location_latitude, location_longitude, location_verified_at, level, class_level, series, subjects, plan, premium_until",
+            "name, language, education_system, country, region, city, location_verified, location_verified_at, level, class_level, series, subjects, plan, premium_until",
           )
           .eq("user_id", user.id)
           .maybeSingle();
@@ -208,8 +225,8 @@ export function useProfileSource() {
               profile_region: nextProfile.region,
               profile_city: nextProfile.city,
               profile_location_verified: nextProfile.locationVerified,
-              profile_location_latitude: nextProfile.locationLatitude,
-              profile_location_longitude: nextProfile.locationLongitude,
+              profile_location_latitude: null,
+              profile_location_longitude: null,
               profile_location_verified_at: nextProfile.locationVerifiedAt,
               profile_level: nextProfile.level,
               profile_class_level: nextProfile.classLevel,

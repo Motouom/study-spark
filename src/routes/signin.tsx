@@ -1,3 +1,4 @@
+import { afterSignIn } from "@/lib/return-to";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
@@ -39,6 +40,13 @@ function SignIn() {
   const [password, setPassword] = useState("");
   const [passwordMode, setPasswordMode] = useState<"signin" | "signup">("signin");
   const [loading, setLoading] = useState<null | "google" | "email" | "password">(null);
+  const [eligible, setEligible] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setTimeout(() => setCooldown((n) => n - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -54,7 +62,7 @@ function SignIn() {
 
   useEffect(() => {
     if (!loaded || !user) return;
-    void navigate({ to: profile || profileError ? "/dashboard" : "/onboarding", replace: true });
+    void navigate({ to: profile || profileError ? afterSignIn() : "/onboarding", replace: true });
   }, [loaded, navigate, profile, profileError, user]);
 
   if (loaded && user) {
@@ -68,12 +76,12 @@ function SignIn() {
   }
 
   async function continueWithGoogle() {
+    if (!eligible) return;
     setNotice(null);
     setLoading("google");
     track({ name: "signup_start", props: { method: "google" } });
     try {
       await signInWithGoogle();
-      track({ name: "signup_complete", props: { method: "google" } });
     } catch (error) {
       track({ name: "signin_error", props: { reason: "google_failed" } });
       setNotice(error instanceof Error ? error.message : t("signin.googleFailed"));
@@ -82,11 +90,13 @@ function SignIn() {
   }
 
   async function continueWithEmail() {
+    if (!eligible || cooldown > 0) return;
     setNotice(null);
     setLoading("email");
     track({ name: "signup_start", props: { method: "email" } });
     try {
       await requestEmailMagicLink(email);
+      setCooldown(60);
       setNotice(t("signin.magicLinkSent"));
     } catch (error) {
       track({ name: "signin_error", props: { reason: "magic_link_failed" } });
@@ -97,6 +107,7 @@ function SignIn() {
   }
 
   async function continueWithPassword() {
+    if (!eligible) return;
     setNotice(null);
     setLoading("password");
     track({ name: "signup_start", props: { method: "password" } });
@@ -136,13 +147,32 @@ function SignIn() {
           <p className="mt-2 text-sm text-muted-foreground">{t("signin.subtitle")}</p>
         </div>
 
-        <div className="mt-8 space-y-3">
+        <div className="mt-6 space-y-3">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border bg-card p-4 text-sm">
+            <input
+              className="mt-1 h-4 w-4 shrink-0"
+              type="checkbox"
+              checked={eligible}
+              onChange={(e) => setEligible(e.target.checked)}
+            />
+            {locale === "fr"
+              ? "Je confirme avoir au moins 13 ans et, si j’ai moins de 18 ans, l’autorisation d’un parent ou tuteur."
+              : "I confirm I am at least 13 and, if under 18, I have permission from a parent or guardian."}
+          </label>
+          <p className="flex flex-wrap justify-between gap-2 text-sm underline">
+            <a href={locale === "fr" ? "/fr#practice" : "/#practice"}>
+              {locale === "fr" ? "Essayer sans compte" : "Practise without an account"}
+            </a>
+            <a href={locale === "fr" ? "/fr/aide" : "/help"}>
+              {locale === "fr" ? "Besoin d’aide ?" : "Need help?"}
+            </a>
+          </p>
           <Button
             size="lg"
             variant="outline"
             className="h-12 w-full justify-center gap-3 text-base"
             onClick={() => void continueWithGoogle()}
-            disabled={loading !== null}
+            disabled={!eligible || loading !== null}
           >
             <GoogleIcon />
             {loading === "google" ? t("signin.openingGoogle") : t("signin.continueGoogle")}
@@ -181,9 +211,15 @@ function SignIn() {
             <Button
               type="submit"
               className="h-12 w-full"
-              disabled={loading !== null || !email || !emailAuthConfigured()}
+              disabled={
+                !eligible || loading !== null || cooldown > 0 || !email || !emailAuthConfigured()
+              }
             >
-              {loading === "email" ? t("signin.magicLinkSending") : t("signin.continueEmail")}{" "}
+              {cooldown > 0
+                ? (locale === "fr" ? "Renvoyer dans " : "Resend in ") + cooldown + " s"
+                : loading === "email"
+                  ? t("signin.magicLinkSending")
+                  : t("signin.continueEmail")}{" "}
               <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
           </form>
@@ -212,7 +248,9 @@ function SignIn() {
                 type="submit"
                 variant="outline"
                 className="h-11 w-full"
-                disabled={loading !== null || !email || !password || !emailAuthConfigured()}
+                disabled={
+                  !eligible || loading !== null || !email || !password || !emailAuthConfigured()
+                }
               >
                 {loading === "password"
                   ? t("signin.passwordWorking")
@@ -234,16 +272,6 @@ function SignIn() {
         {notice && (
           <p className="mt-4 rounded-lg border border-border bg-surface p-3 text-xs text-muted-foreground">
             {notice}
-            {(notice.toLowerCase().includes("fail") ||
-              notice.toLowerCase().includes("error") ||
-              notice.toLowerCase().includes("not confirmed")) && (
-              <a
-                href="/support"
-                className="ml-2 font-medium text-accent underline underline-offset-2"
-              >
-                Get help →
-              </a>
-            )}
           </p>
         )}
 

@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as ControlPanel9k3xRouteImport } from './routes/control-panel-9k3x'
 import { Route as FrRouteImport } from './routes/fr'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundRouteImport } from './routes/refund'
@@ -46,6 +48,8 @@ import { Route as ControlPanel9k3xQuestionsRouteImport } from './routes/control-
 import { Route as ControlPanel9k3xRolesRouteImport } from './routes/control-panel-9k3x.roles'
 import { Route as ControlPanel9k3xSettingsRouteImport } from './routes/control-panel-9k3x.settings'
 import { Route as ControlPanel9k3xUsersRouteImport } from './routes/control-panel-9k3x.users'
+import { Route as FrAProposRouteImport } from './routes/fr.a-propos'
+import { Route as FrAideRouteImport } from './routes/fr.aide'
 import { Route as FrPrivacyRouteImport } from './routes/fr.privacy'
 import { Route as FrRefundRouteImport } from './routes/fr.refund'
 import { Route as FrTarifsRouteImport } from './routes/fr.tarifs'
@@ -74,6 +78,11 @@ const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ControlPanel9k3xRoute = ControlPanel9k3xRouteImport.update({
   id: '/control-panel-9k3x',
   path: '/control-panel-9k3x',
@@ -82,6 +91,11 @@ const ControlPanel9k3xRoute = ControlPanel9k3xRouteImport.update({
 const FrRoute = FrRouteImport.update({
   id: '/fr',
   path: '/fr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -254,6 +268,16 @@ const ControlPanel9k3xUsersRoute = ControlPanel9k3xUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => ControlPanel9k3xRoute,
 } as any)
+const FrAProposRoute = FrAProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrAideRoute = FrAideRouteImport.update({
+  id: '/aide',
+  path: '/aide',
+  getParentRoute: () => FrRoute,
+} as any)
 const FrPrivacyRoute = FrPrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -349,8 +373,10 @@ const ApiPaymentsFapshiWebhookRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/control-panel-9k3x': typeof ControlPanel9k3xRouteWithChildren
   '/fr': typeof FrRouteWithChildren
+  '/help': typeof HelpRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -383,6 +409,8 @@ export interface FileRoutesByFullPath {
   '/control-panel-9k3x/roles': typeof ControlPanel9k3xRolesRoute
   '/control-panel-9k3x/settings': typeof ControlPanel9k3xSettingsRoute
   '/control-panel-9k3x/users': typeof ControlPanel9k3xUsersRoute
+  '/fr/a-propos': typeof FrAProposRoute
+  '/fr/aide': typeof FrAideRoute
   '/fr/privacy': typeof FrPrivacyRoute
   '/fr/refund': typeof FrRefundRoute
   '/fr/tarifs': typeof FrTarifsRoute
@@ -405,7 +433,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/fr': typeof FrRouteWithChildren
+  '/help': typeof HelpRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -438,6 +468,8 @@ export interface FileRoutesByTo {
   '/control-panel-9k3x/roles': typeof ControlPanel9k3xRolesRoute
   '/control-panel-9k3x/settings': typeof ControlPanel9k3xSettingsRoute
   '/control-panel-9k3x/users': typeof ControlPanel9k3xUsersRoute
+  '/fr/a-propos': typeof FrAProposRoute
+  '/fr/aide': typeof FrAideRoute
   '/fr/privacy': typeof FrPrivacyRoute
   '/fr/refund': typeof FrRefundRoute
   '/fr/tarifs': typeof FrTarifsRoute
@@ -462,8 +494,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
+  '/about': typeof AboutRoute
   '/control-panel-9k3x': typeof ControlPanel9k3xRouteWithChildren
   '/fr': typeof FrRouteWithChildren
+  '/help': typeof HelpRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -496,6 +530,8 @@ export interface FileRoutesById {
   '/control-panel-9k3x/roles': typeof ControlPanel9k3xRolesRoute
   '/control-panel-9k3x/settings': typeof ControlPanel9k3xSettingsRoute
   '/control-panel-9k3x/users': typeof ControlPanel9k3xUsersRoute
+  '/fr/a-propos': typeof FrAProposRoute
+  '/fr/aide': typeof FrAideRoute
   '/fr/privacy': typeof FrPrivacyRoute
   '/fr/refund': typeof FrRefundRoute
   '/fr/tarifs': typeof FrTarifsRoute
@@ -520,8 +556,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/control-panel-9k3x'
     | '/fr'
+    | '/help'
     | '/pricing'
     | '/privacy'
     | '/refund'
@@ -554,6 +592,8 @@ export interface FileRouteTypes {
     | '/control-panel-9k3x/roles'
     | '/control-panel-9k3x/settings'
     | '/control-panel-9k3x/users'
+    | '/fr/a-propos'
+    | '/fr/aide'
     | '/fr/privacy'
     | '/fr/refund'
     | '/fr/tarifs'
@@ -576,7 +616,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/fr'
+    | '/help'
     | '/pricing'
     | '/privacy'
     | '/refund'
@@ -609,6 +651,8 @@ export interface FileRouteTypes {
     | '/control-panel-9k3x/roles'
     | '/control-panel-9k3x/settings'
     | '/control-panel-9k3x/users'
+    | '/fr/a-propos'
+    | '/fr/aide'
     | '/fr/privacy'
     | '/fr/refund'
     | '/fr/tarifs'
@@ -632,8 +676,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_app'
+    | '/about'
     | '/control-panel-9k3x'
     | '/fr'
+    | '/help'
     | '/pricing'
     | '/privacy'
     | '/refund'
@@ -666,6 +712,8 @@ export interface FileRouteTypes {
     | '/control-panel-9k3x/roles'
     | '/control-panel-9k3x/settings'
     | '/control-panel-9k3x/users'
+    | '/fr/a-propos'
+    | '/fr/aide'
     | '/fr/privacy'
     | '/fr/refund'
     | '/fr/tarifs'
@@ -690,8 +738,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
+  AboutRoute: typeof AboutRoute
   ControlPanel9k3xRoute: typeof ControlPanel9k3xRouteWithChildren
   FrRoute: typeof FrRouteWithChildren
+  HelpRoute: typeof HelpRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundRoute: typeof RefundRoute
@@ -727,6 +777,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/control-panel-9k3x': {
       id: '/control-panel-9k3x'
       path: '/control-panel-9k3x'
@@ -739,6 +796,13 @@ declare module '@tanstack/react-router' {
       path: '/fr'
       fullPath: '/fr'
       preLoaderRoute: typeof FrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -972,6 +1036,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ControlPanel9k3xUsersRouteImport
       parentRoute: typeof ControlPanel9k3xRoute
     }
+    '/fr/a-propos': {
+      id: '/fr/a-propos'
+      path: '/a-propos'
+      fullPath: '/fr/a-propos'
+      preLoaderRoute: typeof FrAProposRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/aide': {
+      id: '/fr/aide'
+      path: '/aide'
+      fullPath: '/fr/aide'
+      preLoaderRoute: typeof FrAideRouteImport
+      parentRoute: typeof FrRoute
+    }
     '/fr/privacy': {
       id: '/fr/privacy'
       path: '/privacy'
@@ -1186,6 +1264,8 @@ const ControlPanel9k3xRouteWithChildren =
   ControlPanel9k3xRoute._addFileChildren(ControlPanel9k3xRouteChildren)
 
 interface FrRouteChildren {
+  FrAProposRoute: typeof FrAProposRoute
+  FrAideRoute: typeof FrAideRoute
   FrPrivacyRoute: typeof FrPrivacyRoute
   FrRefundRoute: typeof FrRefundRoute
   FrTarifsRoute: typeof FrTarifsRoute
@@ -1194,6 +1274,8 @@ interface FrRouteChildren {
 }
 
 const FrRouteChildren: FrRouteChildren = {
+  FrAProposRoute: FrAProposRoute,
+  FrAideRoute: FrAideRoute,
   FrPrivacyRoute: FrPrivacyRoute,
   FrRefundRoute: FrRefundRoute,
   FrTarifsRoute: FrTarifsRoute,
@@ -1206,8 +1288,10 @@ const FrRouteWithChildren = FrRoute._addFileChildren(FrRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
+  AboutRoute: AboutRoute,
   ControlPanel9k3xRoute: ControlPanel9k3xRouteWithChildren,
   FrRoute: FrRouteWithChildren,
+  HelpRoute: HelpRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RefundRoute: RefundRoute,

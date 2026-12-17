@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
 
 export type VerifiedBrowserLocation = {
-  latitude: number;
-  longitude: number;
+  latitude: null;
+  longitude: null;
   verifiedAt: string;
   region: string | null;
 };
@@ -24,7 +24,7 @@ export function useBrowserLocation() {
     try {
       const position = await new Promise<GeolocationPosition>((resolve, reject) => {
         navigator.geolocation.getCurrentPosition(resolve, reject, {
-          enableHighAccuracy: true,
+          enableHighAccuracy: false,
           maximumAge: 5 * 60 * 1000,
           timeout: 12000,
         });
@@ -37,8 +37,8 @@ export function useBrowserLocation() {
           position.coords.longitude,
           position.coords.accuracy,
         ),
-        latitude: Number(position.coords.latitude.toFixed(6)),
-        longitude: Number(position.coords.longitude.toFixed(6)),
+        latitude: null,
+        longitude: null,
         verifiedAt: new Date().toISOString(),
       } satisfies VerifiedBrowserLocation;
     } catch (err) {
