@@ -14,7 +14,7 @@ export function GceLibrary({ fr, embedded = false }: { fr: boolean; embedded?: b
   return (
     <>
       {!embedded && <PublicHeader fr={fr} other={urls(!fr).gce} />}
-      <Content className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+      <Content className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-9">
         <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-800 dark:text-emerald-300">
           <BookOpen className="size-4" />
           {fr ? "Cameroun · Accès libre" : "Cameroon · Free access"}
@@ -24,10 +24,13 @@ export function GceLibrary({ fr, embedded = false }: { fr: boolean; embedded?: b
         </h1>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
           {fr
-            ? "Trouve des épreuves et des corrigés par matière, puis entraîne-toi avec les exercices de StudySpark."
-            : "Find papers and marking guides by subject, then practise with StudySpark’s own questions."}
+            ? "Lis les épreuves, les corrigés et les fiches en anglais ici, ou télécharge-les gratuitement."
+            : "Read papers, marking guides and notes here, or download them for free."}
         </p>
 
+        <div className="mt-6">
+          <GceDownloads fr={fr} />
+        </div>
         <div className="my-7 grid gap-3 sm:grid-cols-2">
           {guides.map(([exam, level, href]) => (
             <a
@@ -45,7 +48,6 @@ export function GceLibrary({ fr, embedded = false }: { fr: boolean; embedded?: b
             </a>
           ))}
         </div>
-        <GceDownloads fr={fr} />
         <FreeTopic fr={fr} />
         <p className="mt-7 text-sm leading-relaxed text-muted-foreground">
           <a

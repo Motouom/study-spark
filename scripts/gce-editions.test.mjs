@@ -48,3 +48,18 @@ test("Changing an input or edition fails closed and credit survives", async () =
   await assert.rejects(() => verifiedEdition(input, { ...r, output: r.sha }), /Edition mismatch/);
   await assert.rejects(() => verifiedEdition(input, { ...r, lengths: [1] }), /Unrecognised/);
 });
+
+test("The first-page preview is a small WebP and leaves the verified download intact", async () => {
+  const { makeCover } = await import("./gce-cover.mjs");
+  const { loadImage } = await import("@napi-rs/canvas");
+  const doc = await PDFDocument.create();
+  doc.addPage([300, 400]).drawRectangle({ width: 90, height: 50 });
+  doc.addPage([400, 300]);
+  const bytes = await doc.save();
+  const before = digest(bytes);
+  const cover = await makeCover(bytes);
+  assert.equal(cover.toString("ascii", 8, 12), "WEBP");
+  const image = await loadImage(cover);
+  assert.deepEqual([image.width, image.height], [288, 384]);
+  assert.equal(digest(bytes), before);
+});

@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { digest, verifiedEdition } from "./gce-edition.mjs";
 
 const records = JSON.parse(await readFile(new URL("./gce-reviewed.json", import.meta.url)));
@@ -83,7 +83,16 @@ async function worker() {
       if (bytes.length !== r.size || digest(bytes) !== r.output) throw Error("Edition mismatch");
       await writeFile(target + "/" + name(r) + ".part", bytes);
       await rename(target + "/" + name(r) + ".part", target + "/" + name(r));
-      published.push({ ...r.entry, file: name(r), size: r.size, pages: r.lengths.length });
+      let preview = false;
+      try {
+        const { makeCover } = await import("./gce-cover.mjs");
+        await writeFile(target + "/" + name(r).replace(".pdf", ".webp"), await makeCover(bytes));
+        preview = true;
+      } catch {
+        // Optional cover generation must never block a verified download.
+        console.warn("Skipping cover for", name(r));
+      }
+      published.push({ ...r.entry, file: name(r), size: r.size, pages: r.lengths.length, preview });
     } catch {
       await rm(target + "/" + name(r) + ".part", { force: true });
       if (!r.retried) queue.push({ ...r, retried: true });
@@ -92,6 +101,11 @@ async function worker() {
   }
 }
 
+await cp(
+  new URL("../standard_fonts/", import.meta.resolve("pdfjs-dist")),
+  ".vercel/output/static/pdf-fonts",
+  { recursive: true },
+);
 await rm(target, { recursive: true, force: true });
 await mkdir(target, { recursive: true });
 if (process.env.VERCEL_ENV === "production" || process.env.CHECK_GCE_DOWNLOADS === "1")
