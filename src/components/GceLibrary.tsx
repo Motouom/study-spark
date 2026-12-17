@@ -1,4 +1,5 @@
 import { ArrowUpRight, BookOpen } from "lucide-react";
+import { GceDownloads } from "./GceDownloads";
 import { FreeTopic } from "./FreeTopic";
 import { PublicFooter, PublicHeader, urls } from "./PublicShell";
 import { contact } from "@/lib/contact";
@@ -23,8 +24,8 @@ export function GceLibrary({ fr, embedded = false }: { fr: boolean; embedded?: b
         </h1>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
           {fr
-            ? "Révise avec les exercices originaux de StudySpark. Télécharge la fiche et son corrigé pour travailler hors ligne."
-            : "Practise with StudySpark’s own questions. Download the worksheet and worked answers to study offline."}
+            ? "Trouve des épreuves et des corrigés par matière, puis entraîne-toi avec les exercices de StudySpark."
+            : "Find papers and marking guides by subject, then practise with StudySpark’s own questions."}
         </p>
 
         <div className="my-7 grid gap-3 sm:grid-cols-2">
@@ -44,11 +45,9 @@ export function GceLibrary({ fr, embedded = false }: { fr: boolean; embedded?: b
             </a>
           ))}
         </div>
+        <GceDownloads fr={fr} />
         <FreeTopic fr={fr} />
         <p className="mt-7 text-sm leading-relaxed text-muted-foreground">
-          {fr
-            ? "Les documents d’autres éditeurs ont été retirés pendant la vérification des droits de diffusion."
-            : "We’ve withdrawn third-party documents while we check permission to distribute them."}{" "}
           <a
             className="underline underline-offset-4"
             href={contact(fr ? "Droits de diffusion GCE" : "GCE copyright enquiry")}

@@ -190,6 +190,7 @@ async function worker() {
       }
       if (path.endsWith("/gce")) {
         assert.ok(html.includes('href="' + (path === "/gce" ? "/percentages.pdf" : "/pourcentages.pdf") + '"'));
+        assert.ok(html.includes('id="downloads-title"'));
         assert.doesNotMatch(html, /\/api\/gce\/|https?:[^"<> ]+\.(pdf|docx?)\b/i);
       }
       assert.deepEqual(robots, ["index, follow, max-image-preview:large"]);
