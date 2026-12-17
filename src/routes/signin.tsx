@@ -23,7 +23,7 @@ import { canonicalUrl, OG_IMAGE_URL } from "@/lib/seo";
 
 const title = "StudySpark Login | Sign in to StudySpark Cameroon";
 const description =
-  "Sign in to StudySpark Cameroon with Google or email to resume your GCE revision, track progress and practise exam questions. Browse free GCE PDFs without an account.";
+  "Sign in to StudySpark Cameroon with Google or email to resume your GCE revision, track progress and practise exam questions. Try free GCE exercises without an account.";
 const url = canonicalUrl("/signin");
 export const Route = createFileRoute("/signin")({
   head: () => ({

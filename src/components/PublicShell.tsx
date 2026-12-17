@@ -79,7 +79,7 @@ export function PublicFooter({ fr }: { fr: boolean }) {
         <Contacts fr={fr} />
         <nav className="flex flex-wrap gap-5 text-sm">
           {[
-            [urls(fr).gce, fr ? "PDF du GCE gratuits" : "Free GCE PDFs"],
+            [urls(fr).gce, fr ? "Exercices du GCE" : "Free GCE practice"],
             [
               fr ? "/signin?lang=fr" : "/signin",
               fr ? "Connexion à StudySpark" : "StudySpark login",

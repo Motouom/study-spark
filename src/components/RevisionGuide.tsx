@@ -210,7 +210,7 @@ export function RevisionGuide({ guide: g }: { guide: Awaited<ReturnType<typeof f
           href={g.fr ? "/fr/gce" : "/gce"}
           className="text-sm font-semibold underline underline-offset-4"
         >
-          {g.fr ? "GCE · PDF gratuits" : "GCE · Free PDFs"}
+          {g.fr ? "GCE · Exercices gratuits" : "GCE · Free practice"}
         </a>
       </div>
       <article className="px-6 py-6 leading-7 [overflow-wrap:anywhere]">
