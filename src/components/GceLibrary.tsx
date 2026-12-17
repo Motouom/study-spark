@@ -307,6 +307,40 @@ export function GceLibrary({
                     <ArrowUpRight className="size-4" />
                   </a>
                 </div>
+                {r.backup && (
+                  <a
+                    className={
+                      "mt-3 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4 " +
+                      accent
+                    }
+                    href={r.backup}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {fr ? "Autre lien PDF" : "Backup PDF"} <ArrowUpRight className="size-4" />
+                  </a>
+                )}
+                {r.id === "cc08af7355" && (
+                  <div className="mt-3 space-y-2 border-t pt-3 text-sm">
+                    <p>{fr ? "Autres formats et éditions" : "Other formats and editions"}</p>
+                    <a
+                      className={"block underline underline-offset-4 " + accent}
+                      href="https://cameroongcerevision.com/wp-content/uploads/2018/01/550-GEOGRAPHY.doc"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {fr ? "Programme de 2011 (Word, 206 Ko)" : "2011 syllabus (Word, 206 KB)"}
+                    </a>
+                    <a
+                      className={"block underline underline-offset-4 " + accent}
+                      href="/api/gce/43f7925ed4"
+                      download
+                      rel="nofollow"
+                    >
+                      {fr ? "Révision officielle de 2022 (PDF)" : "2022 GCE Board revision (PDF)"}
+                    </a>
+                  </div>
+                )}
               </div>
             </article>
           ))}

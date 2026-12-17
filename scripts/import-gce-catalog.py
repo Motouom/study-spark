@@ -16,6 +16,7 @@ hosts = {
     'www.cameroongcerevision.com', 'www.minesec.gov.cm', 'www.siyavula.com',
 }
 rows = {}
+backup_candidates = set()
 urls = set()
 for filename in sys.argv[1:]:
     with ZipFile(filename) as archive, archive.open("Catalog.csv") as stream:
@@ -37,9 +38,31 @@ for filename in sys.argv[1:]:
             urls.add(url)
             rows[digest[:10]] = [digest, item['Title'], level, item['Subject'], item['Resource type'],
                 item['Year from source'], int(item['Pages']), size, item['Source'], url]
+    with ZipFile(filename) as archive:
+        if "Duplicate-sources.csv" in archive.namelist():
+            with archive.open("Duplicate-sources.csv") as stream:
+                for entry in csv.DictReader(io.TextIOWrapper(stream, encoding="utf-8-sig")):
+                    if entry["Reason"] == "identical bytes":
+                        backup_candidates.add((entry["Retained file ID"], entry["Retained URL"],
+                                               entry["Duplicate URL"]))
 if not rows:
     sys.exit("Pass the reviewed StudySpark ZIP archives as arguments")
+# Several archives carry the same report. Offer one alternative per work,
+# preferring another publisher when the source owns multiple copies.
+backups = {}
+for key, original, other in sorted(backup_candidates):
+    if key not in rows:
+        continue
+    parsed = urlsplit(other)
+    if (rows[key][-1] != original or other in urls or parsed.scheme != "https"
+            or parsed.netloc not in hosts | {"prepclasscom.files.wordpress.com"}
+            or parsed.query or parsed.fragment):
+        raise ValueError(f"Check backup for {key}")
+    if key not in backups or parsed.hostname != urlsplit(original).hostname:
+        backups[key] = other
 target = Path("src/lib/gce/catalog.ndjson")
 target.write_text("".join(json.dumps(rows[k], ensure_ascii=False, separators=(',', ':'))+'\n'
                           for k in sorted(rows)), encoding="utf8")
-print(len(rows), 'unique resources')
+target.with_name("backups.json").write_text(
+    json.dumps(backups, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf8")
+print(len(rows), 'unique resources and', len(backups), 'backup links')
