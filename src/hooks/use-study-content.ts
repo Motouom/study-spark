@@ -12,6 +12,9 @@ export type CourseDocument = {
   level: StudentProfile["level"];
   classLevels: StudentProfile["classLevel"][];
   series: StudentProfile["series"][];
+  questionCount?: number;
+  topicCount?: number;
+  wordCount?: number;
   markdownContent: string;
   updatedAt: string;
   accessStatus: "free_preview" | "premium" | "premium_locked";
@@ -42,6 +45,7 @@ type Scope = {
   includeContent?: boolean;
   documentId?: string;
   kind?: CourseDocument["contentKind"];
+  summary?: boolean | "outline";
   topics?: boolean;
 };
 const empty: ContentState = {
@@ -54,12 +58,18 @@ const empty: ContentState = {
 const pending = new WeakMap<StudentProfile, Map<string, Promise<ContentState>>>();
 export async function requestContent(
   profile: StudentProfile,
-  { includeContent = true, documentId, kind, topics: needTopics = false }: Scope,
+  { summary = false, includeContent = true, documentId, kind, topics: needTopics = false }: Scope,
 ): Promise<ContentState> {
   if (!supabase) return empty;
   const client = supabase;
   let documentsRequest = client.rpc(
-    includeContent ? "list_allowed_course_documents" : "list_allowed_course_documents_meta",
+    summary === "outline"
+      ? "study_course_outlines"
+      : summary
+        ? "study_document_summaries"
+        : includeContent
+          ? "list_allowed_course_documents"
+          : "list_allowed_course_documents_meta",
   );
   if (documentId) documentsRequest = documentsRequest.eq("id", documentId);
   if (kind) documentsRequest = documentsRequest.eq("content_kind", kind);
@@ -93,7 +103,10 @@ export async function requestContent(
     level: row.level as StudentProfile["level"],
     classLevels: (row.class_levels ?? []) as StudentProfile["classLevel"][],
     series: (row.series ?? []) as StudentProfile["series"][],
-    markdownContent: String(row.markdown_content ?? ""),
+    questionCount: row.question_count == null ? undefined : Number(row.question_count),
+    topicCount: row.topic_count == null ? undefined : Number(row.topic_count),
+    wordCount: row.word_count == null ? undefined : Number(row.word_count),
+    markdownContent: String(row.markdown_content ?? row.outline ?? ""),
     updatedAt: String(row.updated_at ?? ""),
     accessStatus:
       row.access_status === "premium" || row.access_status === "premium_locked"
@@ -121,8 +134,8 @@ export async function requestContent(
   return { ...empty, topics, documents };
 }
 export function useStudyContent(profile: StudentProfile | null, options: Scope = {}) {
-  const { includeContent = true, documentId, kind, topics = false } = options;
-  const key = JSON.stringify([includeContent, documentId, kind, topics]);
+  const { summary = false, includeContent = true, documentId, kind, topics = false } = options;
+  const key = JSON.stringify([summary, includeContent, documentId, kind, topics]);
   const [result, setResult] = useState<{
     profile: StudentProfile;
     key: string;
@@ -139,7 +152,7 @@ export function useStudyContent(profile: StudentProfile | null, options: Scope =
     pending.set(profile, pool);
     let request = pool.get(key);
     if (!request) {
-      request = requestContent(profile, { includeContent, documentId, kind, topics })
+      request = requestContent(profile, { summary, includeContent, documentId, kind, topics })
         .catch(() => ({ ...empty, error: "Could not load study content." }))
         .finally(() => pool.delete(key));
       pool.set(key, request);
@@ -150,7 +163,7 @@ export function useStudyContent(profile: StudentProfile | null, options: Scope =
     return () => {
       active = false;
     };
-  }, [profile, enabled, key, includeContent, documentId, kind, topics]);
+  }, [profile, enabled, key, summary, includeContent, documentId, kind, topics]);
   const state = !enabled
     ? empty
     : result && result.profile === profile && result.key === key

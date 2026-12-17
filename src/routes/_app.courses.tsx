@@ -13,7 +13,7 @@ import {
   useStructuralProgress,
 } from "@/hooks/use-structural-progress";
 import { useTopicUnderstandingOverview } from "@/hooks/use-topic-understanding-progress";
-import { slugifyHeading } from "@/components/ProtectedMarkdown";
+import { slugifyHeading } from "@/lib/heading";
 import {
   ArrowLeft,
   BookOpen,
@@ -47,7 +47,7 @@ function CoursesPage() {
   const { t, locale } = useI18n();
   const reading = usePaperStudyOverview();
   const { profile } = useStudyProfile();
-  const { documents, loaded, error } = useStudyContent(profile);
+  const { documents, loaded, error } = useStudyContent(profile, { summary: "outline" });
   const { progress } = useStructuralProgress();
   const topicProgress = useTopicUnderstandingOverview();
   const [subject, setSubject] = useState<string | null>(null);
@@ -94,7 +94,7 @@ function CoursesPage() {
           ].filter(
             (heading) => !/^(how to use this course|practice questions?|answers?)$/i.test(heading),
           );
-          const words = course.markdownContent.split(/\s+/).length;
+          const words = course.wordCount ?? course.markdownContent.split(/\s+/).length;
           const readingMinutes = Math.max(15, Math.round(words / 200));
           const courseProgress = progress.filter((item) => item.documentId === course.id);
           const passed = courseProgress.filter((item) => item.status === "passed").length;

@@ -1,3 +1,4 @@
+import { supabase } from "@/lib/supabase";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "./_app";
 import { Button } from "@/components/ui/button";
@@ -6,7 +7,7 @@ import { isPremiumActive } from "@/lib/premium";
 import { useStudyProfile } from "@/hooks/use-study-profile";
 import { useSupabaseUser } from "@/hooks/use-supabase-user";
 import { classLabel, seriesLabel } from "@/lib/study-reference-data";
-import { CheckCircle2, ExternalLink, LifeBuoy, Mail, MessageCircle } from "lucide-react";
+import { CheckCircle2, ExternalLink, LifeBuoy, Mail } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 
@@ -16,7 +17,6 @@ export const Route = createFileRoute("/_app/support")({
 });
 
 const SUPPORT_EMAIL = "motouomvictor@gmail.com";
-const WHATSAPP_NUMBER = "+237000000000"; // placeholder — update with real number
 
 type IssueCategory =
   | "login"
@@ -86,24 +86,72 @@ function SupportPage() {
     return `mailto:${SUPPORT_EMAIL}?${params.toString()}`;
   })();
 
-  const whatsappHref = (() => {
-    const text = [
-      `*StudySpark support*`,
-      category ? `Category: ${categoryLabel}` : null,
-      message.trim() ? `Message: ${message.trim()}` : null,
-      `---`,
-      safeContext,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    return `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
-  })();
-
+  const [report, setReport] = useState("");
+  const [state, setState] = useState("");
+  const fr = locale === "fr";
   const canSend = category !== "" && message.trim().length > 0;
 
   return (
     <>
       <PageHeader title={t("support.title")} description={t("support.description")} />
+      <details className="my-4 rounded-xl border p-4">
+        <summary>{fr ? "Signaler un abus" : "Report abuse"}</summary>
+        <form
+          className="grid gap-3 py-3"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const category = new FormData(e.currentTarget).get("category");
+            setState("pending");
+            try {
+              if (!supabase) throw Error();
+              const { error } = await supabase.rpc("submit_abuse_report", {
+                p_category: category,
+                p_description: report.trim(),
+              });
+              if (error) throw error;
+              setState("done");
+              setReport("");
+            } catch {
+              setState("error");
+            }
+          }}
+        >
+          <label>
+            {fr ? "Catégorie" : "Category"}{" "}
+            <select name="category" className="bg-background">
+              <option value="harassment">{fr ? "Harcèlement" : "Harassment"}</option>
+              <option value="privacy">{fr ? "Confidentialité" : "Privacy"}</option>
+              <option value="other">{fr ? "Autre" : "Other"}</option>
+            </select>
+          </label>
+          <label>
+            {fr
+              ? "Décrivez le problème sans données sensibles (10 à 2000 caractères)."
+              : "Describe the issue without sensitive details (10–2000 characters)."}
+            <Textarea
+              required
+              minLength={10}
+              maxLength={2000}
+              value={report}
+              onChange={(e) => setReport(e.target.value)}
+            />
+          </label>
+          <Button disabled={state === "pending" || report.trim().length < 10}>
+            {fr ? "Envoyer" : "Send report"}
+          </Button>
+          <p role="status">
+            {state === "done"
+              ? fr
+                ? "Signalement envoyé"
+                : "Report sent"
+              : state === "error"
+                ? fr
+                  ? "Échec. Réessayez plus tard."
+                  : "Could not send. Try again later."
+                : ""}
+          </p>
+        </form>
+      </details>
       <div className="space-y-6 px-4 py-6 md:px-10 md:py-8">
         {/* Main form */}
         <section className="max-w-2xl rounded-xl border border-border bg-card p-5">
@@ -201,17 +249,6 @@ function SupportPage() {
               >
                 <Mail className="mr-1.5 h-4 w-4" />
                 {t("support.sendEmail")}
-              </Button>
-              <Button
-                variant="outline"
-                disabled={!canSend}
-                onClick={() => {
-                  window.open(whatsappHref, "_blank", "noopener,noreferrer");
-                  setOpened(true);
-                }}
-              >
-                <MessageCircle className="mr-1.5 h-4 w-4" />
-                {t("support.sendWhatsApp")}
               </Button>
             </div>
 

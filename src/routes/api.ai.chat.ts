@@ -1,3 +1,4 @@
+import { chatStream } from "@/lib/ai-stream";
 import { quickReply, isBriefQuestion } from "@/lib/quick-chat";
 import { createFileRoute } from "@tanstack/react-router";
 import { aiConfigured, generateAiText, logAiFailure } from "@/lib/ai";
@@ -217,7 +218,7 @@ export const Route = createFileRoute("/api/ai/chat")({
                 supabase
                   .from("student_profiles")
                   .select(
-                    "name,language,curriculum_path,class_level,series,subjects,plan,premium_until",
+                    "name,language,education_system,class_level,series,subjects,plan,premium_until",
                   )
                   .eq("user_id", user.id)
                   .maybeSingle(),
@@ -276,8 +277,10 @@ export const Route = createFileRoute("/api/ai/chat")({
             });
           }
 
-          try {
-            const answer = await generateAiText({
+          const generate = (onDelta?: (s: string) => void, signal = request.signal) =>
+            generateAiText({
+              onDelta,
+              signal,
               system: [
                 "You are StudySpark's in-app study assistant for Cameroon learners.",
                 "Answer academic revision and StudySpark usage questions clearly and calmly.",
@@ -296,7 +299,7 @@ export const Route = createFileRoute("/api/ai/chat")({
                 learner: profile
                   ? {
                       language: profile.language,
-                      curriculumPath: profile.curriculum_path,
+                      curriculumPath: profile.education_system,
                       classLevel: profile.class_level,
                       series: profile.series,
                       subjects: profile.subjects,
@@ -315,6 +318,10 @@ export const Route = createFileRoute("/api/ai/chat")({
               brief,
             });
 
+          if (request.headers.get("accept")?.includes("application/x-ndjson"))
+            return chatStream(request, generate, fallback);
+          try {
+            const answer = await generate();
             return Response.json({ answer: answer.trim(), source: "ai" });
           } catch (aiError) {
             logAiFailure("ai.chat.provider_failed", aiError, { userId: user.id });

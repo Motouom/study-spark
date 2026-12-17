@@ -1,18 +1,15 @@
+import { startWait } from "@/lib/wait-time";
+import { lines } from "@/lib/ai-stream";
 import { useSupabaseUser } from "@/hooks/use-supabase-user";
 import { useI18n } from "@/lib/i18n";
 import { quickReply } from "@/lib/quick-chat";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bot, Loader2, Send, Sparkles, UserRound } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { normalizeLegacyLatex } from "@/components/ProtectedMarkdown";
 import { supabase } from "@/lib/supabase";
 import { PageHeader } from "@/routes/_app";
-import rehypeKatex from "rehype-katex";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
 
 export const Route = createFileRoute("/_app/chat")({
   component: StudyChatPage,
@@ -52,61 +49,7 @@ function loadChatHistory(userId: string) {
   }
 }
 
-function StudyChatMarkdown({ children }: { children: string }) {
-  return (
-    <div className="chat-markdown min-w-0 max-w-full text-sm leading-relaxed">
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeKatex]}
-        components={{
-          h1: ({ children: content }) => (
-            <h1 className="mb-3 mt-1 text-lg font-semibold leading-tight">{content}</h1>
-          ),
-          h2: ({ children: content }) => (
-            <h2 className="mb-2 mt-4 text-base font-semibold leading-tight">{content}</h2>
-          ),
-          h3: ({ children: content }) => (
-            <h3 className="mb-2 mt-4 text-sm font-semibold leading-tight">{content}</h3>
-          ),
-          p: ({ children: content }) => <p className="my-2 leading-relaxed">{content}</p>,
-          ul: ({ children: content }) => (
-            <ul className="my-2 list-disc space-y-1 pl-5">{content}</ul>
-          ),
-          ol: ({ children: content }) => (
-            <ol className="my-2 list-decimal space-y-1 pl-5">{content}</ol>
-          ),
-          li: ({ children: content }) => <li className="leading-relaxed">{content}</li>,
-          code: ({ children: content }) => (
-            <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.85em]">
-              {content}
-            </code>
-          ),
-          pre: ({ children: content }) => (
-            <pre className="my-3 max-w-full overflow-x-auto overscroll-x-contain rounded-md border border-border bg-secondary/50 p-3 text-xs">
-              {content}
-            </pre>
-          ),
-          table: ({ children: content }) => (
-            <div className="my-3 max-w-full overflow-x-auto overscroll-x-contain rounded-md border border-border">
-              <table className="w-full border-collapse text-xs">{content}</table>
-            </div>
-          ),
-          th: ({ children: content }) => (
-            <th className="border-b border-border bg-secondary/60 px-2 py-1.5 text-left font-semibold">
-              {content}
-            </th>
-          ),
-          td: ({ children: content }) => (
-            <td className="border-b border-border px-2 py-1.5 align-top">{content}</td>
-          ),
-        }}
-      >
-        {normalizeLegacyLatex(children.replace(/<br\s*\/?>/gi, " · "))}
-      </ReactMarkdown>
-    </div>
-  );
-}
-
+const StudyChatMarkdown = lazy(() => import("@/components/StudyChatMarkdown"));
 async function authHeaders(userId: string) {
   if (!supabase) throw new Error("Supabase is not configured.");
   const { data } = await supabase.auth.getSession();
@@ -122,12 +65,14 @@ async function askStudyChat(
   history: ChatMessage[],
   userId: string,
   signal: AbortSignal,
+  onText: (s: string) => void,
 ) {
   const reply = quickReply(message);
   if (reply) return { answer: reply, source: "fallback" as const, note: undefined };
+  const finish = startWait("tutor");
   const response = await fetch("/api/ai/chat", {
     method: "POST",
-    headers: await authHeaders(userId),
+    headers: { ...(await authHeaders(userId)), Accept: "application/x-ndjson" },
     signal,
     body: JSON.stringify({
       message,
@@ -137,12 +82,31 @@ async function askStudyChat(
         .map((item) => ({ role: item.role, content: item.content })),
     }),
   });
+  if (response.ok && response.headers.get("content-type")?.includes("application/x-ndjson")) {
+    let text = "";
+    for await (const line of lines(response)) {
+      const item = JSON.parse(line);
+      if (item.delta) {
+        text += item.delta;
+        finish();
+        onText(text);
+      }
+      if (item.answer)
+        return {
+          answer: String(item.answer),
+          source: item.source === "ai" ? ("ai" as const) : ("fallback" as const),
+          note: item.message,
+        };
+    }
+    throw Error("Interrupted");
+  }
   const payload = (await response.json().catch(() => ({}))) as {
     answer?: string;
     source?: "ai" | "fallback";
     message?: string;
     error?: string;
   };
+  finish();
   if (!response.ok) throw new Error(payload.error ?? "Study chat failed.");
   return {
     answer: payload.answer ?? "I could not prepare an answer right now.",
@@ -165,6 +129,7 @@ function UserChat({ userId }: { userId: string }) {
 
   const [messages, setMessages] = useState<ChatMessage[]>(() => loadChatHistory(userId));
   const [input, setInput] = useState("");
+  const [partial, setPartial] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -206,7 +171,7 @@ function UserChat({ userId }: { userId: string }) {
     const timer = window.setTimeout(() => controller.abort("timeout"), 35000);
 
     try {
-      const result = await askStudyChat(question, messages, userId, controller.signal);
+      const result = await askStudyChat(question, messages, userId, controller.signal, setPartial);
       if (controller.signal.aborted) throw new Error();
       setMessages((current) =>
         limitChatHistory([
@@ -232,6 +197,7 @@ function UserChat({ userId }: { userId: string }) {
     } finally {
       window.clearTimeout(timer);
       request.current = null;
+      setPartial("");
       setPending(false);
       window.setTimeout(() => inputRef.current?.focus(), 0);
     }
@@ -275,7 +241,15 @@ function UserChat({ userId }: { userId: string }) {
                     }`}
                   >
                     {assistant ? (
-                      <StudyChatMarkdown>{message.content}</StudyChatMarkdown>
+                      <Suspense
+                        fallback={
+                          <span className="whitespace-pre-wrap [overflow-wrap:anywhere]">
+                            {message.content}
+                          </span>
+                        }
+                      >
+                        <StudyChatMarkdown>{message.content}</StudyChatMarkdown>
+                      </Suspense>
                     ) : (
                       <div className="whitespace-pre-wrap">{message.content}</div>
                     )}
@@ -300,6 +274,9 @@ function UserChat({ userId }: { userId: string }) {
                 </div>
               );
             })}
+            {pending && partial && (
+              <p className="min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]">{partial}</p>
+            )}
             {pending && (
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary">

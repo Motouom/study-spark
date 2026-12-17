@@ -1,3 +1,4 @@
+import { useRoles } from "@/hooks/use-roles";
 import {
   createFileRoute,
   redirect,
@@ -165,6 +166,14 @@ function AdminAccessDenied({
 
 function AdminLayout({ role, email }: { role: string | null; email: string }) {
   const location = useLocation();
+  const { roles } = useRoles();
+  const visible = NAV.filter(
+    (n) =>
+      roles.includes("platform_admin") ||
+      (roles.includes("content_admin") &&
+        ["Papers", "Courses", "Cheatsheets", "Integrations"].includes(n.label)) ||
+      (roles.includes("moderator") && ["Abuse reports", "Integrations"].includes(n.label)),
+  );
   const navigate = useNavigate();
 
   return (
@@ -181,7 +190,7 @@ function AdminLayout({ role, email }: { role: string | null; email: string }) {
           </div>
         </div>
         <nav className="flex-1 space-y-0.5 px-3">
-          {NAV.map((n) => {
+          {visible.map((n) => {
             const active = n.exact
               ? location.pathname === n.to
               : location.pathname.startsWith(n.to);
@@ -225,14 +234,14 @@ function AdminLayout({ role, email }: { role: string | null; email: string }) {
               value={location.pathname.replace(/\/$/, "")}
               onChange={(e) => void navigate({ to: e.target.value })}
             >
-              {NAV.map((item) => (
+              {visible.map((item) => (
                 <option key={item.to} value={item.to}>
                   {item.label}
                 </option>
               ))}
             </select>
             <span className="hidden md:block font-semibold">
-              {NAV.find((n) => n.to === location.pathname)?.label ?? "Administration"}
+              {visible.find((n) => n.to === location.pathname)?.label ?? "Administration"}
             </span>
           </label>
           <Link to="/notifications" aria-label="Notifications" className="p-2">
@@ -270,7 +279,13 @@ function AdminLayout({ role, email }: { role: string | null; email: string }) {
           </DropdownMenu>
         </header>
 
-        <Outlet />
+        {visible.some((n) => n.to === location.pathname.replace(/\/$/, "")) ? (
+          <Outlet />
+        ) : (
+          <div className="p-6">
+            Select an available staff tool from the menu. This page requires additional permissions.
+          </div>
+        )}
       </main>
     </div>
   );

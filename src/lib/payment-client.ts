@@ -1,3 +1,4 @@
+import { startWait } from "@/lib/wait-time";
 import { supabase } from "./supabase";
 
 export type PaymentReference = { externalId: string } | { transactionId: string };
@@ -31,6 +32,7 @@ export async function paymentRequest(
   const session = (await supabase?.auth.getSession())?.data.session;
   if (!session?.access_token || session.user.id !== user)
     throw new Error("Sign in again to check payments.");
+  const finish = startWait(operation);
   const response = await fetch("/api/payments/fapshi/" + operation, {
     method: "POST",
     headers: {
@@ -43,6 +45,7 @@ export async function paymentRequest(
       : AbortSignal.timeout(18000),
   });
   const payload = await response.json();
+  finish();
   return { ok: response.ok, http: response.status, payload };
 }
 export async function openCheckout(user: string, interval: string) {

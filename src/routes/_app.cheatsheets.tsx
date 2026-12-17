@@ -27,7 +27,10 @@ export const Route = createFileRoute("/_app/cheatsheets")({
 function CheatsheetsPage() {
   const { t, locale } = useI18n();
   const { profile } = useStudyProfile();
-  const { documents, loading, error } = useStudyContent(profile, { kind: "cheatsheet" });
+  const { documents, loading, error } = useStudyContent(profile, {
+    summary: true,
+    kind: "cheatsheet",
+  });
   const topicProgress = useTopicUnderstandingOverview();
   const [subject, setSubject] = useState<string | null>(null);
   const [q, setQ] = useState("");
@@ -36,7 +39,7 @@ function CheatsheetsPage() {
     const map = new Map<string, number>();
     for (const document of documents) {
       if (document.contentKind !== "cheatsheet") continue;
-      const totalTopics = countTrackableTopics(document.markdownContent);
+      const totalTopics = document.topicCount ?? countTrackableTopics(document.markdownContent);
       const understood = topicProgress.progress.filter(
         (item) => item.documentId === document.id && item.status === "understood",
       ).length;

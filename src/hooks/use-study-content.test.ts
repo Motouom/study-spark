@@ -48,3 +48,23 @@ it("surfaces metadata failures without retrying with all document bodies", async
   expect(result.error).toBe("offline");
   expect(result.documents).toEqual([]);
 });
+it("loads summary counts without document bodies", async () => {
+  api.rpc.mockReturnValueOnce({
+    data: [
+      {
+        id: "p",
+        level: profile.level,
+        class_levels: [profile.classLevel],
+        language: profile.language,
+        series: [profile.series],
+        subject: profile.subjects[0],
+        content_kind: "paper",
+        question_count: 50,
+      },
+    ],
+    error: null,
+  });
+  const result = await requestContent(profile, { summary: true });
+  expect(api.rpc).toHaveBeenCalledExactlyOnceWith("study_document_summaries");
+  expect(result.documents[0]).toMatchObject({ markdownContent: "", questionCount: 50 });
+});

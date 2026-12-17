@@ -24,6 +24,7 @@ export type StructuralQuestionProgress = {
 export type StructuralProgressDocument = {
   id: string;
   subject: string;
+  questionCount?: number;
   markdownContent?: string;
 };
 
@@ -126,7 +127,8 @@ export function calculateStructuralMastery(
       const failed = marks.filter((item) => item.status === "failed").length;
       const active = marks.filter((item) => item.status === "started").length;
       const detectedQuestions = subjectDocuments.reduce(
-        (sum, document) => sum + countStructuralQuestions(document.markdownContent),
+        (sum, document) =>
+          sum + (document.questionCount ?? countStructuralQuestions(document.markdownContent)),
         0,
       );
       const totalQuestions = Math.max(detectedQuestions, marks.length);
@@ -206,18 +208,31 @@ export function useStructuralProgress(documentId?: string | null) {
 
     setLoading(true);
     setError(null);
-    let query = supabase
-      .from("structural_question_progress")
-      .select(
-        "id, document_id, question_number, status, started_at, completed_at, duration_seconds, updated_at",
-      )
-      .order("updated_at", { ascending: false });
-
-    if (documentId) query = query.eq("document_id", documentId);
-
+    const client = supabase;
     let cancelled = false;
-
-    readProgress(JSON.stringify([user.id, documentId]), () => query).then(({ data, error }) => {
+    readProgress(JSON.stringify([user.id, documentId]), async () => {
+      const rows: ProgressRow[] = [];
+      let cursor = "";
+      for (;;) {
+        let query = client
+          .from("structural_question_progress")
+          .select(
+            "id, document_id, question_number, status, started_at, completed_at, duration_seconds, updated_at",
+          )
+          .eq("user_id", user.id)
+          .order("id")
+          .limit(500);
+        if (documentId) query = query.eq("document_id", documentId);
+        if (cursor) query = query.gt("id", cursor);
+        const { data, error } = await query;
+        if (error) return { data: null, error };
+        if (!data?.length) break;
+        rows.push(...data);
+        cursor = data[data.length - 1].id;
+        if (data.length < 500) break;
+      }
+      return { data: rows.sort((a, b) => b.updated_at.localeCompare(a.updated_at)), error: null };
+    }).then(({ data, error }) => {
       if (cancelled) return;
 
       if (error) {
@@ -243,7 +258,17 @@ export function useStructuralProgress(documentId?: string | null) {
   }, [documentId, user, userLoaded]);
 
   useEffect(() => {
-    return loadProgress();
+    let cancel = loadProgress();
+    const focus = () => {
+      cancel?.();
+      progressCache = null;
+      cancel = loadProgress();
+    };
+    window.addEventListener("focus", focus);
+    return () => {
+      cancel?.();
+      window.removeEventListener("focus", focus);
+    };
   }, [loadProgress]);
 
   const markQuestion = useCallback(

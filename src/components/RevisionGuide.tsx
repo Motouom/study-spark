@@ -1,3 +1,50 @@
+import { useState, useEffect } from "react";
+function SaveGuide({ title, fr }: { title: string; fr: boolean }) {
+  const [state, setState] = useState("idle");
+  useEffect(() => {
+    try {
+      setState(localStorage.getItem("ss.public." + location.pathname) ? "saved" : "idle");
+    } catch {
+      setState("error");
+    }
+  }, [title]);
+  return (
+    <button
+      className="mx-6 rounded-lg border p-3"
+      onClick={() => {
+        try {
+          const key = "ss.public." + location.pathname;
+          if (state === "saved") {
+            localStorage.removeItem(key);
+            setState("idle");
+            return;
+          }
+          const body = document.querySelector("main article");
+          if (!(body instanceof HTMLElement) || !navigator.serviceWorker.controller) throw Error();
+          localStorage.setItem(
+            key,
+            JSON.stringify({ title, text: body.innerText, expires: Date.now() + 7 * 86400000 }),
+          );
+          setState("saved");
+        } catch {
+          setState("error");
+        }
+      }}
+    >
+      {state === "saved"
+        ? fr
+          ? "Supprimer la copie hors ligne"
+          : "Remove offline copy"
+        : state === "error"
+          ? fr
+            ? "Rechargez pour réessayer"
+            : "Reload to retry"
+          : fr
+            ? "Enregistrer le texte hors ligne (7 jours)"
+            : "Save text offline (7 days)"}
+    </button>
+  );
+}
 import { bySlug } from "@/lib/revision-directory";
 import { ResourceLinks, RevisionResource } from "./RevisionResource";
 import { track } from "@/lib/analytics";
@@ -157,6 +204,7 @@ export function RevisionGuide({ guide: g }: { guide: Awaited<ReturnType<typeof f
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(schema) }}
       />
+      <SaveGuide title={g.title} fr={Boolean(g.fr)} />
       <article className="px-6 py-12 leading-7 [overflow-wrap:anywhere]">
         <nav aria-label={g.fr ? "Fil d’Ariane" : "Breadcrumb"} className="mb-10 text-sm">
           <a className="underline" href={home}>

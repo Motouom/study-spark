@@ -31,6 +31,10 @@ function shouldFire(eventName: string): boolean {
 // ─── Event catalogue ─────────────────────────────────────────────────────────
 
 export type AnalyticsEvent =
+  | {
+      name: `wait_${"dashboard" | "reader" | "search" | "tutor" | "verify" | "initiate"}`;
+      props: { ms: number; mobile: boolean; repeat: boolean; network: string };
+    }
   // Acquisition funnel
   | { name: "guide_start"; props: { exam: string } }
   | { name: "landing_view"; props?: { locale?: string } }
